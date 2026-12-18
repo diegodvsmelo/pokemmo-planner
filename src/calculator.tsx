@@ -5,7 +5,7 @@ import {statKeys,type Battle,type Catalog,type Entry,type Fighter,type Move,type
 import {redTeam,teamAbility,teamSlots,type Index} from './planner';
 import {Sprite} from './sprite';
 import {MoveFacts,MovePicker} from './move-picker';
-import {ItemPicker} from './item-picker';
+import {ItemIcon,ItemPicker} from './item-picker';
 
 export type CalcInput={attacker?:Entry;battle?:Battle;level:number};
 type Side='left'|'right';
@@ -145,6 +145,8 @@ export function Calculator({data,index,run,team,initial}:{data:Catalog;index:Ind
   const selectedSlot=combatants[pick.side].moves[pick.i];
   const selectedMove=index.moves.get(selectedSlot.id);
   const outcome=outcomeFor(pick.side,selectedSlot);
+  const berry=outcome.result?.activatedBerry;
+  const berryItem=berry&&data.heldItems?.find(item=>item.name===berry.name);
   return <section className="section calc-section">
     <div className="section-head"><div><p className="eyebrow">Confrontos</p><h1>Calculadora de dano</h1></div></div>
     <div className="filters calc-load">
@@ -183,6 +185,10 @@ export function Calculator({data,index,run,team,initial}:{data:Catalog;index:Ind
         {outcome.result?<><strong>{selectedMove?.name} · {outcome.result.min}–{outcome.result.max} HP</strong>
           <p>{pct(100*outcome.result.min/outcome.result.defHp)}–{pct(100*outcome.result.max/outcome.result.defHp)} do HP máximo · {pct(outcome.result.ohko)} OHKO · {pct(outcome.result.two)} em até dois acertos</p>
           <progress aria-label="Dano máximo em porcentagem do HP atual" value={Math.min(outcome.result.max,outcome.result.hp)} max={outcome.result.hp}/>
+          {berry&&<div className="berry-activation" data-match="resist">
+            {berryItem&&<ItemIcon item={berryItem}/>}
+            <div><b>{berry.name} ativada</b><div>Consumida no primeiro acerto. Dano reduzido à metade.</div><small>Dano por acerto após o consumo: {berry.nextMin}–{berry.nextMax} HP.</small></div>
+          </div>}
           {outcome.result.notes.map(note=><p className="warning" key={note}>{note}</p>)}
         </>:<p>{outcome.message}</p>}
         {selectedMove&&<div className="learnset-move"><span className="move-icons"><TypeIcon type={selectedMove.type}/><CategoryIcon category={selectedMove.category}/></span><MoveFacts move={selectedMove}/></div>}

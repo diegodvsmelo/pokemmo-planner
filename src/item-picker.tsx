@@ -26,14 +26,19 @@ export function ItemPicker({label,items,value,change}:{label:string;items:HeldIt
       const results=items.filter(i=>(!category||category===i.category)&&searchText(`${i.name} ${i.description}`).includes(term));
       const custom=query.trim().slice(0,80);
       const choose=(next:string)=>{change(itemName(next));close();};
+      const selected=current&&results.includes(current)?current:undefined;
+      const selectedCustom=!current&&name&&!category&&searchText(name).includes(term);
+      const renderItem=(item:HeldItem)=><button type="button" className="move-option held-option" key={item.id} aria-pressed={current?.id===item.id} onClick={()=>choose(item.name)}>
+        <ItemIcon item={item}/><strong className="move-option-name">{item.name}</strong><small className="held-category">{item.category}</small>
+        <span className="picker-description">{item.description}</span>
+      </button>;
       return <>
+        {selected&&renderItem(selected)}
+        {selectedCustom&&<button type="button" className="move-option picker-clear" aria-pressed="true" onClick={close}>{name}</button>}
         <button type="button" className="move-option picker-clear" aria-pressed={!name} onClick={()=>choose('')}>Nenhum item</button>
-        {results.map(item=><button type="button" className="move-option held-option" key={item.id} aria-pressed={current?.id===item.id} onClick={()=>choose(item.name)}>
-          <ItemIcon item={item}/><strong className="move-option-name">{item.name}</strong><small className="held-category">{item.category}</small>
-          <span className="picker-description">{item.description}</span>
-        </button>)}
-        {!results.length&&<p className="empty">Nenhum item encontrado no catálogo.</p>}
-        {!category&&custom&&!results.length&&<button className="move-option picker-clear" type="button" onClick={()=>choose(custom)}>Registrar “{custom}” como item personalizado</button>}
+        {results.filter(item=>item!==selected).map(renderItem)}
+        {!results.length&&!selectedCustom&&<p className="empty">Nenhum item encontrado no catálogo.</p>}
+        {!category&&custom&&!results.length&&!selectedCustom&&<button className="move-option picker-clear" type="button" onClick={()=>choose(custom)}>Registrar “{custom}” como item personalizado</button>}
       </>;
     }}
   </PickerDialog>;

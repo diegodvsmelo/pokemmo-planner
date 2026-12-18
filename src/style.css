@@ -135,6 +135,8 @@ tbody tr:hover{background:#fafbf5}
 .damage-result{background:#e9efdf;padding:1rem;border-radius:9px}
 .damage-result>strong{font-size:2rem}
 .damage-result progress{width:100%;accent-color:var(--teal)}
+.berry-activation{display:flex;align-items:center;gap:.55rem;width:fit-content;margin:.5rem 0;padding:.5rem .65rem;border-radius:8px;font-size:.84rem;line-height:1.45}
+.berry-activation small{color:inherit}
 .stat-table{margin-top:.85rem;table-layout:fixed}
 .stat-table td,.stat-table th{padding:.4rem .15rem;text-align:center}
 .stat-table input{padding:.3rem .15rem;text-align:center}

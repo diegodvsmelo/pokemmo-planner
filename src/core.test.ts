@@ -131,6 +131,42 @@ describe('calculadora',()=>{
     expect(damage(p(19),build,p(74),{...build,item:'Leftovers'},move,context).max)
       .toBe(damage(p(19),build,p(74),build,move,context).max);
   });
+  it('consome Chople no primeiro acerto e calcula o segundo com dano integral',()=>{
+    const attacker=p(66);
+    const defender=p(133);
+    const move=dex.moves.get(24)!;
+    const build=defaultBuild(35);
+    const context={weather:'none',critical:false,screen:false,spread:false};
+    const normal=damage(attacker,build,defender,build,move,context);
+    const held={...build,item:'chople berry'};
+    const first=damage(attacker,build,defender,held,move,context);
+    expect(first.type).toBe(2);
+    expect(first.activatedBerry).toEqual({name:'Chople Berry',nextMin:normal.min,nextMax:normal.max});
+    expect(first.min).toBe(Math.floor(normal.min/2));
+    expect(first.max).toBe(Math.floor(normal.max/2));
+    const hp=first.min+normal.min;
+    expect(hp).toBeGreaterThan(2*first.max);
+    expect(damage(attacker,build,defender,held,move,{...context,currentHp:hp}).two).toBe(100);
+  });
+  it('usa o tipo efetivo do golpe e respeita Chilan, imunidades e bloqueios ao consumo',()=>{
+    const build=defaultBuild(50);
+    const context={weather:'none',critical:false,screen:false,spread:false};
+    const fighting=dex.moves.get(2)!;
+    const chople={...build,item:'Chople Berry'};
+    const chilan={...build,item:'Chilan Berry'};
+    const tackle=dex.moves.get(33)!;
+    expect(damage(p(66),build,p(1),chople,fighting,context).activatedBerry).toBeUndefined();
+    expect(damage(p(66),build,p(92),chople,fighting,context).max).toBe(0);
+    expect(damage(p(19),build,p(74),chilan,tackle,context).activatedBerry?.name).toBe('Chilan Berry');
+    expect(damage(p(19),build,p(92),chilan,tackle,context).activatedBerry).toBeUndefined();
+    expect(damage(p(19),build,p(133),chilan,dex.moves.get(162)!,context).activatedBerry).toBeUndefined();
+    expect(damage(p(19),build,p(133),chilan,dex.moves.get(165)!,context).activatedBerry).toBeUndefined();
+    expect(damage(p(66),{...build,ability:'Unnerve'},p(133),chople,fighting,context).notes)
+      .toContain('Unnerve impede o consumo de Chople Berry.');
+    expect(damage(p(66),build,p(133),{...chople,ability:'Klutz'},fighting,context).activatedBerry).toBeUndefined();
+    expect(damage(p(25),build,p(1),{...build,item:'Occa Berry',ability:'Thick Fat'},dex.moves.get(311)!,{...context,weather:'sun'}).activatedBerry?.name)
+      .toBe('Occa Berry');
+  });
   it('mapeia as formas alternativas para a sprite de batalha correspondente',()=>{
     expect(battleSprite(p(25))).toMatch(/black-white\/25\.png$/);
     expect(battleSprite(p(658))).toMatch(/black-white\/10009\.png$/);

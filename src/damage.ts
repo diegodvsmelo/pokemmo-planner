@@ -31,10 +31,16 @@ export type Build={level:number;ivs:Stats;evs:Stats;nature:string;ability:string
 const stats=(n:number)=>Object.fromEntries(statKeys.map(key=>[key,n])) as Stats;
 export const defaultBuild=(level=50):Build=>({level,ivs:stats(31),evs:stats(0),nature:'Hardy',item:'',ability:'',stage:0,burned:false});
 export const items=['Assault Gear','Choice Band','Choice Specs','Eviolite','Expert Belt','Focus Sash','Leftovers','Life Orb','Light Ball'];
+const resistanceBerries:Record<string,string>={
+  'Chilan Berry':'NORMAL','Occa Berry':'FIRE','Passho Berry':'WATER','Wacan Berry':'ELECTRIC',
+  'Rindo Berry':'GRASS','Yache Berry':'ICE','Chople Berry':'FIGHTING','Kebia Berry':'POISON',
+  'Shuca Berry':'GROUND','Coba Berry':'FLYING','Payapa Berry':'PSYCHIC','Tanga Berry':'BUG',
+  'Charti Berry':'ROCK','Kasib Berry':'GHOST','Haban Berry':'DRAGON','Colbur Berry':'DARK','Babiri Berry':'STEEL',
+};
 export function itemName(value=''){
   const name=value.trim();
   if(name.toLowerCase()==='assault vest')return 'Assault Gear';
-  return items.find(item=>item.toLowerCase()===name.toLowerCase())??name;
+  return [...items,...Object.keys(resistanceBerries)].find(item=>item.toLowerCase()===name.toLowerCase())??name;
 }
 export function finalStat(p:Pokemon,b:Build,key:StatKey){
   if(key==='hp'&&p.name==='Shedinja') return 1;
@@ -64,7 +70,7 @@ export function matchup(type:string, defender:string[], defenseAbility='', attac
 const modeled = ['Adaptability','Aerilate','Arena Trap','Battle Armor','Blaze','Chlorophyll','Clear Body','Compound Eyes','Dry Skin','Filter','Flash Fire','Guts','Heatproof','Huge Power','Immunity','Levitate','Lightning Rod','Mold Breaker','Motor Drive','Overgrow','Pickup','Pure Power','Rock Head','Sap Sipper','Scrappy','Shell Armor','Solid Rock','Static','Storm Drain','Sturdy','Technician','Teravolt','Thick Fat','Torrent','Turboblaze','Volt Absorb','Water Absorb','Wonder Guard'];
 const ignored = ['Aerilate','Blaze','Overgrow','Torrent'];
 const variable=/^(acrobatics|assurance|avalanche|beat up|brine|crush grip|earthquake underground|electro ball|eruption|facade|flail|fling|frustration|grass knot|gyro ball|heat crash|heavy slam|hex|hidden power|low kick|magnitude|natural gift|payback|present|punishment|rage fist|return|revenge|reversal|rollout|stored power|trump card|venoshock|water spout|weather ball|wring out)$/i;
-const multi=/^(arm thrust|barrage|bone rush|bonemerang|bullet seed|comet punch|double hit|double kick|double slap|dual chop|fury attack|fury swipes|icicle spear|pin missile|rock blast|spike cannon|tail slap|triple kick|twineedle)$/i;
+const multi=/^(arm thrust|barrage|bone rush|bonemerang|bullet seed|comet punch|double hit|double kick|double ?slap|dual chop|fury attack|fury swipes|icicle spear|pin missile|rock blast|spike cannon|tail slap|triple kick|twineedle)$/i;
 const inRange=(n:number,min:number,max:number)=>Number.isInteger(n)&&n>=min&&n<=max;
 
 export function effectiveMove(move:Move,weather:string):Move{
@@ -95,6 +101,11 @@ export function damage(attacker:Pokemon, a:Build, defender:Pokemon, d:Build, ori
   };
   const power=powers[move.name]??move.power;
   const {chartValue:type,abilityModifier,multiplier}=matchup(move.type,defender.types,d.ability,a.ability);
+  const defenderItem=itemName(d.item);
+  const berryMatches=resistanceBerries[defenderItem]===move.type &&
+    (type>1||move.type==='NORMAL'&&type>0) && !move.fixed && !(move.name in fixed) && move.name!=='Struggle';
+  const berryBlockedBy=a.ability==='Unnerve'?'Unnerve':d.ability==='Klutz'?'Klutz':undefined;
+  const berryActivates=berryMatches&&!berryBlockedBy;
   if(type&&((!power||variable.test(move.name)&&!(move.name in powers))&&!(move.name in fixed)))
     throw new Error('O dano variável deste golpe ainda não é calculado.');
   const phy=move.category==='PHYSICAL';
@@ -134,17 +145,24 @@ export function damage(attacker:Pokemon, a:Build, defender:Pokemon, d:Build, ori
     if(!type) return 0;
     return fixed[move.name]??Math.max(1,Math.floor(Math.floor(Math.floor(raw*(85+i)/100)*stab)*type*modifier));
   });
-  const first=rolls.map(n=>protectedAtFull?Math.min(hp-1,n):n);
+  const first=rolls.map(n=>{
+    const hit=berryActivates?Math.max(1,Math.floor(n/2)):n;
+    return protectedAtFull?Math.min(hp-1,hit):hit;
+  });
   const min=first[0], max=first[15];
   const heal=d.item==='Leftovers'?Math.floor(defHp/16):0;
   const twoOutcome=first.flatMap(f=>rolls.map(s=>f>=hp||f+s>=hp+Math.min(heal,f)));
   if(multi.test(move.name)) notes.push('Faixa por acerto. O número de acertos não está incluído.');
+  if(berryMatches&&berryBlockedBy) notes.push(`${berryBlockedBy} impede o consumo de ${defenderItem}.`);
   if(move.name==='Super Fang') notes.push('A estimativa de segundo golpe usa o mesmo HP inicial. O dano real do segundo golpe muda com o HP restante.');
   for(const b of [a,d]) {
-    if(b.ability&&(!modeled.includes(b.ability)||ignored.includes(b.ability))) notes.push(`Efeito de ${b.ability} não modelado.`);
-    if(b.item&&!items.includes(itemName(b.item))) notes.push(`Efeito de ${b.item} não modelado.`);
+    const berryBlockWasModeled=berryMatches && (b===a&&a.ability==='Unnerve'||b===d&&d.ability==='Klutz');
+    if(b.ability&&!berryBlockWasModeled&&(!modeled.includes(b.ability)||ignored.includes(b.ability))) notes.push(`Efeito de ${b.ability} não modelado.`);
+    const held=itemName(b.item);
+    if(held&&!resistanceBerries[held]&&!items.includes(held)) notes.push(`Efeito de ${b.item} não modelado.`);
   }
   if(crit!==c.critical) notes.push('A habilidade do defensor impede crítico.');
-  return {defHp,hp,min,max,type:multiplier,ohko:100*first.filter(n=>n>=hp).length/16,
+  const activatedBerry=berryActivates?{name:defenderItem,nextMin:rolls[0],nextMax:rolls[15]}:undefined;
+  return {defHp,hp,min,max,type:multiplier,activatedBerry,ohko:100*first.filter(n=>n>=hp).length/16,
     two:100*twoOutcome.filter(Boolean).length/twoOutcome.length,notes:[...new Set(notes)]};
 }
