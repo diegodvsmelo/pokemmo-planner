@@ -1,11 +1,12 @@
 import React,{useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
 import {createRoot} from 'react-dom/client';
-import {regions,type Battle,type Catalog,type Entry,type Fighter,type Pokemon,type Region,type Run} from './types';
-import {access,availability,capFor,eligibility,evolutionLabel,indexCatalog,initialRun,redIssues,redTeam,total,validateRun,type Index} from './planner';
+import {regions,type Battle,type Catalog,type Entry,type Fighter,type Pokemon,type Region,type Run,type SaveBook,type SaveSlot,type TeamSave} from './types';
+import {access,availability,capFor,eligibility,evolutionLabel,indexCatalog,initialRun,redTeam,teamSlots,total,validateRun,type Index} from './planner';
 import {typeLabels,types} from './damage';
 import {Calculator,type CalcInput} from './calculator';
 import {Sprite} from './sprite';
-import {load,refreshCatalog,saveRun} from './storage';
+import {TeamBuilder} from './team-builder';
+import {load,refreshCatalog,saveTeams} from './storage';
 import './style.css';
 
 const tabs=['Pokédex','Times','Combates','Calculadora','Regras'] as const;
@@ -19,17 +20,44 @@ function Check({children,checked,onChange}:{children:ReactNode;checked:boolean;o
   return <label className="check"><input type="checkbox" checked={checked} onChange={e=>onChange(e.target.checked)}/><span>{children}</span></label>;
 }
 
+const defaultBook=(run:Run):SaveBook=>({run,extras:[]});
+function currentRun(book:SaveBook):Run{
+  const extra=book.extras.find(s=>s.id===book.active);
+  if(!extra)return book.run;
+  const active=extra.slot==='Red'
+    ?{...book.run,red:extra.picks,redBudget:extra.budget??book.run.rules.total,redBudgetCustom:extra.budget!==undefined}
+    :{...book.run,teams:{...book.run.teams,[extra.slot]:extra.entries}};
+  return {...active,red:redTeam(active).map(({entry})=>entry.uid)};
+}
+
 function App(){
   const [catalog,setCatalog]=useState<Awaited<ReturnType<typeof refreshCatalog>>>();
   const [startup,setStartup]=useState('');
   const [notice,setNotice]=useState('');
-  const [run,setRun]=useState<Run>(initialRun);
+  const [book,setBook]=useState<SaveBook>(()=>defaultBook(initialRun));
+  const run=currentRun(book);
+  const setRun:React.Dispatch<React.SetStateAction<Run>>=update=>setBook(b=>{
+    const next=typeof update==='function'?update(currentRun(b)):update;
+    if(!b.active)return {...b,run:next};
+    const base={...b.run,order:next.order,rules:next.rules,redBudget:b.run.redBudgetCustom?b.run.redBudget:next.rules.total};
+    return {...b,run:base,extras:b.extras.map(save=>{
+      if(save.id!==b.active)return save;
+      if(save.slot==='Red')return {...save,picks:next.red,budget:next.redBudgetCustom?next.redBudget:undefined};
+      return {...save,entries:next.teams[save.slot]};
+    })};
+  });
   const [ready,setReady]=useState(false);
   const [tab,setTab]=useState<Tab>('Pokédex');
   const [region,setRegion]=useState<Region>('Kanto');
   const [badge,setBadge]=useState(0);
   const [selectedGym,setSelectedGym]=useState('');
   const [detail,setDetail]=useState<number>();
+  const [detailPosition,setDetailPosition]=useState<number>();
+  const [viewRed,setViewRed]=useState(false);
+  const [dark,setDark]=useState(()=>{
+    const saved=localStorage.getItem('atlas-theme');
+    return saved?saved==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
   const [calc,setCalc]=useState<CalcInput>();
   const [reload,setReload]=useState(0);
   const [refreshing,setRefreshing]=useState(true);
@@ -47,12 +75,28 @@ function App(){
     return ()=>{active=false;};
   },[reload]);
   useEffect(()=>{
-    load<unknown>('run').then(value=>{if(value)setRun(validateRun(value));})
+    async function restore(){
+      const stored=await load<SaveBook>('team-saves');
+      if(stored?.run&&Array.isArray(stored.extras)){
+        const active=stored.extras.find(s=>s.id===stored.active);
+        setBook({...stored,active:active?.id,run:validateRun(stored.run)});
+        if(active?.slot==='Red')setViewRed(true);
+        else if(active)setRegion(active.slot);
+        return;
+      }
+      const old=await load<unknown>('run');
+      if(old)setBook(defaultBook(validateRun(old)));
+    }
+    restore()
       .catch(()=>setNotice('Não foi possível ler a run salva.')).finally(()=>setReady(true));
   },[]);
   useEffect(()=>{
-    if(ready) saveRun(run).catch(()=>setNotice('Salvamento local indisponível. Exporte a run para guardar uma cópia.'));
-  },[ready,run]);
+    if(ready) saveTeams(book).catch(()=>setNotice('Salvamento local indisponível. Exporte a run para guardar uma cópia.'));
+  },[ready,book]);
+  useEffect(()=>{
+    document.documentElement.dataset.theme=dark?'dark':'light';
+    localStorage.setItem('atlas-theme',dark?'dark':'light');
+  },[dark]);
   useEffect(()=>{
     const id=setInterval(()=>{if(document.visibilityState==='visible')setReload(v=>v+1);},30*60*1000);
     return ()=>clearInterval(id);
@@ -67,15 +111,32 @@ function App(){
     setCalc({attacker,defender,battle,level:cap??50});
     setTab('Calculadora');
   };
-  function add(p:Pokemon){
+  function selectSlot(slot:SaveSlot,id?:string){
+    setBook(b=>({...b,active:id}));
+    setViewRed(slot==='Red');
+    if(slot!=='Red'&&slot!==region){setRegion(slot);setBadge(0);setSelectedGym('');}
+  }
+  function createSave(name:string){
+    const id=crypto.randomUUID();
+    const save:TeamSave=viewRed?{id,name,slot:'Red',picks:[]}:{id,name,slot:region,entries:[]};
+    setBook(b=>({...b,active:id,extras:[...b.extras,save]}));
+  }
+  function add(p:Pokemon,preferred?:number){
     const errors=eligibility(p,run,region,index!);
     if(run.teams[region].length>=6) errors.push('O time planejado já tem seis vagas preenchidas.');
     if(errors.length){setNotice(errors.join('. '));return;}
     const a=availability(p,region,badge,cap,run,index!);
     const origin=a.encounter?.region??region;
     const entry:Entry={uid:crypto.randomUUID(),id:p.id,origin,level:cap??50,moves:[]};
-    setRun(s=>({...s,teams:{...s.teams,[region]:[...s.teams[region],entry]}}));
-    setNotice(`${p.name} adicionado ao time de ${region}.`);
+    setRun(s=>{
+      const slots=teamSlots(s.teams[region]);
+      const position=preferred!==undefined&&!slots[preferred]?preferred:slots.indexOf(undefined);
+      const stabilized=slots.flatMap((member,i)=>member?[{...member,position:i}]:[]);
+      if(position<0)return s;
+      return {...s,teams:{...s.teams,[region]:[...stabilized,{...entry,position}]}};
+    });
+    const save=book.extras.find(s=>s.id===book.active);
+    setNotice(save?`${p.name} adicionado ao time “${save.name}”.`:`${p.name} adicionado ao time de ${region}.`);
   }
   function exportRun(){
     const url=URL.createObjectURL(new Blob([JSON.stringify(run,null,2)],{type:'application/json'}));
@@ -86,15 +147,15 @@ function App(){
     <header className="top">
       <div className="brand"><img src="./icon.svg" alt=""/><div><strong>Atlas de campanha</strong><small>Planejador PokeMMO</small></div></div>
       <nav aria-label="Seções">{tabs.map(t=><button key={t} aria-current={tab===t?'page':undefined} onClick={()=>setTab(t)}>{t}</button>)}</nav>
-      <span className="top-note" title="Os times ficam neste navegador">Local</span>
+      <button className="secondary theme-toggle" aria-pressed={dark} onClick={()=>setDark(v=>!v)}>{dark?'☀ Tema claro':'☾ Tema escuro'}</button>
     </header>
     <main>
-      {tab!=='Calculadora'&&<section className="hero">
+      {tab==='Pokédex'&&<section className="hero">
         <div><p className="eyebrow">Kanto a Unova</p><h1>Planeje a sua campanha.</h1><p>Encontre opções para o próximo ginásio e monte o time que vai enfrentar o Red.</p></div>
         <div className="hero-data"><span>{catalog.offline?'Base em cache':'Base PokeMMO'}</span><strong>{data.pokemon.filter(p=>!p.battleOnly).length} formas</strong><small>Verificada em {date(catalog.manifest.checkedAt)}</small><small>Versão {data.version}</small><button className="quiet" disabled={refreshing} onClick={()=>setReload(n=>n+1)}>{refreshing?'Verificando…':'Verificar atualização'}</button></div>
       </section>}
-      {tab!=='Calculadora'&&<section className="route-bar" aria-label="Região e marco">
-        <div className="region-tabs">{run.order.map((r,i)=><button key={r} aria-pressed={r===region} onClick={()=>{setRegion(r);setBadge(0);setSelectedGym('');}}><span>{i+1}</span>{r}</button>)}</div>
+      {tab!=='Calculadora'&&!(tab==='Times'&&viewRed)&&<section className="route-bar" aria-label="Região e marco">
+        <div className="region-tabs">{run.order.map((r,i)=><button key={r} aria-pressed={r===region} onClick={()=>selectSlot(r)}><span>{i+1}</span>{r}</button>)}</div>
         <Field label="Marco da campanha"><select value={badge} onChange={e=>{setBadge(+e.target.value);setSelectedGym('');}}>
           {Array.from({length:8},(_,i)=>{const b=data.battles.find(x=>x.region===region&&x.gym===i+1);return <option key={i} value={i}>Antes de {b?.name??`ginásio ${i+1}`}</option>;})}
           <option value={8}>Antes da Liga</option>
@@ -104,8 +165,10 @@ function App(){
       </section>}
       {run.rules.budget&&tab==='Pokédex'&&<p className="budget-line" aria-live="polite"><strong>{total(run.teams[region],index)} / {run.rules.total} BST</strong> · {run.teams[region].length}/6 no time de {region}</p>}
       {notice&&<div className="notice" role="status">{notice}<button aria-label="Dispensar aviso" onClick={()=>setNotice('')}>×</button></div>}
-      {tab==='Pokédex'&&<Dex key={region} {...{data,index,run,region,badge,cap}} open={p=>setDetail(p.id)} add={add} />}
-      {tab==='Times'&&<Teams {...{region,index,run,setRun}} onCalc={entry=>openCalc(entry)} />}
+      {tab==='Pokédex'&&<Dex key={region} {...{data,index,run,region,badge,cap}} open={p=>{setDetailPosition(undefined);setDetail(p.id);}} add={add} />}
+      {tab==='Times'&&<TeamBuilder key={`${book.active}:${viewRed?'Red':region}`} {...{index,run,setRun,book}} activeSlot={viewRed?'Red':region}
+        onCalc={entry=>openCalc(entry)} onSlot={selectSlot} onRules={()=>setTab('Regras')} onCreate={createSave}
+        pool={position=><Dex key={region} embedded {...{data,index,run,region,badge,cap}} open={p=>{setDetailPosition(position);setDetail(p.id);}} add={p=>add(p,position)}/>}/>}
       {tab==='Combates'&&<Battles {...{data,region}} onCalc={(fighter,battle)=>openCalc(undefined,fighter,battle)} />}
       {tab==='Calculadora'&&<Calculator key={JSON.stringify(calc)} {...{data,index,run}} initial={calc}/>}
       {tab==='Regras'&&<section className="section"><h2>Regras da campanha</h2><Settings {...{run,setRun}}/>
@@ -116,17 +179,17 @@ function App(){
         try{
           const imported=validateRun(JSON.parse(await file.text()),index);
           if(window.confirm('Substituir a run deste navegador pela run deste arquivo?')){
-            setRun(imported);setNotice('Run importada.');
+            setBook(b=>({...b,active:undefined,run:imported}));setNotice('Run importada.');
           }
         }catch(error){setNotice(error instanceof Error?error.message:'Não foi possível importar.');}
       }}/>
-      {detail!==undefined&&index.pokemon.has(detail)&&<DexDetail pokemon={index.pokemon.get(detail)!} onClose={()=>setDetail(undefined)} {...{index,run,region,badge,cap}} add={add}/>}
+      {detail!==undefined&&index.pokemon.has(detail)&&<DexDetail pokemon={index.pokemon.get(detail)!} onClose={()=>setDetail(undefined)} {...{index,run,region,badge,cap}} add={p=>add(p,detailPosition)}/>}
       <footer><span>Projeto comunitário, sem vínculo com o PokeMMO.</span><a href="https://github.com/PokeMMO-Tools/pokemmo-hub" target="_blank" rel="noreferrer">Dados do PokeMMO Hub</a><a href="https://www.pikammo.fr/Pokemmo/en/npcs" target="_blank" rel="noreferrer">Fichas de batalha</a></footer>
     </main>
   </div>;
 }
 
-function Dex({data,index,run,region,badge,cap,open,add}:{data:Catalog;index:Index;run:Run;region:Region;badge:number;cap:number|null;open:(p:Pokemon)=>void;add:(p:Pokemon)=>void}){
+function Dex({data,index,run,region,badge,cap,open,add,embedded=false}:{data:Catalog;index:Index;run:Run;region:Region;badge:number;cap:number|null;open:(p:Pokemon)=>void;add:(p:Pokemon)=>void;embedded?:boolean}){
   const [query,setQuery]=useState('');
   const [primary,setPrimary]=useState('');
   const [secondary,setSecondary]=useState('');
@@ -173,7 +236,7 @@ function Dex({data,index,run,region,badge,cap,open,add}:{data:Catalog;index:Inde
   const pages=Math.max(1,Math.ceil(all.length/30));
   const activePage=Math.min(page,pages-1);
   const changed=(setter:(s:string)=>void)=>(e:React.ChangeEvent<HTMLInputElement|HTMLSelectElement>)=>{setter(e.target.value);setPage(0);};
-  return <section className="section catalog"><div className="section-head"><div><p className="eyebrow">Catálogo</p><h2>Pokédex de {region}</h2></div><strong className="count">{all.length} {family?'linhagens':'formas'}</strong></div>
+  return <section className="section catalog" aria-label={embedded?'Lista de candidatos':'Catálogo'}><div className="section-head">{!embedded&&<div><p className="eyebrow">Catálogo</p><h2>Pokédex de {region}</h2></div>}<strong className="count">{all.length} {family?'linhagens':'formas'}</strong></div>
     <div className="filters">
       <Field label="Buscar Pokémon"><input placeholder="Nome ou número" value={query} onChange={changed(setQuery)}/></Field>
       <Field label="Primeiro tipo"><select value={primary} onChange={changed(setPrimary)}><option value="">Qualquer</option>{types.filter(t=>t!==secondary).map(t=><option key={t} value={t}>{typeLabels[t]}</option>)}</select></Field>
@@ -186,7 +249,7 @@ function Dex({data,index,run,region,badge,cap,open,add}:{data:Catalog;index:Inde
     <div className="switches">
       <Check checked={monotype} onChange={v=>{setMonotype(v);setPage(0);if(v)setSecondary('');}}>Monotipo</Check>
       <Check checked={family} onChange={v=>{setFamily(v);setPage(0);}}>Uma por linhagem</Check>
-      <Check checked={onlyAllowed} onChange={v=>{setOnlyAllowed(v);setPage(0);}}>Só elegíveis pelas regras</Check>
+      {!embedded&&<Check checked={onlyAllowed} onChange={v=>{setOnlyAllowed(v);setPage(0);}}>Só elegíveis pelas regras</Check>}
       <Check checked={onlyBefore} onChange={v=>{setOnlyBefore(v);setPage(0);}}>Só disponíveis neste marco</Check>
     </div>
     <div className="table-wrap"><table><thead><tr><th>Pokémon</th><th>Tipos</th><th>BST</th><th>Obtenção</th><th>Time</th></tr></thead>
@@ -253,60 +316,6 @@ function Settings({run,setRun}:{run:Run;setRun:React.Dispatch<React.SetStateActi
       <ol className="order">{run.order.map((r,i)=><li key={r}><strong>{r}</strong><span><button className="secondary compact" disabled={i===0} aria-label={`Subir ${r}`} onClick={()=>reorder(i,i-1)}>↑</button><button className="secondary compact" disabled={i===4} aria-label={`Descer ${r}`} onClick={()=>reorder(i,i+1)}>↓</button></span></li>)}</ol>
     </div>
   </div>;
-}
-
-function Teams({region,index,run,setRun,onCalc}:{region:Region;index:Index;run:Run;setRun:React.Dispatch<React.SetStateAction<Run>>;onCalc:(e:Entry)=>void}){
-  const entries=run.teams[region];
-  const selected=redTeam(run);
-  const failures=redIssues(run,index);
-  const count=total(entries,index);
-  function change(entry:Entry,patch:Partial<Entry>){
-    setRun(s=>({...s,teams:{...s.teams,[region]:s.teams[region].map(e=>e.uid===entry.uid?{...e,...patch}:e)}}));
-  }
-  function remove(uid:string){
-    setRun(s=>({...s,red:s.red.filter(id=>id!==uid),teams:{...s.teams,[region]:s.teams[region].filter(e=>e.uid!==uid)}}));
-  }
-  function toggle(region:Region,uid:string){
-    setRun(s=>{
-      if(s.red.includes(uid))return {...s,red:s.red.filter(id=>id!==uid)};
-      const next={...s,red:[...s.red,uid]};
-      const picks=redTeam(next);
-      const n=picks.filter(p=>p.region===region).length;
-      const two=s.order.filter(r=>picks.filter(p=>p.region===r).length===2).length;
-      return picks.length<=6&&n<=2&&two<=1?next:s;
-    });
-  }
-  return <section className="section"><div className="section-head"><div><p className="eyebrow">Equipes planejadas</p><h2>Time de {region}</h2></div><strong className="count">{count}{run.rules.budget?` / ${run.rules.total}`:''} BST · {entries.length}/6</strong></div>
-    {run.rules.budget&&<p>{count>run.rules.total?`${count-run.rules.total} BST acima do teto`:`${run.rules.total-count} BST restantes`}</p>}
-    {entries.length?<div className="team-grid">{entries.map(e=>{
-      const p=index.pokemon.get(e.id);
-      if(!p) return <article className="panel" key={e.uid}><h3>Forma {e.id} indisponível nesta base</h3><button onClick={()=>remove(e.uid)}>Remover</button></article>;
-      const issues=eligibility(p,run,region,index,e.uid);
-      return <article className="panel" key={e.uid}><div className="card-head"><div className="pokemon-cell"><Sprite pokemon={p}/><h3>{p.name}</h3></div><strong>{p.bst} BST</strong></div>
-        <div className="tags">{p.types.map(t=><Tag key={t} type={t}/>)}</div>
-        <Field label="Forma da linhagem"><select value={e.id} onChange={event=>change(e,{id:+event.target.value,moves:[]})}>{index.families.get(p.family)?.map(f=><option key={f.id} value={f.id}>{f.name} · {f.bst} BST</option>)}</select></Field>
-        <Field label="Origem anotada"><select value={e.origin} onChange={event=>change(e,{origin:event.target.value as Region})}>{regions.map(r=><option key={r}>{r}</option>)}</select></Field>
-        <Field label="Nível planejado"><input type="number" min="1" max="100" value={e.level} onChange={event=>change(e,{level:Math.min(100,Math.max(1,Math.trunc(+event.target.value)||1))})}/></Field>
-        <div className="moves-grid">{Array.from({length:4},(_,i)=><Field key={i} label={`Golpe ${i+1}`}><select value={e.moves[i]??0} onChange={event=>{
-          const moves=Array.from({length:4},(_,j)=>e.moves[j]??0);moves[i]=+event.target.value;
-          while(moves.length&&!moves.at(-1))moves.pop();
-          change(e,{moves});
-        }}><option value={0}>Escolher</option>{[...new Map(p.learn.map(m=>[m.id,m.name])).entries()].filter(([id])=>index.moves.has(id)).sort((a,b)=>a[1].localeCompare(b[1])).map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></Field>)}</div>
-        {issues.map(message=><small className="warning" key={message}>{message}</small>)}
-        <div className="actions"><button className="secondary compact" onClick={()=>onCalc(e)}>Calcular dano</button><button className="quiet compact" onClick={()=>remove(e.uid)}>Remover</button></div>
-      </article>;
-    })}</div>:<p className="empty">Adicione Pokémon pela Pokédex para preencher este time.</p>}
-    <div className="split-line"/><div className="section-head"><div><p className="eyebrow">Mt. Silver</p><h2>Time do Red</h2></div><strong className="count">{selected.length}/6 · {total(selected.map(x=>x.entry),index)} BST</strong></div>
-    {run.rules.budget&&<Field label="Orçamento próprio do Red"><input type="number" min="1" max="6000" value={run.redBudget} onChange={e=>setRun(s=>({...s,redBudgetCustom:true,redBudget:Math.min(6000,Math.max(1,Math.trunc(+e.target.value)||1))}))}/></Field>}
-    {failures.length?<div className="warning">{failures.join(' ')}</div>:<p className="status local">Distribuição válida</p>}
-    <div className="red-grid">{run.order.map(r=><div className="panel" key={r}><h3>{r}</h3>{!run.teams[r].length&&<small>Time vazio</small>}{run.teams[r].map(e=>{
-      const picked=run.red.includes(e.uid);
-      const same=selected.filter(p=>p.region===r).length;
-      const otherDouble=run.order.some(other=>other!==r&&selected.filter(p=>p.region===other).length===2);
-      const p=index.pokemon.get(e.id);
-      return <label className="check" key={e.uid}><input type="checkbox" checked={picked} disabled={!picked&&(selected.length>=6||same===2||same===1&&otherDouble)} onChange={()=>toggle(r,e.uid)}/>{p&&<Sprite pokemon={p}/>}<span>{p?.name??e.id}</span></label>;
-    })}</div>)}</div>
-  </section>;
 }
 
 function Battles({data,region,onCalc}:{data:Catalog;region:Region;onCalc:(p:Fighter|undefined,b:Battle)=>void}){

@@ -1,0 +1,151 @@
+import {useRef,useState,type Dispatch,type ReactNode,type SetStateAction} from 'react';
+import {matchup,typeLabels,types} from './damage';
+import {MovePicker,TypeIcon} from './move-picker';
+import {eligibility,redIssues,redTeam,teamSlots,total,type Index} from './planner';
+import {Sprite} from './sprite';
+import {regions,type Entry,type Pokemon,type Region,type Run,type SaveBook,type SaveSlot} from './types';
+
+type BuilderProps={
+  activeSlot:SaveSlot;run:Run;setRun:Dispatch<SetStateAction<Run>>;index:Index;book:SaveBook;
+  onSlot:(slot:SaveSlot,id?:string)=>void;onCreate:(name:string)=>void;
+  onRules:()=>void;onCalc:(e:Entry)=>void; pool:(position:number|undefined)=>ReactNode;
+};
+const ratio=(value:number)=>value===0?'immune':value<1?'resist':value>1?'weak':'neutral';
+const label=(slot:SaveSlot)=>slot==='Red'?'Time do Red':`Time de ${slot}`;
+
+export function coverage(type:string,team:(Pokemon|undefined)[],abilities:(string|undefined)[]=[]){
+  const factors=team.map((p,i)=>p?matchup(type,p.types,abilities[i]).multiplier:undefined);
+  return {factors,
+    immune:factors.filter(v=>v===0).length,
+    resist:factors.filter(v=>v!==undefined&&v>0&&v<1).length,
+    weak:factors.filter(v=>v!==undefined&&v>1).length};
+}
+
+function Coverage({entries,index}:{entries:(Entry|undefined)[];index:Index}){
+  const team=entries.map(e=>e&&index.pokemon.get(e.id));
+  const abilities=entries.map((e,i)=>e?.ability&&team[i]?.abilities.includes(e.ability)?e.ability:undefined);
+  const active=team.some(Boolean);
+  return <aside className="team-coverage panel">
+    <h3>Cobertura defensiva</h3>
+    <p className="subtext">Dano recebido por tipo. Inclui as habilidades selecionadas que afetam a efetividade.</p>
+    <div className="table-wrap"><table aria-label="Efetividade defensiva do time">
+      <thead><tr><th scope="col">Tipo</th>
+        {team.map((p,i)=><th scope="col" key={i} title={p?.name??`Vaga ${i+1}`} aria-label={p?.name??`Vaga ${i+1}`}>{p?<Sprite pokemon={p}/>:i+1}</th>)}
+        <th scope="col" title="Imunidades" aria-label="Imunidades">I</th><th scope="col" title="Resistências" aria-label="Resistências">R</th><th scope="col" title="Fraquezas" aria-label="Fraquezas">F</th>
+      </tr></thead>
+      <tbody>{types.map(type=>{
+        const {factors,immune,resist,weak}=coverage(type,team,abilities);
+        return <tr key={type}><th scope="row"><TypeIcon type={type}/></th>{factors.map((value,i)=><td key={i} data-match={value===undefined?undefined:ratio(value)}>{value===undefined?'—':`${value}x`}</td>)}
+          <td data-match={active&&immune?'immune':undefined}>{immune}</td><td data-match={active&&resist?'resist':undefined}>{resist}</td><td data-match={active&&weak?'weak':undefined}>{weak}</td></tr>;
+      })}</tbody>
+    </table></div>
+    <small className="coverage-key"><span data-match="immune">I Imunidades</span><span data-match="resist">R Resistências</span><span data-match="weak">F Fraquezas</span></small>
+  </aside>;
+}
+
+function TeamMember({entry,pokemon,run,region,index,position,change,remove,onCalc}:{entry:Entry;pokemon:Pokemon;run:Run;region:Region;index:Index;position:number;change:(patch:Partial<Entry>)=>void;remove:()=>void;onCalc:()=>void}){
+  const issues=eligibility(pokemon,run,region,index,entry.uid);
+  const moves=[...new Set(pokemon.learn.map(m=>m.id))].flatMap(id=>{
+    const move=index.moves.get(id);
+    return move?[move]:[];
+  }).sort((a,b)=>a.name.localeCompare(b.name));
+  return <article className="team-member">
+    <div className="team-member-top">
+      <span className="team-position">{position+1}</span><Sprite pokemon={pokemon}/>
+      <div><h3>{pokemon.name}</h3><small>{pokemon.types.map(t=>typeLabels[t]??t).join(' · ')} · {pokemon.bst} BST · Nv. {entry.level}</small></div>
+      <button className="quiet compact" aria-label={`Remover ${pokemon.name}`} onClick={remove}>×</button>
+    </div>
+    {issues.length>0&&<p className="warning">{issues.join(' · ')}</p>}
+    <details>
+      <summary>Editar Pokémon</summary>
+      <div className="moves-grid">
+        <label className="field"><span>Forma</span><select value={entry.id} onChange={e=>change({id:+e.target.value,moves:[],ability:undefined})}>{index.families.get(pokemon.family)?.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
+        <label className="field"><span>Origem</span><select value={entry.origin} onChange={e=>change({origin:e.target.value as Region})}>{regions.map(r=><option key={r}>{r}</option>)}</select></label>
+        <label className="field"><span>Nível</span><input type="number" min="1" max="100" value={entry.level} onChange={e=>change({level:Math.min(100,Math.max(1,Math.trunc(+e.target.value)||1))})}/></label>
+        <label className="field"><span>Habilidade</span><select value={entry.ability??''} onChange={e=>change({ability:e.target.value})}><option value="">Só tipagem</option>{pokemon.abilities.map(a=><option key={a}>{a}</option>)}</select></label>
+      </div>
+      <div className="team-moves">{Array.from({length:4},(_,i)=><MovePicker key={i} label={`Golpe ${i+1} de ${pokemon.name}`} value={entry.moves[i]??0} moves={moves} change={id=>{
+        const next=Array.from({length:4},(_,j)=>entry.moves[j]??0);
+        next[i]=id;
+        while(next.length&&!next.at(-1))next.pop();
+        change({moves:next});
+      }}/>)}</div>
+      <button className="secondary compact" onClick={onCalc}>Calcular dano</button>
+    </details>
+  </article>;
+}
+
+export function TeamBuilder({activeSlot,run,setRun,index,book,onSlot,onCreate,onRules,onCalc,pool}:BuilderProps){
+  const [position,setPosition]=useState<number>();
+  const [creating,setCreating]=useState(false);
+  const [name,setName]=useState('');
+  const candidates=useRef<HTMLDivElement>(null);
+  const activeSave=book.extras.find(save=>save.id===book.active);
+  const red=activeSlot==='Red';
+  const picks=redTeam(run);
+  const entries=red?picks.map(x=>x.entry):run.teams[activeSlot];
+  const slots=red?Array.from({length:6},(_,i)=>entries[i] as Entry|undefined):teamSlots(entries);
+  const bst=total(entries,index);
+  const budget=red?run.redBudget:run.rules.total;
+  const issues=red?redIssues(run,index):[];
+  function remove(uid:string){
+    setRun(s=>({...s,red:s.red.filter(id=>id!==uid),teams:red?s.teams:{...s.teams,[activeSlot]:
+      teamSlots(s.teams[activeSlot]).flatMap((e,i)=>e&&e.uid!==uid?[{...e,position:i}]:[])}}));
+  }
+  function canAddRed(r:Region,e:Entry){
+    if(run.red.includes(e.uid)||picks.length>=6)return false;
+    const same=picks.filter(x=>x.region===r).length;
+    if(same>=2||same===1&&run.order.some(other=>other!==r&&picks.filter(x=>x.region===other).length===2))return false;
+    const p=index.pokemon.get(e.id);
+    return !!p&&eligibility(p,{...run,rules:{...run.rules,budget:false}},r,index,e.uid).length===0&&(!run.rules.budget||bst+p.bst<=budget);
+  }
+  return <div className="team-workspace">
+    <div className="team-layout">
+      <aside className="team-saves panel">
+        <h3>Times salvos</h3>
+        <div className="save-slots">
+          {[...run.order,'Red' as const].map(slot=><button type="button" key={slot} className="team-save" aria-pressed={!activeSave&&activeSlot===slot} onClick={()=>{setPosition(undefined);onSlot(slot);}}>
+            <strong>{slot}</strong><small>{slot==='Red'?redTeam(book.run).length:book.run.teams[slot].length}/6</small>
+          </button>)}
+          {book.extras.map(save=><button type="button" key={save.id} className="team-save" aria-pressed={save.id===book.active} onClick={()=>onSlot(save.slot,save.id)}>
+            <span><strong>{save.name}</strong><small className="save-region">{save.slot}</small></span><small>{save.slot==='Red'?redTeam({...book.run,red:save.picks}).length:save.entries.length}/6</small>
+          </button>)}
+        </div>
+        {creating?<form className="new-save" onSubmit={e=>{e.preventDefault();if(name.trim()){onCreate(name.trim());setPosition(undefined);setName('');setCreating(false);}}}>
+          <small>Novo time de {activeSlot}</small>
+          <label className="field"><span>Nome do save</span><input autoFocus required maxLength={40} value={name} onChange={e=>setName(e.target.value)}/></label>
+          <div className="actions"><button className="compact" type="submit" disabled={!name.trim()}>Criar</button><button className="quiet compact" type="button" onClick={()=>setCreating(false)}>Cancelar</button></div>
+        </form>:<button className="secondary compact" onClick={()=>setCreating(true)}>+ Novo save</button>}
+      </aside>
+      <section className="section team-center">
+        <div className="section-head"><div><h2>{activeSave?.name??label(activeSlot)}</h2>{activeSave&&<small>{activeSlot}</small>}</div><strong className="count">{entries.length}/6 · {bst}{run.rules.budget?` / ${budget}`:''} BST</strong></div>
+        {red&&run.rules.budget&&<label className="field"><span>Orçamento próprio do Red</span><input type="number" min="1" max="6000" value={run.redBudget} onChange={e=>setRun(s=>({...s,redBudgetCustom:true,redBudget:Math.min(6000,Math.max(1,Math.trunc(+e.target.value)||1))}))}/></label>}
+        {red&&issues.length>0&&<p className="warning">{issues.join(' ')}</p>}
+        <div className="team-slot-grid" aria-label="Seis vagas do time">{slots.map((entry,i)=>{
+          const p=entry&&index.pokemon.get(entry.id);
+          if(!entry)return <button type="button" key={i} className="team-empty-slot" aria-label={`Vaga ${i+1} vazia`} aria-pressed={red?undefined:position===i} onClick={()=>{setPosition(red?undefined:i);candidates.current?.scrollIntoView({block:'start'});}}>
+            <span className="team-position">{i+1}</span><span className="slot-plus" aria-hidden="true">+</span><span>Vaga vazia</span>
+          </button>;
+          if(!p)return <div className="team-member" key={entry.uid}><p>Forma {entry.id} indisponível</p><button className="secondary compact" onClick={()=>remove(entry.uid)}>Remover</button></div>;
+          if(red)return <article className="team-member" key={entry.uid}><div className="team-member-top"><span className="team-position">{i+1}</span><Sprite pokemon={p}/><div><h3>{p.name}</h3><small>{picks[i].region} · {p.bst} BST</small></div><button className="quiet compact" aria-label={`Remover ${p.name}`} onClick={()=>remove(entry.uid)}>×</button></div><button className="secondary compact" onClick={()=>onCalc(entry)}>Calcular dano</button></article>;
+          return <TeamMember key={entry.uid} entry={entry} pokemon={p} index={index} run={run} region={activeSlot} position={i}
+            remove={()=>remove(entry.uid)} onCalc={()=>onCalc(entry)} change={patch=>setRun(s=>({...s,teams:{...s.teams,[activeSlot]:s.teams[activeSlot].map(e=>e.uid===entry.uid?{...e,...patch}:e)}}))}/>;
+        })}</div>
+      </section>
+      <Coverage entries={slots} index={index}/>
+    </div>
+    <div className="team-pool" ref={candidates}>
+      <div className="section-head"><div><h2>Pokémon elegíveis</h2>{!red&&position!==undefined&&!slots[position]&&<small>Adicionar à vaga {position+1}</small>}</div><button className="secondary" onClick={onRules}>Alterar regras</button></div>
+      {red?<div className="section red-candidates">
+        {run.order.map(region=><div key={region} className="panel"><h3>{region}</h3>
+          {run.teams[region].filter(e=>canAddRed(region,e)).map(entry=>{
+            const p=index.pokemon.get(entry.id)!;
+            return <div key={entry.uid} className="red-candidate"><Sprite pokemon={p}/><strong>{p.name}</strong>
+              <button className="secondary compact" aria-label={`Adicionar ${p.name} ao Red`} onClick={()=>setRun(s=>({...s,red:[...s.red,entry.uid]}))}>Adicionar</button></div>;
+          })}
+          {!run.teams[region].some(e=>canAddRed(region,e))&&<small>Sem candidatos elegíveis.</small>}
+        </div>)}
+      </div>:pool(position!==undefined&&!slots[position]?position:undefined)}
+    </div>
+  </div>;
+}

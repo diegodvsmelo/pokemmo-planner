@@ -11,6 +11,11 @@ export type Move = {id:number; name:string; type:string; category:string; power:
 export type Fighter = {name:string; level:number; moves:string[]; ability?:string|null; item?:string|null};
 export type Battle = {id:string; name:string; region:Region; gym:number|null; detail:string; party:Fighter[]; source:string; note?:string};
 export type Catalog = {schema:1; version:string; checkedAt:string; pokemon:Pokemon[]; moves:Move[]; battles:Battle[]};
-export type Entry = {uid:string; id:number; origin:Region; level:number; moves:number[]};
+export type Entry = {uid:string; id:number; origin:Region; level:number; moves:number[]; position?:number; ability?:string};
 export type Rules = {individual:boolean; max:number; wholeFamily:boolean; budget:boolean; total:number; unevolved:boolean; repeat:'allow'|'species'|'family'; outsideDex:boolean; transfer:boolean; market:boolean};
 export type Run = {schema:1; order:Region[]; rules:Rules; teams:Record<Region,Entry[]>; red:string[]; redBudget:number; redBudgetCustom?:boolean};
+export type SaveSlot = Region|'Red';
+export type TeamSave = {id:string;name:string}&(
+  {slot:Region;entries:Entry[]}|{slot:'Red';picks:string[];budget?:number}
+);
+export type SaveBook = {active?:string;run:Run;extras:TeamSave[]};

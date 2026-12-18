@@ -1,7 +1,9 @@
 import {describe,expect,it} from 'vitest';
 import catalogFile from '../public/data/catalog.json';
 import {initialRun,indexCatalog,eligibility,redIssues,total,access,capFor,availability,validateRun} from './planner';
-import {damage,defaultBuild,effectiveness,finalStat} from './damage';
+import {damage,defaultBuild,effectiveness,finalStat,matchup} from './damage';
+import {coverage} from './team-builder';
+import {teamSlots} from './planner';
 import {battleSprite} from './sprite';
 import type {Catalog,Run} from './types';
 
@@ -9,6 +11,30 @@ const catalog=catalogFile as Catalog;
 const dex=indexCatalog(catalog);
 const p=(id:number)=>dex.pokemon.get(id)!;
 const fresh=()=>structuredClone(initialRun);
+
+describe('slots e cobertura defensiva',()=>{
+  it('mantém vagas vazias e posiciona membros gravados na versão anterior',()=>{
+    const older={uid:'antigo',id:1,level:12,origin:'Kanto' as const,moves:[]};
+    const later={...older,uid:'novo',id:7,position:4};
+    expect(teamSlots([older,later]).map(e=>e?.uid)).toEqual(['antigo',undefined,undefined,undefined,'novo',undefined]);
+    expect(teamSlots([later])[4]?.uid).toBe('novo');
+  });
+  it('separa imunidades, resistências e fraquezas e ignora vagas vazias',()=>{
+    expect(coverage('GROUND',[p(81),p(12),p(69),undefined],['Levitate',undefined,undefined]))
+      .toEqual({factors:[0,0,1,undefined],immune:2,resist:0,weak:0});
+    expect(coverage('FIRE',[p(1),p(7),p(74),undefined]))
+      .toEqual({factors:[2,0.5,0.5,undefined],immune:0,resist:2,weak:1});
+  });
+  it('calcula imunidade por habilidade, quebra de imunidade e exceções do tipo',()=>{
+    expect(matchup('ELECTRIC',p(74).types).multiplier).toBe(0);
+    expect(matchup('GRASS',p(74).types).multiplier).toBe(4);
+    expect(matchup('WATER',p(170).types,'Water Absorb').multiplier).toBe(0);
+    expect(matchup('GROUND',p(81).types,'Levitate','Mold Breaker').multiplier).toBe(4);
+    expect(matchup('FIRE',p(143).types,'Thick Fat').multiplier).toBe(0.5);
+    expect(matchup('WATER',p(230).types).multiplier).toBe(0.25);
+    expect(matchup('FIGHTING',p(94).types,undefined,'Scrappy').multiplier).toBe(0.5);
+  });
+});
 
 describe('planejamento da campanha',()=>{
   it('distingue corte inclusivo por forma de corte pela linhagem',()=>{

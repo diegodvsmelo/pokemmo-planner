@@ -1,12 +1,13 @@
 import {useState} from 'react';
-import {damage,defaultBuild,finalStat,items,natures,typeLabels,type Build,type Context} from './damage';
+import {damage,defaultBuild,effectiveMove,finalStat,items,matchup,natures,typeLabels,type Build,type Context} from './damage';
 import {statKeys,type Battle,type Catalog,type Entry,type Fighter,type Move,type Pokemon,type Run,type StatKey} from './types';
 import type {Index} from './planner';
 import {Sprite} from './sprite';
+import {MovePicker} from './move-picker';
 
 export type CalcInput={attacker?:Entry;defender?:Fighter;battle?:Battle;level:number};
 type Side='left'|'right';
-type Slot={id:number;power?:number};
+type Slot={id:number};
 type Combatant={id:number;build:Build;hp:string;moves:Slot[];screen:boolean};
 const statLabel:Record<StatKey,string>={hp:'HP',attack:'Atq',defense:'Def',sp_attack:'Atq E.',sp_defense:'Def E.',speed:'Vel'};
 const number=(x:string,low:number,high:number)=>Math.min(high,Math.max(low,Math.trunc(Number(x))||0));
@@ -59,7 +60,7 @@ export function Calculator({data,index,run,initial}:{data:Catalog;index:Index;ru
     return value;
   }
   const [combatants,setCombatants]=useState<Record<Side,Combatant>>(()=>({
-    left:combatant(initial?.attacker?.id??25,initial?.attacker?.level??initial?.level??50,initial?.attacker?.moves),
+    left:entryValue(initial?.attacker),
     right:(initial?.defender&&fighterValue(initial.defender))??combatant(74,50),
   }));
   const [pick,setPick]=useState<{side:Side;i:number}>({side:'left',i:0});
@@ -74,6 +75,11 @@ export function Calculator({data,index,run,initial}:{data:Catalog;index:Index;ru
   const species=(side:Side)=>index.pokemon.get(combatants[side].id)??data.pokemon[0];
   const encounter=data.battles.find(b=>b.id===enemy);
   const setSide=(side:Side,value:Combatant)=>setCombatants(prev=>({...prev,[side]:value}));
+  function entryValue(entry:Entry|undefined){
+    const value=combatant(entry?.id??25,entry?.level??initial?.level??50,entry?.moves);
+    value.build.ability=entry?.ability??'';
+    return value;
+  }
   function chooseFighter(f:Fighter|undefined,i:string){
     setEnemyIndex(i);
     const value=f&&fighterValue(f);
@@ -88,11 +94,16 @@ export function Calculator({data,index,run,initial}:{data:Catalog;index:Index;ru
     const move=index.moves.get(slot.id);
     if(!move) return {message:'Escolha um golpe para calcular o dano.'};
     const target=combatants[other(side)];
+    const attacker=combatants[side];
+    const relevant=effectiveMove(move,conditions.weather);
+    const factor=damaging(move)&&!/^(hidden power|nature power)$/i.test(move.name)
+      ?matchup(relevant.type,species(other(side)).types,target.build.ability,attacker.build.ability).multiplier
+      :undefined;
     try{
-      return {result:damage(species(side),combatants[side].build,species(other(side)),target.build,move,{
-        ...conditions,screen:target.screen,currentHp:target.hp?+target.hp:undefined,manualPower:slot.power,
+      return {factor,result:damage(species(side),attacker.build,species(other(side)),target.build,move,{
+        ...conditions,screen:target.screen,currentHp:target.hp?+target.hp:undefined,attackerHp:attacker.hp?+attacker.hp:undefined,
       })};
-    }catch(error){return {message:error instanceof Error?error.message:'Não foi possível calcular.'};}
+    }catch(error){return {factor,message:error instanceof Error?error.message:'Não foi possível calcular.'};}
   }
   const selectedSlot=combatants[pick.side].moves[pick.i];
   const selectedMove=index.moves.get(selectedSlot.id);
@@ -103,7 +114,7 @@ export function Calculator({data,index,run,initial}:{data:Catalog;index:Index;ru
       <label className="field"><span>Carregar Pokémon de um time</span><select value={selectedTeam} onChange={e=>{
         setSelectedTeam(e.target.value);
         const entry=Object.values(run.teams).flat().find(p=>p.uid===e.target.value);
-        if(entry){setSide('left',combatant(entry.id,entry.level,entry.moves));setPick({side:'left',i:0});}
+        if(entry){setSide('left',entryValue(entry));setPick({side:'left',i:0});}
       }}><option value="">Atacante manual</option>{run.order.flatMap(r=>run.teams[r].map(e=><option key={e.uid} value={e.uid}>{r} · {index.pokemon.get(e.id)?.name??e.id}</option>))}</select></label>
       <label className="field"><span>Luta predefinida</span><select value={enemy} onChange={e=>{
         const id=e.target.value;setEnemy(id);
@@ -126,7 +137,8 @@ export function Calculator({data,index,run,initial}:{data:Catalog;index:Index;ru
             const label=side==='left'&&i===0?'Golpe':`Golpe ${i+1} — ${labelFor(side)}`;
             return <div className={`calc-move-row ${active?'active':''}`} key={i}>
               <span className="slot-number">{i+1}</span>
-              <select aria-label={label} value={slot.id} onChange={e=>changeSlot(side,i,{id:+e.target.value})}><option value={0}>Selecionar golpe</option>{options.map(m=><option key={m.id} value={m.id}>{m.name} · {m.power||'variável'}</option>)}</select>
+              <MovePicker label={label} value={slot.id} moves={options} change={id=>changeSlot(side,i,{id})}/>
+              <span className="multiplier" data-match={outcomeTone(o.factor)} title="Efetividade por tipo e habilidade aplicada">{o.factor===undefined?'—':`${o.factor}x`}</span>
               <button className="move-result" aria-pressed={active} onClick={()=>setPick({side,i})}>{o.result?`${pct(100*o.result.min/o.result.defHp)}–${pct(100*o.result.max/o.result.defHp)}`:slot.id?'Detalhes':'—'}</button>
             </div>;
           })}
@@ -142,7 +154,7 @@ export function Calculator({data,index,run,initial}:{data:Catalog;index:Index;ru
           {outcome.result.notes.map(note=><p className="warning" key={note}>{note}</p>)}
         </>:<p>{outcome.message}</p>}
       </div>
-      <label className="field"><span>Potência efetiva do golpe selecionado</span><input type="number" min="1" max="500" disabled={!selectedSlot.id} value={selectedSlot.power??''} placeholder="Potência da base" onChange={e=>changeSlot(pick.side,pick.i,{...selectedSlot,power:e.target.value?number(e.target.value,1,500):undefined})}/></label>
+      {outcome.factor!==undefined&&<div className="calc-effect"><small>Efetividade</small><strong className="multiplier" data-match={outcomeTone(outcome.factor)}>{outcome.factor}x</strong></div>}
     </div>
     <div className="calc-field">
       <strong>Campo</strong>
@@ -160,4 +172,8 @@ export function Calculator({data,index,run,initial}:{data:Catalog;index:Index;ru
     </div>
     <p className="subtext calc-note">As estimativas pressupõem que o golpe acerte. Os IVs, EVs, nature e efeitos de campo das predefinições são editáveis.</p>
   </section>;
+}
+
+function outcomeTone(value:number|undefined){
+  return value===0?'immune':value!==undefined&&value<1?'resist':value!==undefined&&value>1?'weak':'neutral';
 }

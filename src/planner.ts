@@ -33,8 +33,23 @@ export function eligibility(p:Pokemon, run:Run, region:Region, index:Index, edit
   return failures;
 }
 export const total = (entries:Entry[], index:Index) => entries.reduce((sum,e)=>sum+(index.pokemon.get(e.id)?.bst??0),0);
+export function teamSlots(entries:Entry[]){
+  const slots=Array<Entry|undefined>(6).fill(undefined);
+  const unplaced=[];
+  for(const entry of entries){
+    const position=entry.position;
+    if(position!==undefined&&Number.isInteger(position)&&position>=0&&position<slots.length&&!slots[position]) slots[position]=entry;
+    else unplaced.push(entry);
+  }
+  for(const entry of unplaced){
+    const position=slots.indexOf(undefined);
+    if(position!==-1) slots[position]=entry;
+  }
+  return slots;
+}
 export function redTeam(run:Run){
-  return run.order.flatMap(region=>run.teams[region].filter(e=>run.red.includes(e.uid)).map(entry=>({region,entry})));
+  const candidates=new Map(run.order.flatMap(region=>run.teams[region].map(entry=>[entry.uid,{region,entry}] as const)));
+  return run.red.flatMap(uid=>{const candidate=candidates.get(uid);return candidate?[candidate]:[];});
 }
 export function redIssues(run:Run,index:Index){
   const picks=redTeam(run);
@@ -56,7 +71,9 @@ function validEntry(e:unknown):e is Entry {
   const v=e as Entry;
   return typeof v.uid==='string' && v.uid.length>0 && Number.isInteger(v.id) && Number.isInteger(v.level) &&
     v.level>=1 && v.level<=100 && regions.includes(v.origin) && Array.isArray(v.moves) &&
-    v.moves.length<=4 && v.moves.every(Number.isInteger);
+    v.moves.length<=4 && v.moves.every(Number.isInteger) &&
+    (v.position===undefined||Number.isInteger(v.position)&&v.position>=0&&v.position<6) &&
+    (v.ability===undefined||typeof v.ability==='string');
 }
 export function validateRun(x:unknown,index?:Index):Run {
   if(!x||typeof x!=='object') throw new Error('Arquivo de run inválido.');

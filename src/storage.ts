@@ -1,4 +1,4 @@
-import type {Catalog,Run} from './types';
+import type {Catalog,SaveBook} from './types';
 
 type Manifest={schema:1;version:string;checkedAt:string;publishedAt:string;file:string;upstream?:string|null};
 let connection:Promise<IDBDatabase>|undefined;
@@ -28,7 +28,7 @@ async function save(key:string,value:unknown){
     tx.onerror=()=>reject(tx.error);
   });
 }
-export const saveRun=(run:Run)=>save('run',run);
+export const saveTeams=(book:SaveBook)=>save('team-saves',book);
 const catalogUrl=new URL('./data/',document.baseURI);
 async function json<T>(url:URL):Promise<T>{
   const result=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(12000)});
