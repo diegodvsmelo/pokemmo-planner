@@ -40,16 +40,21 @@ function root(id, seen = new Set()){
 const dex = new Map(dexRows.map(row=>[row.id,row]));
 const regions = ['Kanto','Johto','Hoenn','Sinnoh','Unova'];
 const unique = list => [...new Set(list)];
+const abilityName = ({name}) => name==='Lightningrod'?'Lightning Rod':name;
 const pokemon = source.filter(p=>identity.has(p.id)).map(p=>{
   const {base,name}=identity.get(p.id);
   const b=bases.get(base)??source.find(q=>q.id===base)??p;
   const match = w=>base===550 ? (w.form===1)===(p.id===665) : true;
+  const abilitySlots=p.abilities??b.abilities??[];
+  const regularAbilities=abilitySlots.slice(0,2).filter(a=>a.id>0).map(abilityName);
+  const hiddenAbility=abilitySlots[2]?.id>0?abilityName(abilitySlots[2]):undefined;
   return {
     id:p.id,base,family:root(base),name,types:unique(p.types),stats:p.stats,
     battleOnly:!bases.has(base),
     bst:Object.values(p.stats).reduce((sum,n)=>sum+n,0),
     dex:regions.filter(region=>dex.get(base)?.[region.toLowerCase()]>0),
-    abilities:unique((p.abilities??b.abilities??[]).map(a=>a.name)),
+    abilities:unique(abilitySlots.filter(a=>a.id>0).map(abilityName)),
+    defaultAbility:regularAbilities[0],hiddenAbility,
     parents:parents.get(base)??[], evolves:(p.evolutions??b.evolutions??[]).filter(e=>bases.has(e.id)),
     encounters:[
       ...(base===p.id||p.id===665 ? b.locations.filter(match).map(w=>({

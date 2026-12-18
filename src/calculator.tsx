@@ -1,8 +1,8 @@
 import {useState} from 'react';
-import {damage,defaultBuild,effectiveMove,finalStat,items,matchup,natures,type Build,type Context} from './damage';
+import {damage,defaultBuild,effectiveMove,finalStat,itemName,items,matchup,natures,type Build,type Context} from './damage';
 import {CategoryIcon,TypeIcon} from './battle-icons';
 import {statKeys,type Battle,type Catalog,type Entry,type Fighter,type Move,type Pokemon,type Run,type StatKey} from './types';
-import type {Index} from './planner';
+import {teamAbility,type Index} from './planner';
 import {Sprite} from './sprite';
 import {MoveFacts,MovePicker} from './move-picker';
 
@@ -57,7 +57,7 @@ export function Calculator({data,index,run,initial}:{data:Catalog;index:Index;ru
     if(!p) return;
     const ids=f.moves.map(name=>data.moves.find(m=>fold(m.name)===fold(name))?.id??0);
     const value=combatant(p.id,f.level,ids);
-    value.build={...value.build,ability:f.ability??'',item:f.item??''};
+    value.build={...value.build,ability:f.ability??'',item:itemName(f.item??'')};
     return value;
   }
   const [combatants,setCombatants]=useState<Record<Side,Combatant>>(()=>({
@@ -78,7 +78,10 @@ export function Calculator({data,index,run,initial}:{data:Catalog;index:Index;ru
   const setSide=(side:Side,value:Combatant)=>setCombatants(prev=>({...prev,[side]:value}));
   function entryValue(entry:Entry|undefined){
     const value=combatant(entry?.id??25,entry?.level??initial?.level??50,entry?.moves);
-    value.build.ability=entry?.ability??'';
+    if(entry){
+      value.build.ability=teamAbility(index.pokemon.get(entry.id),entry.ability);
+      value.build.item=itemName(entry.item);
+    }
     return value;
   }
   function chooseFighter(f:Fighter|undefined,i:string){

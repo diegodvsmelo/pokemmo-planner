@@ -30,7 +30,12 @@ export const natures=['Hardy','Docile','Serious','Bashful','Quirky',...Object.ke
 export type Build={level:number;ivs:Stats;evs:Stats;nature:string;ability:string;item:string;stage:number;burned:boolean};
 const stats=(n:number)=>Object.fromEntries(statKeys.map(key=>[key,n])) as Stats;
 export const defaultBuild=(level=50):Build=>({level,ivs:stats(31),evs:stats(0),nature:'Hardy',item:'',ability:'',stage:0,burned:false});
-export const items=['Choice Band','Choice Specs','Life Orb','Expert Belt','Eviolite','Assault Vest','Focus Sash','Light Ball','Leftovers'];
+export const items=['Assault Gear','Choice Band','Choice Specs','Eviolite','Expert Belt','Focus Sash','Leftovers','Life Orb','Light Ball'];
+export function itemName(value=''){
+  const name=value.trim();
+  if(name.toLowerCase()==='assault vest')return 'Assault Gear';
+  return items.find(item=>item.toLowerCase()===name.toLowerCase())??name;
+}
 export function finalStat(p:Pokemon,b:Build,key:StatKey){
   if(key==='hp'&&p.name==='Shedinja') return 1;
   const core=Math.floor((2*p.stats[key]+b.ivs[key]+Math.floor(b.evs[key]/4))*b.level/100);
@@ -104,7 +109,7 @@ export function damage(attacker:Pokemon, a:Build, defender:Pokemon, d:Build, ori
   if(phy&&['Huge Power','Pure Power'].includes(a.ability)) attack*=2;
   if(phy&&a.burned&&a.ability==='Guts') attack*=1.5;
   if(d.item==='Eviolite'&&defender.evolves.length) defense*=1.5;
-  if(!phy&&d.item==='Assault Vest') defense*=1.5;
+  if(!phy&&itemName(d.item)==='Assault Gear') defense*=1.5;
   if(!phy&&c.weather==='sand'&&defender.types.includes('ROCK')) defense*=1.5;
   if(!phy&&move.name==='Psyshock'){
     defense=finalStat(defender,d,'defense')*stage(crit?Math.min(0,d.stage):d.stage);
@@ -137,7 +142,7 @@ export function damage(attacker:Pokemon, a:Build, defender:Pokemon, d:Build, ori
   if(move.name==='Super Fang') notes.push('A estimativa de segundo golpe usa o mesmo HP inicial. O dano real do segundo golpe muda com o HP restante.');
   for(const b of [a,d]) {
     if(b.ability&&(!modeled.includes(b.ability)||ignored.includes(b.ability))) notes.push(`Efeito de ${b.ability} não modelado.`);
-    if(b.item&&!items.includes(b.item)) notes.push(`Efeito de ${b.item} não modelado.`);
+    if(b.item&&!items.includes(itemName(b.item))) notes.push(`Efeito de ${b.item} não modelado.`);
   }
   if(crit!==c.critical) notes.push('A habilidade do defensor impede crítico.');
   return {defHp,hp,min,max,type:multiplier,ohko:100*first.filter(n=>n>=hp).length/16,

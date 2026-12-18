@@ -5,3 +5,15 @@ Planeje suas equipes para as campanhas de Kanto, Johto, Hoenn, Sinnoh e Unova e 
 [Acessar o Atlas de campanha](https://diegodvsmelo.github.io/pokemmo-planner/)
 
 Projeto comunitário sem vínculo com o PokeMMO.
+
+## Referências externas
+
+- [PokeMMO Hub, dados do jogo](https://github.com/PokeMMO-Tools/pokemmo-hub/tree/main/src/data/pokemmo)
+- [Cliente oficial do PokeMMO, ícones de tipos e categorias de golpes](https://pokemmo.com/en/downloads/)
+- [PokéAPI, sprites de batalha de Black & White](https://github.com/PokeAPI/sprites)
+- [PikaMMO, fichas de campanha](https://www.pikammo.fr/Pokemmo/en/npcs)
+- [X-Ray Vision, equipes de chefes no PokeMMO](https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/)
+- [Referência comunitária da tabela de tipos do PokeMMO](https://forums.pokemmo.com/index.php?/topic/160440-pokemmo-damage-calculator/)
+- [Guia de progressão no fórum do PokeMMO](https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/)
+- [Changelog de encontros de 2026](https://forums.pokemmo.com/index.php?/topic/199536-changelog-shiny-wars-2026/)
+- [PokeMMO Wiki, itens equipáveis](https://pokemmo.shoutwiki.com/wiki/Hold_Items)

@@ -14,6 +14,13 @@ export function indexCatalog(data:Catalog) {
 }
 export type Index = ReturnType<typeof indexCatalog>;
 
+export function teamAbility(pokemon:Pokemon|undefined,selected?:string){
+  if(!pokemon)return '';
+  if(selected&&pokemon.abilities.includes(selected))return selected;
+  if(selected==='Lightningrod'&&pokemon.abilities.includes('Lightning Rod'))return 'Lightning Rod';
+  return pokemon.defaultAbility??pokemon.abilities.find(a=>a!=='--'&&a!==pokemon.hiddenAbility)??'';
+}
+
 export function eligibility(p:Pokemon, run:Run, region:Region, index:Index, editing?:string) {
   const rules=run.rules;
   const failures:string[]=[];
@@ -69,11 +76,12 @@ export function redIssues(run:Run,index:Index){
 function validEntry(e:unknown):e is Entry {
   if(!e||typeof e!=='object') return false;
   const v=e as Entry;
-  return typeof v.uid==='string' && v.uid.length>0 && Number.isInteger(v.id) && Number.isInteger(v.level) &&
-    v.level>=1 && v.level<=100 && regions.includes(v.origin) && Array.isArray(v.moves) &&
+  return typeof v.uid==='string' && v.uid.length>0 && Number.isInteger(v.id) &&
+    (v.level===undefined||Number.isInteger(v.level)&&v.level>=1&&v.level<=100) &&
+    (v.origin===undefined||regions.includes(v.origin)) && Array.isArray(v.moves) &&
     v.moves.length<=4 && v.moves.every(Number.isInteger) &&
     (v.position===undefined||Number.isInteger(v.position)&&v.position>=0&&v.position<6) &&
-    (v.ability===undefined||typeof v.ability==='string');
+    (v.ability===undefined||typeof v.ability==='string') && (v.item===undefined||typeof v.item==='string'&&v.item.length<=80);
 }
 export function validateRun(x:unknown,index?:Index):Run {
   if(!x||typeof x!=='object') throw new Error('Arquivo de run inválido.');

@@ -1,7 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import catalogFile from '../public/data/catalog.json';
-import {initialRun,indexCatalog,eligibility,redIssues,total,access,capFor,availability,validateRun} from './planner';
-import {damage,defaultBuild,effectiveness,finalStat,matchup} from './damage';
+import {initialRun,indexCatalog,eligibility,redIssues,total,access,capFor,availability,teamAbility,validateRun} from './planner';
+import {damage,defaultBuild,effectiveness,finalStat,itemName,matchup} from './damage';
 import {coverage} from './team-builder';
 import {teamSlots} from './planner';
 import {battleSprite} from './sprite';
@@ -18,6 +18,13 @@ describe('slots e cobertura defensiva',()=>{
     const later={...older,uid:'novo',id:7,position:4};
     expect(teamSlots([older,later]).map(e=>e?.uid)).toEqual(['antigo',undefined,undefined,undefined,'novo',undefined]);
     expect(teamSlots([later])[4]?.uid).toBe('novo');
+  });
+  it('prefere a habilidade normal e preserva uma habilidade oculta escolhida',()=>{
+    expect(p(1).hiddenAbility).toBe('Chlorophyll');
+    expect(teamAbility(p(1))).toBe('Overgrow');
+    expect(teamAbility(p(1),'Chlorophyll')).toBe('Chlorophyll');
+    expect(teamAbility(p(1),'Levitate')).toBe('Overgrow');
+    expect(teamAbility(p(479))).toBe('Levitate');
   });
   it('separa imunidades, resistências e fraquezas e ignora vagas vazias',()=>{
     expect(coverage('GROUND',[p(81),p(12),p(69),undefined],['Levitate',undefined,undefined]))
@@ -96,6 +103,8 @@ describe('planejamento da campanha',()=>{
   it('faz o arquivo da run voltar ao mesmo estado, inclusive slots vazios de golpes',()=>{
     const run:Run=fresh();
     run.teams.Kanto=[{uid:'p',id:25,origin:'Kanto',level:10,moves:[0,33]}];
+    run.teams.Johto=[{uid:'q',id:163,moves:[],item:'Oran Berry'}];
+    expect(itemName('Assault Vest')).toBe('Assault Gear');
     expect(validateRun(JSON.parse(JSON.stringify(run)),dex)).toEqual(run);
     run.teams.Johto=run.teams.Kanto;
     expect(()=>validateRun(run,dex)).toThrow();

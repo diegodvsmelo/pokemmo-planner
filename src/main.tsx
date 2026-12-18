@@ -105,6 +105,15 @@ function App(){
   const gymList=badge===null?[]:data.battles.filter(b=>b.region===region&&b.gym===badge+1);
   const gym=gymList.find(b=>b.id===selectedGym)??gymList[0];
   const cap=capFor(data,region,badge,gym?.id);
+  const milestone=<div className="milestone-controls">
+    <Field label="Marco da campanha"><select value={badge??''} onChange={e=>{setBadge(e.target.value===''?null:+e.target.value);setSelectedGym('');}}>
+      <option value="">Sem marco</option>
+      {Array.from({length:8},(_,i)=>{const b=data.battles.find(x=>x.region===region&&x.gym===i+1);return <option key={i} value={i}>Antes de {b?.name??`ginásio ${i+1}`}</option>;})}
+      <option value={8}>Antes da Liga</option>
+    </select></Field>
+    {gymList.length>1&&<Field label="Líder de Striaton"><select value={gym.id} onChange={e=>setSelectedGym(e.target.value)}>{gymList.map(g=><option key={g.id} value={g.id}>{g.name}</option>)}</select></Field>}
+    {badge!==null&&<div className="cap"><small>{badge===8?'Limite regional':'Nível do ás'}</small><strong>{cap??'A conferir'}</strong></div>}
+  </div>;
   const openCalc=(attacker?:Entry,defender?:Fighter,battle?:Battle)=>{
     setCalc({attacker,defender,battle,level:cap??50});
     setTab('Calculadora');
@@ -123,9 +132,7 @@ function App(){
     const errors=eligibility(p,run,region,index!);
     if(run.teams[region].length>=6) errors.push('O time planejado já tem seis vagas preenchidas.');
     if(errors.length){setNotice(errors.join('. '));return;}
-    const a=availability(p,region,badge,cap,run,index!);
-    const origin=a.encounter?.region??region;
-    const entry:Entry={uid:crypto.randomUUID(),id:p.id,origin,level:cap??a.level??1,moves:[]};
+    const entry:Entry={uid:crypto.randomUUID(),id:p.id,moves:[]};
     setRun(s=>{
       const slots=teamSlots(s.teams[region]);
       const position=preferred!==undefined&&!slots[preferred]?preferred:slots.indexOf(undefined);
@@ -141,7 +148,7 @@ function App(){
     const link=document.createElement('a');link.href=url;link.download='atlas-run.json';link.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
-  return <div className="app">
+  return <div className={`app${tab==='Times'?' team-page':''}`}>
     <header className="top">
       <div className="brand"><img src="./icon.svg" alt=""/><div><strong>Atlas de campanha</strong><small>Planejador PokeMMO</small></div></div>
       <nav aria-label="Seções">{tabs.map(t=><button key={t} aria-current={tab===t?'page':undefined} onClick={()=>setTab(t)}>{t}</button>)}</nav>
@@ -152,21 +159,15 @@ function App(){
         <div><p className="eyebrow">Kanto a Unova</p><h1>Planeje a sua campanha.</h1><p>Encontre opções para o próximo ginásio e monte o time que vai enfrentar o Red.</p></div>
         <div className="hero-data"><span>{catalog.offline?'Base em cache':'Base PokeMMO'}</span><strong>{data.pokemon.filter(p=>!p.battleOnly).length} formas</strong><small>Verificada em {date(catalog.manifest.checkedAt)}</small><small>Versão {data.version}</small><button className="quiet" disabled={refreshing} onClick={()=>setReload(n=>n+1)}>{refreshing?'Verificando…':'Verificar atualização'}</button></div>
       </section>}
-      {tab!=='Calculadora'&&!(tab==='Times'&&viewRed)&&<section className="route-bar" aria-label="Região e marco">
+      {(tab==='Pokédex'||tab==='Combates')&&<section className="route-bar" aria-label="Região e marco">
         <div className="region-tabs">{run.order.map((r,i)=><button key={r} aria-pressed={r===region} onClick={()=>selectSlot(r)}><span>{i+1}</span>{r}</button>)}</div>
-        <Field label="Marco da campanha"><select value={badge??''} onChange={e=>{setBadge(e.target.value===''?null:+e.target.value);setSelectedGym('');}}>
-          <option value="">Sem marco</option>
-          {Array.from({length:8},(_,i)=>{const b=data.battles.find(x=>x.region===region&&x.gym===i+1);return <option key={i} value={i}>Antes de {b?.name??`ginásio ${i+1}`}</option>;})}
-          <option value={8}>Antes da Liga</option>
-        </select></Field>
-        {gymList.length>1&&<Field label="Líder de Striaton"><select value={gym.id} onChange={e=>setSelectedGym(e.target.value)}>{gymList.map(g=><option key={g.id} value={g.id}>{g.name}</option>)}</select></Field>}
-        {badge!==null&&<div className="cap"><small>{badge===8?'Limite regional':'Nível do ás'}</small><strong>{cap??'A conferir'}</strong></div>}
+        {milestone}
       </section>}
       {run.rules.budget&&tab==='Pokédex'&&<p className="budget-line" aria-live="polite"><strong>{total(run.teams[region],index)} / {run.rules.total} BST</strong> · {run.teams[region].length}/6 no time de {region}</p>}
       {notice&&<div className="notice" role="status">{notice}<button aria-label="Dispensar aviso" onClick={()=>setNotice('')}>×</button></div>}
       {tab==='Pokédex'&&<Dex key={region} {...{data,index,run,region,badge,cap}} open={p=>{setDetailPosition(undefined);setDetail(p.id);}} add={add} />}
       {tab==='Times'&&<TeamBuilder key={`${book.active}:${viewRed?'Red':region}`} {...{index,run,setRun,book}} activeSlot={viewRed?'Red':region}
-        onCalc={entry=>openCalc(entry)} onSlot={selectSlot} onRules={()=>setTab('Regras')} onCreate={createSave}
+        milestone={viewRed?undefined:milestone} onCalc={entry=>openCalc(entry)} onSlot={selectSlot} onRules={()=>setTab('Regras')} onCreate={createSave}
         pool={position=><Dex key={region} embedded {...{data,index,run,region,badge,cap}} open={p=>{setDetailPosition(position);setDetail(p.id);}} add={p=>add(p,position)}/>}/>}
       {tab==='Combates'&&<Battles {...{data,region}} onCalc={(fighter,battle)=>openCalc(undefined,fighter,battle)} />}
       {tab==='Calculadora'&&<Calculator key={JSON.stringify(calc)} {...{data,index,run}} initial={calc}/>}
