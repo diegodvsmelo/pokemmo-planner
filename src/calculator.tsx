@@ -1,12 +1,12 @@
-import {useState} from 'react';
+import {useRef,useState,type Ref} from 'react';
 import {damage,defaultBuild,effectiveMove,finalStat,itemName,items,matchup,natures,type Build,type Context} from './damage';
 import {CategoryIcon,TypeIcon} from './battle-icons';
-import {statKeys,type Battle,type Catalog,type Entry,type Fighter,type Move,type Pokemon,type Run,type StatKey} from './types';
-import {teamAbility,type Index} from './planner';
+import {statKeys,type Battle,type Catalog,type Entry,type Fighter,type Move,type Pokemon,type Run,type SaveSlot,type StatKey} from './types';
+import {redTeam,teamAbility,teamSlots,type Index} from './planner';
 import {Sprite} from './sprite';
 import {MoveFacts,MovePicker} from './move-picker';
 
-export type CalcInput={attacker?:Entry;defender?:Fighter;battle?:Battle;level:number};
+export type CalcInput={attacker?:Entry;battle?:Battle;level:number};
 type Side='left'|'right';
 type Slot={id:number};
 type Combatant={id:number;build:Build;hp:string;moves:Slot[];screen:boolean};
@@ -22,14 +22,14 @@ const pct=(value:number)=>`${value.toFixed(1).replace('.',',')}%`;
 
 function labelFor(side:Side){return side==='left'?'Seu Pokémon':'Adversário';}
 
-function BuildEditor({side,pokemon,value,update,choose,catalog}:{side:Side;pokemon:Pokemon;value:Combatant;update:(v:Combatant)=>void;choose:(n:number)=>void;catalog:Catalog}){
+function BuildEditor({side,pokemon,value,update,choose,catalog,heading}:{side:Side;pokemon:Pokemon;value:Combatant;update:(v:Combatant)=>void;choose:(n:number)=>void;catalog:Catalog;heading?:Ref<HTMLHeadingElement>}){
   const {build,hp,screen}=value;
   const setBuild=(b:Partial<Build>)=>update({...value,build:{...build,...b}});
   const title=labelFor(side);
   return <article className="panel build calc-build">
     <div className="calc-mon">
       <Sprite pokemon={pokemon} large/>
-      <div><p className="eyebrow">{title}</p><h3>{pokemon.name}</h3><span className="team-member-facts"><span className="move-icons">{pokemon.types.map(t=><TypeIcon key={t} type={t}/>)}</span><small>{pokemon.bst} BST</small></span></div>
+      <div><p className="eyebrow">{title}</p><h3 ref={heading} tabIndex={heading?-1:undefined}>{pokemon.name}</h3><span className="team-member-facts"><span className="move-icons">{pokemon.types.map(t=><TypeIcon key={t} type={t}/>)}</span><small>{pokemon.bst} BST</small></span></div>
     </div>
     <div className="moves-grid calc-attributes">
       <label className="field calc-species"><span>Pokémon</span><select aria-label={`Espécie — ${title}`} value={pokemon.id} onChange={e=>choose(+e.target.value)}>{catalog.pokemon.map(p=><option value={p.id} key={p.id}>{p.name}</option>)}</select></label>
@@ -51,7 +51,7 @@ function BuildEditor({side,pokemon,value,update,choose,catalog}:{side:Side;pokem
   </article>;
 }
 
-export function Calculator({data,index,run,initial}:{data:Catalog;index:Index;run:Run;initial?:CalcInput}){
+export function Calculator({data,index,run,team,initial}:{data:Catalog;index:Index;run:Run;team:SaveSlot;initial?:CalcInput}){
   function fighterValue(f:Fighter):Combatant|undefined {
     const p=data.pokemon.find(p=>fold(p.name)===fold(f.name));
     if(!p) return;
@@ -60,29 +60,61 @@ export function Calculator({data,index,run,initial}:{data:Catalog;index:Index;ru
     value.build={...value.build,ability:f.ability??'',item:itemName(f.item??'')};
     return value;
   }
+  const initialFighter=initial?.battle?.party[0];
+  const detailsHeading=useRef<HTMLHeadingElement>(null);
   const [combatants,setCombatants]=useState<Record<Side,Combatant>>(()=>({
-    left:entryValue(initial?.attacker),
-    right:(initial?.defender&&fighterValue(initial.defender))??combatant(74,50),
+    left:entryValue(initial?.attacker,initial?.battle),
+    right:(initialFighter&&fighterValue(initialFighter))??combatant(74,50),
   }));
   const [pick,setPick]=useState<{side:Side;i:number}>({side:'left',i:0});
   const [allMoves,setAllMoves]=useState(false);
   const [conditions,setConditions]=useState<Context>({weather:'none',critical:false,screen:false,spread:false});
   const [enemy,setEnemy]=useState(initial?.battle?.id??'');
-  const [enemyIndex,setEnemyIndex]=useState(()=>{
-    const i=initial?.battle?.party.indexOf(initial.defender!)??-1;
-    return i>=0?String(i):'';
-  });
+  const [enemyIndex,setEnemyIndex]=useState(initialFighter?'0':'');
   const [selectedTeam,setSelectedTeam]=useState(initial?.attacker?.uid??'');
   const species=(side:Side)=>index.pokemon.get(combatants[side].id)??data.pokemon[0];
   const encounter=data.battles.find(b=>b.id===enemy);
+  const activeTeam=slotFor(encounter);
+  const members=membersFor(activeTeam);
+  const teamLabel=activeTeam==='Red'?'Pokémon do time contra o Red':`Pokémon do time de ${activeTeam}`;
   const setSide=(side:Side,value:Combatant)=>setCombatants(prev=>({...prev,[side]:value}));
-  function entryValue(entry:Entry|undefined){
-    const value=combatant(entry?.id??25,entry?.level??initial?.level??50,entry?.moves);
+  function slotFor(battle?:Battle):SaveSlot{
+    return battle?.id==='red-0'?'Red':battle?.region??team;
+  }
+  function membersFor(slot:SaveSlot){
+    const entries=slot==='Red'?redTeam(run).map(p=>p.entry):teamSlots(run.teams[slot]);
+    return entries.filter((e):e is Entry=>e!==undefined&&index.pokemon.has(e.id));
+  }
+  function entryValue(entry:Entry|undefined,battle?:Battle){
+    const level=battle?.party.length?Math.max(...battle.party.map(p=>p.level)):initial?.level??50;
+    const value=combatant(entry?.id??25,entry?.level??level,entry?.moves);
     if(entry){
       value.build.ability=teamAbility(index.pokemon.get(entry.id),entry.ability);
       value.build.item=itemName(entry.item);
     }
     return value;
+  }
+  function chooseMember(id:string){
+    const entry=members.find(e=>e.uid===id);
+    setSelectedTeam(entry?.uid??'');
+    setSide('left',entryValue(entry,encounter));
+    setPick({side:'left',i:0});
+    if(entry)window.requestAnimationFrame(()=>{
+      const heading=detailsHeading.current;
+      heading?.focus({preventScroll:true});
+      heading?.scrollIntoView({block:'start'});
+    });
+  }
+  function chooseBattle(id:string){
+    const battle=data.battles.find(b=>b.id===id);
+    setEnemy(id);
+    const first=battle?.party[0];
+    chooseFighter(first,first?'0':'');
+    if(selectedTeam&&!membersFor(slotFor(battle)).some(e=>e.uid===selectedTeam)){
+      setSelectedTeam('');
+      setSide('left',entryValue(undefined,battle));
+      setPick({side:'left',i:0});
+    }
   }
   function chooseFighter(f:Fighter|undefined,i:string){
     setEnemyIndex(i);
@@ -115,16 +147,11 @@ export function Calculator({data,index,run,initial}:{data:Catalog;index:Index;ru
   return <section className="section calc-section">
     <div className="section-head"><div><p className="eyebrow">Confrontos</p><h1>Calculadora de dano</h1></div></div>
     <div className="filters calc-load">
-      <label className="field"><span>Carregar Pokémon de um time</span><select value={selectedTeam} onChange={e=>{
-        setSelectedTeam(e.target.value);
-        const entry=Object.values(run.teams).flat().find(p=>p.uid===e.target.value);
-        if(entry){setSide('left',entryValue(entry));setPick({side:'left',i:0});}
-      }}><option value="">Atacante manual</option>{run.order.flatMap(r=>run.teams[r].map(e=><option key={e.uid} value={e.uid}>{r} · {index.pokemon.get(e.id)?.name??e.id}</option>))}</select></label>
-      <label className="field"><span>Luta predefinida</span><select value={enemy} onChange={e=>{
-        const id=e.target.value;setEnemy(id);
-        const f=data.battles.find(b=>b.id===id)?.party[0];chooseFighter(f,f?'0':'');
-      }}><option value="">Defensor manual</option>{data.battles.map(b=><option key={b.id} value={b.id}>{b.region} · {b.name}{b.gym?'':` · ${b.detail}`}</option>)}</select></label>
-      {!!encounter?.party.length&&<label className="field"><span>Adversário da luta</span><select value={enemyIndex} onChange={e=>chooseFighter(encounter.party[+e.target.value],e.target.value)}><option value="">Escolher</option>{encounter.party.map((f,i)=><option key={i} value={i}>{f.name} · nv. {f.level}</option>)}</select></label>}
+      <label className="field"><span>{teamLabel}</span><select aria-label={teamLabel} value={selectedTeam} onChange={e=>chooseMember(e.target.value)}>
+        <option value="">Atacante manual</option>{members.map(e=><option key={e.uid} value={e.uid}>{index.pokemon.get(e.id)?.name}</option>)}
+      </select>{members.length===0&&<small>Time sem Pokémon salvos.</small>}</label>
+      <label className="field"><span>Luta predefinida</span><select value={enemy} onChange={e=>chooseBattle(e.target.value)}><option value="">Defensor manual</option>{data.battles.map(b=><option key={b.id} value={b.id}>{b.region} · {b.name}{b.gym?'':` · ${b.detail}`}</option>)}</select></label>
+      {!!encounter?.party.length&&<label className="field"><span>Adversário da luta</span><select value={enemyIndex} onChange={e=>chooseFighter(encounter.party[+e.target.value],e.target.value)}><option value="" disabled>Escolher</option>{encounter.party.map((f,i)=><option key={i} value={i}>{f.name} · nv. {f.level}</option>)}</select></label>}
     </div>
     {encounter?.note&&<p className="warning">{encounter.note}</p>}
     <div className="calc-board">
@@ -168,7 +195,7 @@ export function Calculator({data,index,run,initial}:{data:Catalog;index:Index;ru
       {([['critical','Golpe crítico'],['spread','Múltiplos alvos']] as const).map(([key,label])=><label className="check" key={key}><input type="checkbox" checked={conditions[key]} onChange={e=>setConditions({...conditions,[key]:e.target.checked})}/>{label}</label>)}
     </div>
     <div className="settings-grid">
-      {sides.map(side=><BuildEditor key={side} side={side} pokemon={species(side)} value={combatants[side]}
+      {sides.map(side=><BuildEditor key={side} side={side} pokemon={species(side)} value={combatants[side]} heading={side==='left'?detailsHeading:undefined}
         choose={id=>{
           if(side==='left')setSelectedTeam('');else setEnemyIndex('');
           setSide(side,combatant(id,combatants[side].build.level));

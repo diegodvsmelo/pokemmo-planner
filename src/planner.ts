@@ -25,6 +25,7 @@ export function eligibility(p:Pokemon, run:Run, region:Region, index:Index, edit
   const rules=run.rules;
   const failures:string[]=[];
   if(p.battleOnly) failures.push('Forma disponível somente como defensor no catálogo');
+  if(p.unavailable) failures.push('Sem obtenção registrada na base');
   if (rules.individual && p.bst>rules.max) failures.push(`BST acima de ${rules.max}`);
   if (rules.individual && rules.wholeFamily && index.families.get(p.family)?.some(f=>!f.evolves.length && f.id===f.base && f.bst>rules.max))
     failures.push('Uma forma final da linhagem excede o teto');
@@ -196,9 +197,10 @@ export function capFor(data:Catalog,region:Region,badge:number|null,battleId?:st
   const battle=battles.find(b=>b.id===battleId)??battles[0];
   return battle?.party.length ? Math.max(...battle.party.map(p=>p.level)) : null;
 }
-export type Availability = {kind:'local'|'transfer'|'market'|'later'|'unknown'; text:string; detail:string; encounter?:Encounter; level?:number};
+export type Availability = {kind:'local'|'transfer'|'market'|'later'|'unknown'|'unavailable'; text:string; detail:string; encounter?:Encounter; level?:number};
 export function availability(p:Pokemon,region:Region,badge:number|null,cap:number|null,run:Run,index:Index,
   matches:(encounter:Encounter)=>boolean=()=>true):Availability {
+  if(p.battleOnly||p.unavailable)return {kind:'unavailable',text:'Sem obtenção',detail:p.battleOnly?'Forma de batalha na base.':'Sem método de obtenção registrado na base do PokeMMO.'};
   const ancestors=(candidate:Pokemon):{pokemon:Pokemon; level:number; evolution:string[]}[]=>{
     const gathered=[{pokemon:candidate,level:0,evolution:[] as string[]}];
     for(const id of candidate.parents){

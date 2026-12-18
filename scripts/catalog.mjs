@@ -15,6 +15,8 @@ await fs.mkdir(folder,{recursive:true});
 const battles = JSON.parse(await fs.readFile('data/battles.json','utf8'));
 const gifts = JSON.parse(await fs.readFile('data/gifts.json','utf8'));
 const [source,dexRows,moveRows] = await Promise.all(['monster','dex','moves'].map(read));
+const dex = new Map(dexRows.map(row=>[row.id,row]));
+const regions = ['Kanto','Johto','Hoenn','Sinnoh','Unova'];
 const identity = new Map();
 const bases = new Map(source.filter(p=>p.obtainable && p.id>=1 && p.id<=649).map(p=>[p.id,p]));
 for(const p of bases.values()){
@@ -26,6 +28,10 @@ for(const p of bases.values()){
 }
 const battleOnly = new Map([[643,{base:643,name:'Reshiram'}],[487,{base:487,name:'Giratina'}],[656,{base:487,name:'Giratina (Origin Form)'}]]);
 for(const [id,form] of battleOnly) if(!identity.has(id)) identity.set(id,form);
+for(const p of source){
+  if(p.id>=1 && p.id<=649 && !identity.has(p.id) && regions.some(region=>dex.get(p.id)?.[region.toLowerCase()]>0))
+    identity.set(p.id,{base:p.id,name:p.name});
+}
 const parents = new Map();
 for(const p of bases.values()) for(const edge of p.evolutions??[]){
   const list=parents.get(edge.id)??[];
@@ -37,20 +43,21 @@ function root(id, seen = new Set()){
   seen.add(id);
   return parents.get(id)?.[0] ? root(parents.get(id)[0],seen) : id;
 }
-const dex = new Map(dexRows.map(row=>[row.id,row]));
-const regions = ['Kanto','Johto','Hoenn','Sinnoh','Unova'];
 const unique = list => [...new Set(list)];
 const abilityName = ({name}) => name==='Lightningrod'?'Lightning Rod':name;
 const pokemon = source.filter(p=>identity.has(p.id)).map(p=>{
   const {base,name}=identity.get(p.id);
   const b=bases.get(base)??source.find(q=>q.id===base)??p;
+  const obtainable=bases.has(base);
+  const defenderOnly=!obtainable&&battleOnly.has(p.id);
   const match = w=>base===550 ? (w.form===1)===(p.id===665) : true;
   const abilitySlots=p.abilities??b.abilities??[];
   const regularAbilities=abilitySlots.slice(0,2).filter(a=>a.id>0).map(abilityName);
   const hiddenAbility=abilitySlots[2]?.id>0?abilityName(abilitySlots[2]):undefined;
   return {
     id:p.id,base,family:root(base),name,types:unique(p.types),stats:p.stats,
-    battleOnly:!bases.has(base),
+    battleOnly:defenderOnly,
+    unavailable:!obtainable&&!defenderOnly,
     bst:Object.values(p.stats).reduce((sum,n)=>sum+n,0),
     dex:regions.filter(region=>dex.get(base)?.[region.toLowerCase()]>0),
     abilities:unique(abilitySlots.filter(a=>a.id>0).map(abilityName)),

@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
 import {createRoot} from 'react-dom/client';
-import {regions,type Battle,type Catalog,type Entry,type Fighter,type Pokemon,type Region,type Run,type SaveBook,type SaveSlot,type TeamSave} from './types';
+import {regions,type Battle,type Catalog,type Entry,type Pokemon,type Region,type Run,type SaveBook,type SaveSlot,type TeamSave} from './types';
 import {access,availability,capFor,eligibility,evolutionLabel,indexCatalog,initialRun,redTeam,teamSlots,total,validateRun,type Index} from './planner';
 import {typeLabels,types} from './damage';
 import {Calculator,type CalcInput} from './calculator';
@@ -13,7 +13,7 @@ import './style.css';
 
 const tabs=['Pokédex','Times','Combates','Calculadora','Regras'] as const;
 type Tab=typeof tabs[number];
-const labels={local:'Local',transfer:'Transferência',market:'GTL',later:'Depois do marco',unknown:'A conferir'};
+const labels={local:'Local',transfer:'Transferência',market:'GTL',later:'Depois do marco',unknown:'A conferir',unavailable:'Sem obtenção'};
 const date=(value:string)=>new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'}).format(new Date(value));
 const normalize=(x:string)=>x.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
 export function Field({label,children}:{label:string;children:ReactNode}) {return <label className="field"><span>{label}</span>{children}</label>;}
@@ -114,9 +114,10 @@ function App(){
     {gymList.length>1&&<Field label="Líder de Striaton"><select value={gym.id} onChange={e=>setSelectedGym(e.target.value)}>{gymList.map(g=><option key={g.id} value={g.id}>{g.name}</option>)}</select></Field>}
     {badge!==null&&<div className="cap"><small>{badge===8?'Limite regional':'Nível do ás'}</small><strong>{cap??'A conferir'}</strong></div>}
   </div>;
-  const openCalc=(attacker?:Entry,defender?:Fighter,battle?:Battle)=>{
-    setCalc({attacker,defender,battle,level:cap??50});
+  const openCalc=(input:Pick<CalcInput,'attacker'|'battle'>)=>{
+    setCalc({...input,level:cap??50});
     setTab('Calculadora');
+    window.scrollTo(0,0);
   };
   function selectSlot(slot:SaveSlot,id?:string){
     setBook(b=>({...b,active:id}));
@@ -157,20 +158,20 @@ function App(){
     <main>
       {tab==='Pokédex'&&<section className="hero">
         <div><p className="eyebrow">Kanto a Unova</p><h1>Planeje a sua campanha.</h1><p>Encontre opções para o próximo ginásio e monte o time que vai enfrentar o Red.</p></div>
-        <div className="hero-data"><span>{catalog.offline?'Base em cache':'Base PokeMMO'}</span><strong>{data.pokemon.filter(p=>!p.battleOnly).length} formas</strong><small>Verificada em {date(catalog.manifest.checkedAt)}</small><small>Versão {data.version}</small><button className="quiet" disabled={refreshing} onClick={()=>setReload(n=>n+1)}>{refreshing?'Verificando…':'Verificar atualização'}</button></div>
+        <div className="hero-data"><span>{catalog.offline?'Base em cache':'Base PokeMMO'}</span><strong>{data.pokemon.length} formas</strong><small>Verificada em {date(catalog.manifest.checkedAt)}</small><small>Versão {data.version}</small><button className="quiet" disabled={refreshing} onClick={()=>setReload(n=>n+1)}>{refreshing?'Verificando…':'Verificar atualização'}</button></div>
       </section>}
-      {(tab==='Pokédex'||tab==='Combates')&&<section className="route-bar" aria-label="Região e marco">
+      {(tab==='Pokédex'||tab==='Combates')&&<section className="route-bar" aria-label="Região">
         <div className="region-tabs">{run.order.map((r,i)=><button key={r} aria-pressed={r===region} onClick={()=>selectSlot(r)}><span>{i+1}</span>{r}</button>)}</div>
-        {milestone}
+        {tab==='Pokédex'&&milestone}
       </section>}
       {run.rules.budget&&tab==='Pokédex'&&<p className="budget-line" aria-live="polite"><strong>{total(run.teams[region],index)} / {run.rules.total} BST</strong> · {run.teams[region].length}/6 no time de {region}</p>}
       {notice&&<div className="notice" role="status">{notice}<button aria-label="Dispensar aviso" onClick={()=>setNotice('')}>×</button></div>}
-      {tab==='Pokédex'&&<Dex key={region} {...{data,index,run,region,badge,cap}} open={p=>{setDetailPosition(undefined);setDetail(p.id);}} add={add} />}
+      {tab==='Pokédex'&&<Dex {...{data,index,run,region,badge,cap}} open={p=>{setDetailPosition(undefined);setDetail(p.id);}} add={add} />}
       {tab==='Times'&&<TeamBuilder key={`${book.active}:${viewRed?'Red':region}`} {...{index,run,setRun,book}} activeSlot={viewRed?'Red':region}
-        milestone={viewRed?undefined:milestone} onCalc={entry=>openCalc(entry)} onSlot={selectSlot} onRules={()=>setTab('Regras')} onCreate={createSave}
+        milestone={viewRed?undefined:milestone} onCalc={attacker=>openCalc({attacker})} onSlot={selectSlot} onRules={()=>setTab('Regras')} onCreate={createSave}
         pool={position=><Dex key={region} embedded {...{data,index,run,region,badge,cap}} open={p=>{setDetailPosition(position);setDetail(p.id);}} add={p=>add(p,position)}/>}/>}
-      {tab==='Combates'&&<Battles {...{data,region}} onCalc={(fighter,battle)=>openCalc(undefined,fighter,battle)} />}
-      {tab==='Calculadora'&&<Calculator key={JSON.stringify(calc)} {...{data,index,run}} initial={calc}/>}
+      {tab==='Combates'&&<Battles {...{data,region}} onCalc={battle=>openCalc({battle})} />}
+      {tab==='Calculadora'&&<Calculator key={JSON.stringify(calc)} {...{data,index,run}} team={viewRed?'Red':region} initial={calc}/>}
       {tab==='Regras'&&<section className="section"><h2>Regras da campanha</h2><Settings {...{run,setRun}}/>
         <div className="actions"><button onClick={exportRun}>Exportar run</button><button className="secondary" onClick={()=>importInput.current?.click()}>Importar run</button></div>
       </section>}
@@ -213,7 +214,7 @@ function Dex({data,index,run,region,badge,cap,open,add,embedded=false}:{data:Cat
       method==='ordinary'&&!e.horde&&!e.lure);
     const item=(p:Pokemon)=>({p,a:availability(p,region,badge,cap,run,index,encounterMatches),issues:eligibility(p,run,region,index)});
     const result=data.pokemon.filter(p=>{
-      if(p.battleOnly) return false;
+      if((embedded||scope==='regional')&&(p.battleOnly||p.unavailable))return false;
       if(scope==='regional'&&!p.dex.includes(region))return false;
       if (query&&!normalize(p.name).includes(normalize(query))&&String(p.base)!==query) return false;
       if (primary&&!p.types.includes(primary)||secondary&&(!p.types.includes(secondary)||p.types.length!==2)||monotype&&p.types.length!==1) return false;
@@ -235,14 +236,22 @@ function Dex({data,index,run,region,badge,cap,open,add,embedded=false}:{data:Cat
         (!includesEvolution(row.p.base,previous.p.base)&&row.p.bst>previous.p.bst)) byFamily.set(row.p.family,row);
     }
     return [...byFamily.values()];
-  },[data,index,run,region,badge,cap,query,primary,secondary,monotype,family,onlyAllowed,onlyBefore,scope,origin,route,method,stage]);
+  },[data,index,run,region,badge,cap,query,primary,secondary,monotype,family,onlyAllowed,onlyBefore,scope,origin,route,method,stage,embedded]);
   const pages=Math.max(1,Math.ceil(all.length/30));
   const activePage=Math.min(page,pages-1);
   const changed=(setter:(s:string)=>void)=>(e:React.ChangeEvent<HTMLInputElement|HTMLSelectElement>)=>{setter(e.target.value);setPage(0);};
-  return <section className="section catalog" aria-label={embedded?'Lista de candidatos':'Catálogo'}><div className="section-head">{!embedded&&<div><p className="eyebrow">Catálogo</p><h2>Pokédex de {region}</h2></div>}<strong className="count">{all.length} {family?'linhagens':'formas'}</strong></div>
+  return <section className="section catalog" aria-label={embedded?'Lista de candidatos':'Catálogo'}>
+    <div className="section-head dex-head">
+      {!embedded&&<h2>{scope==='all'?'Pokédex Nacional':`Pokédex de ${region}`}</h2>}
+      {!embedded&&<div className="dex-scope" role="group" aria-label="Escopo da Pokédex">
+        <button type="button" className="secondary" aria-pressed={scope==='regional'} onClick={()=>{setScope('regional');setPage(0);}}>Regional</button>
+        <button type="button" className="secondary" aria-pressed={scope==='all'} onClick={()=>{setScope('all');setPage(0);}}>Nacional</button>
+      </div>}
+      <strong className="count" aria-live="polite">{all.length} {family?'linhagens':'formas'}</strong>
+    </div>
     <div className="filters">
       <Field label="Buscar Pokémon"><input placeholder="Nome ou número" value={query} onChange={changed(setQuery)}/></Field>
-      <Field label="Pokédex"><select value={scope} onChange={changed(setScope)}><option value="regional">{region}</option><option value="all">Todas as regiões</option></select></Field>
+      {embedded&&<Field label="Pokédex"><select value={scope} onChange={changed(setScope)}><option value="regional">{region}</option><option value="all">Todas as regiões</option></select></Field>}
       <Field label="Primeiro tipo"><select value={primary} onChange={changed(setPrimary)}><option value="">Qualquer</option>{types.filter(t=>t!==secondary).map(t=><option key={t} value={t}>{typeLabels[t]}</option>)}</select></Field>
       <Field label="Segundo tipo"><select disabled={monotype} value={secondary} onChange={changed(setSecondary)}><option value="">Qualquer</option>{types.filter(t=>t!==primary).map(t=><option key={t} value={t}>{typeLabels[t]}</option>)}</select></Field>
       <Field label="Estágio"><select value={stage} onChange={changed(setStage)}><option value="">Todos</option><option value="basic">Básico</option><option value="middle">Intermediário</option><option value="final">Evolução final</option><option value="single">Estágio único</option></select></Field>
@@ -327,21 +336,42 @@ function Settings({run,setRun}:{run:Run;setRun:React.Dispatch<React.SetStateActi
   </div>;
 }
 
-function Battles({data,region,onCalc}:{data:Catalog;region:Region;onCalc:(p:Fighter|undefined,b:Battle)=>void}){
+function Battles({data,region,onCalc}:{data:Catalog;region:Region;onCalc:(battle:Battle)=>void}){
   const [kind,setKind]=useState('all');
   const matches=data.battles.filter(b=>(b.region===region||b.id==='red-0')&&
     (kind==='all'||kind==='gym'&&b.gym!==null||kind==='boss'&&b.gym===null));
+  const groups=new Map<string,Battle[]>();
+  for(const battle of matches){
+    const key=battle.gym===null?battle.id:`${battle.region}-${battle.gym}`;
+    const list=groups.get(key)??[];
+    list.push(battle);
+    groups.set(key,list);
+  }
   return <section className="section"><div className="section-head"><div><p className="eyebrow">Campanha</p><h2>Combates em {region}</h2></div><Field label="Mostrar"><select value={kind} onChange={e=>setKind(e.target.value)}><option value="all">Todos</option><option value="gym">Ginásios</option><option value="boss">Chefes e Red</option></select></Field></div>
-    <div className="battles-grid">{matches.map(b=><article key={b.id} className="panel">
-      <p className="eyebrow">{b.gym?`Ginásio ${b.gym}`:'Luta da história'}</p><h3>{b.name}</h3><p>{b.detail}</p>
-      {b.party.length?<ul className="fighters">{b.party.map((f,i)=>{
-        const p=data.pokemon.find(p=>p.name.toLowerCase()===f.name.toLowerCase());
-        return <li key={i}><div className="pokemon-cell">{p&&<Sprite pokemon={p}/>}<div><strong>{f.name}</strong><small> Nível {f.level}{f.moves.length?` · ${f.moves.join(', ')}`:''}</small></div></div><button className="secondary compact" onClick={()=>onCalc(f,b)}>Testar dano</button></li>;
-      })}</ul>:<button className="secondary" onClick={()=>onCalc(undefined,b)}>Abrir defensor manual</button>}
-      {b.note&&<p className="warning">{b.note}</p>}
-      {b.source&&<a href={b.source} target="_blank" rel="noreferrer">Fonte da luta</a>}
-    </article>)}</div>
+    <div className="battles-grid">{[...groups].map(([key,battles])=><BattleCard key={key} {...{battles,data,onCalc}}/>)}</div>
   </section>;
+}
+
+function BattleCard({battles,data,onCalc}:{battles:Battle[];data:Catalog;onCalc:(battle:Battle)=>void}){
+  const [selected,setSelected]=useState('');
+  const battle=battles.find(b=>b.id===selected)??battles[0];
+  const striaton=battle.region==='Unova'&&battle.gym===1;
+  const name=striaton?'Striaton':battle.name;
+  return <article className="panel battle-card" aria-label={name}>
+    <p className="eyebrow">{battle.gym!==null?`Ginásio ${battle.gym}`:'Luta da história'}</p><h3>{name}</h3><p>{battle.detail}</p>
+    {battles.length>1&&<Field label={striaton?'Líder de Striaton':'Líder do ginásio'}><select value={battle.id} onChange={e=>setSelected(e.target.value)}>
+      {battles.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}
+    </select></Field>}
+    {battle.party.length>0&&<ul className="fighters">{battle.party.map((f,i)=>{
+      const p=data.pokemon.find(p=>p.name.toLowerCase()===f.name.toLowerCase());
+      return <li key={i}><div className="pokemon-cell">{p&&<Sprite pokemon={p}/>}<div><strong>{f.name}</strong><small>Nível {f.level}{f.moves.length?` · ${f.moves.join(', ')}`:''}</small></div></div></li>;
+    })}</ul>}
+    {battle.note&&<p className="warning">{battle.note}</p>}
+    <div className="battle-card-actions">
+      <button type="button" onClick={()=>onCalc(battle)}>Simular luta</button>
+      {battle.source&&<a href={battle.source} target="_blank" rel="noreferrer">Fonte da luta</a>}
+    </div>
+  </article>;
 }
 
 createRoot(document.getElementById('root')!).render(<App/>);

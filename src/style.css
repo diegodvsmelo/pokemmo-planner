@@ -48,6 +48,8 @@ main{max-width:1280px;margin:auto;padding:1.4rem clamp(.8rem,2.3vw,1.6rem)}
 .pokemon-cell h3,.calc-mon h3,.calc-move-head h3{margin:0}
 .calc-section h1{font-size:clamp(1.65rem,4vw,2.55rem);letter-spacing:-.05em;margin:0}
 .calc-load{margin:1rem 0}
+.calc-load>.field{align-self:start}
+.calc-build h3[tabindex]{scroll-margin-top:1rem}
 .calc-board{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
 .calc-move-box{border:1px solid var(--line);background:#f8faf4;border-radius:10px;overflow:hidden;min-width:0}
 .calc-move-box.right{background:#f4f7f8}
@@ -81,6 +83,10 @@ main{max-width:1280px;margin:auto;padding:1.4rem clamp(.8rem,2.3vw,1.6rem)}
 .section-head,.card-head,.dialog-head{display:flex;justify-content:space-between;gap:.75rem;align-items:center;margin-bottom:.9rem}
 .section-head h2,.card-head h3,.dialog-head h2{margin-bottom:0}
 .count{background:#e9efdf;padding:.52rem .75rem;border-radius:8px;font-size:.86rem;white-space:nowrap}
+.dex-head{flex-wrap:wrap}
+.dex-head h2{margin-right:auto}
+.dex-scope{display:flex;gap:.22rem}
+.dex-scope button[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(156px,1fr));gap:.68rem;margin-bottom:.75rem}
 .switches,.actions,.pagination{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem}
 .switches{padding:.55rem 0 .95rem}
@@ -123,6 +129,8 @@ tbody tr:hover{background:#fafbf5}
 .fighters{list-style:none;padding:0}
 .fighters li{display:flex;justify-content:space-between;align-items:center;gap:.7rem;padding:.55rem 0;border-top:1px solid var(--line)}
 .fighters li small{display:block}
+.battle-card{display:flex;flex-direction:column}
+.battle-card-actions{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}
 .damage-panel{margin-top:1rem}
 .damage-result{background:#e9efdf;padding:1rem;border-radius:9px}
 .damage-result>strong{font-size:2rem}
@@ -234,6 +242,8 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem;justify-co
 [data-theme=dark] button.secondary,[data-theme=dark] .calc-field,[data-theme=dark] .team-member,[data-theme=dark] .team-empty-slot,[data-theme=dark] .panel{background:#22332a;border-color:var(--line);color:var(--ink)}
 [data-theme=dark] button[aria-current],[data-theme=dark] .region-tabs button,[data-theme=dark] .count,[data-theme=dark] .notice,[data-theme=dark] .budget-line,[data-theme=dark] .stats>div,[data-theme=dark] .sprite-fallback,[data-theme=dark] .calc-mon .pokemon-sprite{background:#293d32;color:var(--ink)}
 [data-theme=dark] .region-tabs button[aria-pressed=true],[data-theme=dark] .team-save[aria-pressed=true],[data-theme=dark] .move-result[aria-pressed=true]{background:#375743;color:#f1faf3}
+[data-theme=dark] .dex-scope button[aria-pressed=true]{background:#375743;color:#f1faf3;border-color:#78a789}
+[data-theme=dark] .status.unavailable{background:#303a36;color:#c6d3cc}
 [data-theme=dark] .team-empty-slot[aria-pressed=true],[data-theme=dark] .move-option[aria-pressed=true],[data-theme=dark] .move-option:hover{background:#345140;color:var(--ink)}
 [data-theme=dark] .calc-move-box,[data-theme=dark] .calc-move-box.right,[data-theme=dark] .calc-move-head,[data-theme=dark] .calc-move-box.right .calc-move-head,[data-theme=dark] th{background:#27392f;border-color:var(--line)}
 [data-theme=dark] .calc-move-row,[data-theme=dark] td{border-color:var(--line)}

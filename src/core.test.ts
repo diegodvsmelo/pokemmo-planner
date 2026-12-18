@@ -45,6 +45,12 @@ describe('slots e cobertura defensiva',()=>{
 });
 
 describe('planejamento da campanha',()=>{
+  it('mantém na base nacional as espécies sem obtenção e impede adicioná-las ao time',()=>{
+    expect(new Set(catalog.pokemon.map(pokemon=>pokemon.base)).size).toBeGreaterThanOrEqual(649);
+    const unavailable={...p(1),unavailable:true};
+    expect(eligibility(unavailable,fresh(),'Kanto',dex)).toContain('Sem obtenção registrada na base');
+    expect(availability(unavailable,'Kanto',null,null,fresh(),dex).kind).toBe('unavailable');
+  });
   it('distingue corte inclusivo por forma de corte pela linhagem',()=>{
     const run=fresh();
     expect(eligibility(p(286),run,'Hoenn',dex)).toEqual([]);
