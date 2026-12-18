@@ -1,0 +1,3911 @@
+[
+  {
+    "id": "gary-1-squirtle",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Pallet Town · Laboratório do Prof. Oak",
+    "party": [
+      {
+        "name": "Bulbasaur",
+        "level": 5,
+        "moves": [
+          "Vine Whip",
+          "Tackle",
+          "Growl"
+        ],
+        "ability": "Overgrow",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-1",
+    "variant": "Squirtle"
+  },
+  {
+    "id": "gary-1-bulbasaur",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Pallet Town · Laboratório do Prof. Oak",
+    "party": [
+      {
+        "name": "Charmander",
+        "level": 5,
+        "moves": [
+          "Ember",
+          "Scratch",
+          "Tail Whip"
+        ],
+        "ability": "Blaze",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-1",
+    "variant": "Bulbasaur"
+  },
+  {
+    "id": "gary-1-charmander",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Pallet Town · Laboratório do Prof. Oak",
+    "party": [
+      {
+        "name": "Squirtle",
+        "level": 5,
+        "moves": [
+          "Bubble",
+          "Tackle",
+          "Tail Whip"
+        ],
+        "ability": "Torrent",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-1",
+    "variant": "Charmander"
+  },
+  {
+    "id": "gary-2-squirtle",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Route 22 · Antes de Brock",
+    "party": [
+      {
+        "name": "Pidgey",
+        "level": 9,
+        "moves": [
+          "Tackle",
+          "Gust",
+          "Growl"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Bulbasaur",
+        "level": 9,
+        "moves": [
+          "Vine Whip",
+          "Tackle",
+          "Growl"
+        ],
+        "ability": "Overgrow",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-2",
+    "variant": "Squirtle",
+    "phase": "optional"
+  },
+  {
+    "id": "gary-2-bulbasaur",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Route 22 · Antes de Brock",
+    "party": [
+      {
+        "name": "Pidgey",
+        "level": 9,
+        "moves": [
+          "Tackle",
+          "Gust",
+          "Growl"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Charmander",
+        "level": 9,
+        "moves": [
+          "Ember",
+          "Scratch",
+          "Tail Whip"
+        ],
+        "ability": "Blaze",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-2",
+    "variant": "Bulbasaur",
+    "phase": "optional"
+  },
+  {
+    "id": "gary-2-charmander",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Route 22 · Antes de Brock",
+    "party": [
+      {
+        "name": "Pidgey",
+        "level": 9,
+        "moves": [
+          "Tackle",
+          "Gust",
+          "Growl"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Squirtle",
+        "level": 9,
+        "moves": [
+          "Bubble",
+          "Tackle",
+          "Tail Whip"
+        ],
+        "ability": "Torrent",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-2",
+    "variant": "Charmander",
+    "phase": "optional"
+  },
+  {
+    "id": "gary-3-squirtle",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Cerulean City · Acesso à Nugget Bridge",
+    "party": [
+      {
+        "name": "Rattata",
+        "level": 16,
+        "moves": [
+          "Tackle",
+          "Quick Attack",
+          "Bite",
+          "Water Gun"
+        ],
+        "ability": "Guts",
+        "item": null
+      },
+      {
+        "name": "Abra",
+        "level": 16,
+        "moves": [
+          "Teleport"
+        ],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Pidgey",
+        "level": 17,
+        "moves": [
+          "Tackle",
+          "Gust",
+          "Quick Attack",
+          "Growl"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Ivysaur",
+        "level": 18,
+        "moves": [
+          "Vine Whip",
+          "Tackle",
+          "Growl"
+        ],
+        "ability": "Overgrow",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-3",
+    "variant": "Squirtle"
+  },
+  {
+    "id": "gary-3-bulbasaur",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Cerulean City · Acesso à Nugget Bridge",
+    "party": [
+      {
+        "name": "Rattata",
+        "level": 16,
+        "moves": [
+          "Tackle",
+          "Quick Attack",
+          "Bite",
+          "Water Gun"
+        ],
+        "ability": "Guts",
+        "item": null
+      },
+      {
+        "name": "Abra",
+        "level": 16,
+        "moves": [
+          "Teleport"
+        ],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Pidgey",
+        "level": 17,
+        "moves": [
+          "Tackle",
+          "Gust",
+          "Quick Attack",
+          "Growl"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Charmeleon",
+        "level": 18,
+        "moves": [
+          "Ember",
+          "Dragon Breath",
+          "Metal Claw",
+          "Beat Up"
+        ],
+        "ability": "Blaze",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-3",
+    "variant": "Bulbasaur"
+  },
+  {
+    "id": "gary-3-charmander",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Cerulean City · Acesso à Nugget Bridge",
+    "party": [
+      {
+        "name": "Rattata",
+        "level": 16,
+        "moves": [
+          "Tackle",
+          "Quick Attack",
+          "Bite",
+          "Water Gun"
+        ],
+        "ability": "Guts",
+        "item": null
+      },
+      {
+        "name": "Abra",
+        "level": 16,
+        "moves": [
+          "Teleport"
+        ],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Pidgey",
+        "level": 17,
+        "moves": [
+          "Tackle",
+          "Gust",
+          "Quick Attack",
+          "Growl"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Wartortle",
+        "level": 18,
+        "moves": [
+          "Bubble",
+          "Water Pulse",
+          "Tackle",
+          "Tail Whip"
+        ],
+        "ability": "Torrent",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-3",
+    "variant": "Charmander"
+  },
+  {
+    "id": "gary-4-squirtle",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "S.S. Anne · Corredor do capitão",
+    "party": [
+      {
+        "name": "Raticate",
+        "level": 22,
+        "moves": [
+          "Hyper Fang",
+          "Quick Attack",
+          "Bite"
+        ],
+        "ability": "Guts",
+        "item": null
+      },
+      {
+        "name": "Kadabra",
+        "level": 22,
+        "moves": [
+          "Psybeam",
+          "Night Shade"
+        ],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Pidgeotto",
+        "level": 23,
+        "moves": [
+          "Quick Attack",
+          "Gust",
+          "Twister"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Ivysaur",
+        "level": 25,
+        "moves": [
+          "Seed Bomb",
+          "Sleep Powder",
+          "Take Down",
+          "Leech Seed"
+        ],
+        "ability": "Overgrow",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-4",
+    "variant": "Squirtle"
+  },
+  {
+    "id": "gary-4-bulbasaur",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "S.S. Anne · Corredor do capitão",
+    "party": [
+      {
+        "name": "Raticate",
+        "level": 22,
+        "moves": [
+          "Hyper Fang",
+          "Quick Attack",
+          "Bite"
+        ],
+        "ability": "Guts",
+        "item": null
+      },
+      {
+        "name": "Kadabra",
+        "level": 22,
+        "moves": [
+          "Psybeam",
+          "Night Shade"
+        ],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Pidgeotto",
+        "level": 23,
+        "moves": [
+          "Quick Attack",
+          "Gust",
+          "Twister"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Charmeleon",
+        "level": 25,
+        "moves": [
+          "Ember",
+          "Dragon Breath",
+          "Metal Claw",
+          "Slash"
+        ],
+        "ability": "Blaze",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-4",
+    "variant": "Bulbasaur"
+  },
+  {
+    "id": "gary-4-charmander",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "S.S. Anne · Corredor do capitão",
+    "party": [
+      {
+        "name": "Raticate",
+        "level": 22,
+        "moves": [
+          "Hyper Fang",
+          "Quick Attack",
+          "Bite"
+        ],
+        "ability": "Guts",
+        "item": null
+      },
+      {
+        "name": "Kadabra",
+        "level": 22,
+        "moves": [
+          "Psybeam",
+          "Night Shade"
+        ],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Pidgeotto",
+        "level": 23,
+        "moves": [
+          "Quick Attack",
+          "Gust",
+          "Twister"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Squirtle",
+        "level": 25,
+        "moves": [
+          "Water Pulse",
+          "Bite",
+          "Tackle",
+          "Tail Whip"
+        ],
+        "ability": "Torrent",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-4",
+    "variant": "Charmander"
+  },
+  {
+    "id": "gary-5-squirtle",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Lavender Town · Pokémon Tower",
+    "party": [
+      {
+        "name": "Pidgeotto",
+        "level": 27,
+        "moves": [
+          "Take Down",
+          "Gust",
+          "Quick Attack",
+          "Twister"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Kadabra",
+        "level": 27,
+        "moves": [
+          "Psybeam",
+          "Shock Wave",
+          "Night Shade"
+        ],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Growlithe",
+        "level": 27,
+        "moves": [
+          "Fire Fang"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Eevee",
+        "level": 29,
+        "moves": [
+          "Swift",
+          "Bite",
+          "Double Kick"
+        ],
+        "ability": "Adaptability",
+        "item": null
+      },
+      {
+        "name": "Ivysaur",
+        "level": 31,
+        "moves": [
+          "Seed Bomb",
+          "Take Down",
+          "Leech Seed",
+          "Sleep Powder"
+        ],
+        "ability": "Overgrow",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-5",
+    "variant": "Squirtle"
+  },
+  {
+    "id": "gary-5-bulbasaur",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Lavender Town · Pokémon Tower",
+    "party": [
+      {
+        "name": "Pidgeotto",
+        "level": 27,
+        "moves": [
+          "Take Down",
+          "Gust",
+          "Quick Attack",
+          "Twister"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Kadabra",
+        "level": 27,
+        "moves": [
+          "Psybeam",
+          "Shock Wave",
+          "Night Shade"
+        ],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Gyarados",
+        "level": 27,
+        "moves": [
+          "Water Pulse",
+          "Bite"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Eevee",
+        "level": 29,
+        "moves": [
+          "Swift",
+          "Bite",
+          "Double Kick"
+        ],
+        "ability": "Adaptability",
+        "item": null
+      },
+      {
+        "name": "Charmeleon",
+        "level": 31,
+        "moves": [
+          "Flamethrower",
+          "Dragon Breath",
+          "Metal Claw"
+        ],
+        "ability": "Blaze",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-5",
+    "variant": "Bulbasaur"
+  },
+  {
+    "id": "gary-5-charmander",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Lavender Town · Pokémon Tower",
+    "party": [
+      {
+        "name": "Pidgeotto",
+        "level": 27,
+        "moves": [
+          "Take Down",
+          "Gust",
+          "Quick Attack",
+          "Twister"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Kadabra",
+        "level": 27,
+        "moves": [
+          "Psybeam",
+          "Shock Wave",
+          "Night Shade"
+        ],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Exeggcute",
+        "level": 27,
+        "moves": [
+          "Psybeam",
+          "Sleep Powder"
+        ],
+        "ability": "Chlorophyll",
+        "item": null
+      },
+      {
+        "name": "Eevee",
+        "level": 29,
+        "moves": [
+          "Swift",
+          "Bite",
+          "Double Kick"
+        ],
+        "ability": "Adaptability",
+        "item": null
+      },
+      {
+        "name": "Wartortle",
+        "level": 31,
+        "moves": [
+          "Aqua Tail",
+          "Bite",
+          "Submission",
+          "Quick Attack"
+        ],
+        "ability": "Torrent",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-5",
+    "variant": "Charmander"
+  },
+  {
+    "id": "gary-6-squirtle",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Saffron City · Silph Co.",
+    "party": [
+      {
+        "name": "Alakazam",
+        "level": 35,
+        "moves": [
+          "Psychic",
+          "Shock Wave",
+          "Recover"
+        ],
+        "ability": "Synchronize",
+        "item": null
+      },
+      {
+        "name": "Arcanine",
+        "level": 35,
+        "moves": [
+          "Flamethrower",
+          "Crunch",
+          "Extreme Speed"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Pidgeot",
+        "level": 37,
+        "moves": [
+          "Take Down",
+          "Wing Attack",
+          "Quick Attack"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Vaporeon",
+        "level": 38,
+        "moves": [
+          "Water Pulse",
+          "Aurora Beam"
+        ],
+        "ability": "Water Absorb",
+        "item": null
+      },
+      {
+        "name": "Venusaur",
+        "level": 40,
+        "moves": [
+          "Sludge Bomb",
+          "Petal Dance"
+        ],
+        "ability": "Overgrow",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-6",
+    "variant": "Squirtle"
+  },
+  {
+    "id": "gary-6-bulbasaur",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Saffron City · Silph Co.",
+    "party": [
+      {
+        "name": "Alakazam",
+        "level": 35,
+        "moves": [
+          "Psychic",
+          "Shock Wave",
+          "Recover"
+        ],
+        "ability": "Synchronize",
+        "item": null
+      },
+      {
+        "name": "Gyarados",
+        "level": 35,
+        "moves": [
+          "Waterfall",
+          "Crunch",
+          "Thunderbolt"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Pidgeot",
+        "level": 37,
+        "moves": [
+          "Take Down",
+          "Wing Attack",
+          "Quick Attack"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Leafeon",
+        "level": 38,
+        "moves": [
+          "Razor Leaf",
+          "Double Kick",
+          "Synthesis"
+        ],
+        "ability": "Leaf Guard",
+        "item": null
+      },
+      {
+        "name": "Charizard",
+        "level": 40,
+        "moves": [
+          "Flamethrower",
+          "Air Slash"
+        ],
+        "ability": "Blaze",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-6",
+    "variant": "Bulbasaur"
+  },
+  {
+    "id": "gary-6-charmander",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Saffron City · Silph Co.",
+    "party": [
+      {
+        "name": "Alakazam",
+        "level": 35,
+        "moves": [
+          "Psychic",
+          "Shock Wave",
+          "Recover",
+          "Calm Mind"
+        ],
+        "ability": "Synchronize",
+        "item": null
+      },
+      {
+        "name": "Exeggutor",
+        "level": 35,
+        "moves": [
+          "Giga Drain",
+          "Psybeam",
+          "Sleep Powder",
+          "Leech Seed"
+        ],
+        "ability": "Chlorophyll",
+        "item": null
+      },
+      {
+        "name": "Pidgeot",
+        "level": 37,
+        "moves": [
+          "Take Down",
+          "Wing Attack",
+          "Quick Attack",
+          "Feather Dance"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Flareon",
+        "level": 38,
+        "moves": [
+          "Lava Plume",
+          "Bite",
+          "Double Kick",
+          "Fire Fang"
+        ],
+        "ability": "Flash Fire",
+        "item": null
+      },
+      {
+        "name": "Blastoise",
+        "level": 40,
+        "moves": [
+          "Aqua Tail",
+          "Ice Beam",
+          "Rapid Spin",
+          "Submission"
+        ],
+        "ability": "Torrent",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-6",
+    "variant": "Charmander"
+  },
+  {
+    "id": "gary-7-squirtle",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Route 22 · Acesso à Liga",
+    "party": [
+      {
+        "name": "Pidgeot",
+        "level": 49,
+        "moves": [
+          "Return",
+          "Hurricane",
+          "Roost"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Alakazam",
+        "level": 49,
+        "moves": [
+          "Psychic",
+          "Shock Wave",
+          "Recover"
+        ],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Rhydon",
+        "level": 49,
+        "moves": [
+          "Drill Run",
+          "Rock Blast",
+          "Hammer Arm"
+        ],
+        "ability": "Rock Head",
+        "item": null
+      },
+      {
+        "name": "Arcanine",
+        "level": 49,
+        "moves": [
+          "Flamethrower",
+          "Extreme Speed"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Vaporeon",
+        "level": 50,
+        "moves": [
+          "Ice Beam",
+          "Surf"
+        ],
+        "ability": "Water Absorb",
+        "item": null
+      },
+      {
+        "name": "Venusaur",
+        "level": 52,
+        "moves": [
+          "Earthquake",
+          "Petal Dance",
+          "Synthesis"
+        ],
+        "ability": "Overgrow",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-7",
+    "variant": "Squirtle"
+  },
+  {
+    "id": "gary-7-bulbasaur",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Route 22 · Acesso à Liga",
+    "party": [
+      {
+        "name": "Pidgeot",
+        "level": 49,
+        "moves": [
+          "Return",
+          "Hurricane",
+          "Roost"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Alakazam",
+        "level": 49,
+        "moves": [
+          "Psychic",
+          "Shock Wave",
+          "Recover"
+        ],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Rhydon",
+        "level": 49,
+        "moves": [
+          "Drill Run",
+          "Rock Blast",
+          "Hammer Arm"
+        ],
+        "ability": "Rock Head",
+        "item": null
+      },
+      {
+        "name": "Gyarados",
+        "level": 49,
+        "moves": [
+          "Waterfall",
+          "Ice Beam",
+          "Crunch"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Leafeon",
+        "level": 50,
+        "moves": [
+          "Leaf Blade",
+          "Double Kick",
+          "Synthesis"
+        ],
+        "ability": "Leaf Guard",
+        "item": null
+      },
+      {
+        "name": "Charizard",
+        "level": 52,
+        "moves": [
+          "Flamethrower",
+          "Air Slash",
+          "Earthquake",
+          "Metal Claw"
+        ],
+        "ability": "Blaze",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-7",
+    "variant": "Bulbasaur"
+  },
+  {
+    "id": "gary-7-charmander",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Route 22 · Acesso à Liga",
+    "party": [
+      {
+        "name": "Pidgeot",
+        "level": 49,
+        "moves": [
+          "Return",
+          "Hurricane",
+          "Roost"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Alakazam",
+        "level": 49,
+        "moves": [
+          "Psychic",
+          "Shock Wave",
+          "Recover"
+        ],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Rhydon",
+        "level": 49,
+        "moves": [
+          "Drill Run",
+          "Rock Blast",
+          "Hammer Arm"
+        ],
+        "ability": "Rock Head",
+        "item": null
+      },
+      {
+        "name": "Exeggutor",
+        "level": 49,
+        "moves": [
+          "Wood Hammer"
+        ],
+        "ability": "Chlorophyll",
+        "item": null
+      },
+      {
+        "name": "Flareon",
+        "level": 50,
+        "moves": [
+          "Flare Blitz",
+          "Quick Attack"
+        ],
+        "ability": "Flash Fire",
+        "item": null
+      },
+      {
+        "name": "Blastoise",
+        "level": 52,
+        "moves": [
+          "Surf"
+        ],
+        "ability": "Torrent",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-7",
+    "variant": "Charmander"
+  },
+  {
+    "id": "gary-8-squirtle",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Indigo Plateau · Campeão da primeira Liga",
+    "party": [
+      {
+        "name": "Pidgeot",
+        "level": 56,
+        "moves": [
+          "Brave Bird",
+          "Return",
+          "U Turn"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Alakazam",
+        "level": 56,
+        "moves": [
+          "Psychic",
+          "Shadow Ball",
+          "Recover"
+        ],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Rhyperior",
+        "level": 56,
+        "moves": [
+          "Earthquake",
+          "Stone Edge",
+          "Heat Crash"
+        ],
+        "ability": "Rock Head",
+        "item": null
+      },
+      {
+        "name": "Arcanine",
+        "level": 57,
+        "moves": [
+          "Flamethrower",
+          "Wild Charge",
+          "Extreme Speed"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Vaporeon",
+        "level": 57,
+        "moves": [
+          "Surf",
+          "Ice Beam",
+          "Toxic"
+        ],
+        "ability": "Water Absorb",
+        "item": null
+      },
+      {
+        "name": "Venusaur",
+        "level": 58,
+        "moves": [
+          "Frenzy Plant",
+          "Earthquake",
+          "Sleep Powder"
+        ],
+        "ability": "Overgrow",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-8",
+    "variant": "Squirtle"
+  },
+  {
+    "id": "gary-8-bulbasaur",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Indigo Plateau · Campeão da primeira Liga",
+    "party": [
+      {
+        "name": "Pidgeot",
+        "level": 56,
+        "moves": [
+          "Brave Bird",
+          "Return",
+          "U Turn"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Alakazam",
+        "level": 56,
+        "moves": [
+          "Psychic",
+          "Shadow Ball",
+          "Recover"
+        ],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Rhyperior",
+        "level": 56,
+        "moves": [
+          "Earthquake",
+          "Stone Edge",
+          "Heat Crash"
+        ],
+        "ability": "Rock Head",
+        "item": null
+      },
+      {
+        "name": "Gyarados",
+        "level": 57,
+        "moves": [
+          "Aqua Tail",
+          "Ice Fang",
+          "Crunch"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Leafeon",
+        "level": 57,
+        "moves": [
+          "Leaf Blade",
+          "Double Kick"
+        ],
+        "ability": "Leaf Guard",
+        "item": null
+      },
+      {
+        "name": "Charizard",
+        "level": 58,
+        "moves": [
+          "Blast Burn",
+          "Hurricane",
+          "Earthquake"
+        ],
+        "ability": "Blaze",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-8",
+    "variant": "Bulbasaur"
+  },
+  {
+    "id": "gary-8-charmander",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Indigo Plateau · Campeão da primeira Liga",
+    "party": [
+      {
+        "name": "Pidgeot",
+        "level": 56,
+        "moves": [
+          "Brave Bird",
+          "Return",
+          "U Turn"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Alakazam",
+        "level": 56,
+        "moves": [
+          "Psychic",
+          "Shadow Ball",
+          "Recover"
+        ],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Rhyperior",
+        "level": 56,
+        "moves": [
+          "Earthquake",
+          "Stone Edge",
+          "Heat Crash"
+        ],
+        "ability": "Rock Head",
+        "item": null
+      },
+      {
+        "name": "Exeggutor",
+        "level": 57,
+        "moves": [
+          "Leech Seed",
+          "Psychic",
+          "Sleep Powder",
+          "Wood Hammer"
+        ],
+        "ability": "Chlorophyll",
+        "item": null
+      },
+      {
+        "name": "Flareon",
+        "level": 57,
+        "moves": [
+          "Flare Blitz",
+          "Iron Tail",
+          "Double Edge",
+          "Quick Attack"
+        ],
+        "ability": "Flash Fire",
+        "item": null
+      },
+      {
+        "name": "Blastoise",
+        "level": 60,
+        "moves": [
+          "Hydro Cannon",
+          "Ice Beam",
+          "Toxic",
+          "Earthquake"
+        ],
+        "ability": "Torrent",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-8",
+    "variant": "Charmander"
+  },
+  {
+    "id": "gary-9-squirtle",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Indigo Plateau · Revanche após a missão das Sevii Islands",
+    "party": [
+      {
+        "name": "Pidgeot",
+        "level": 86,
+        "moves": [],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Alakazam",
+        "level": 86,
+        "moves": [],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Rhyperior",
+        "level": 86,
+        "moves": [],
+        "ability": "Rock Head",
+        "item": null
+      },
+      {
+        "name": "Arcanine",
+        "level": 87,
+        "moves": [],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Vaporeon",
+        "level": 87,
+        "moves": [],
+        "ability": "Water Absorb",
+        "item": null
+      },
+      {
+        "name": "Venusaur",
+        "level": 90,
+        "moves": [],
+        "ability": "Overgrow",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-9",
+    "variant": "Squirtle",
+    "phase": "postgame"
+  },
+  {
+    "id": "gary-9-bulbasaur",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Indigo Plateau · Revanche após a missão das Sevii Islands",
+    "party": [
+      {
+        "name": "Pidgeot",
+        "level": 86,
+        "moves": [],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Alakazam",
+        "level": 86,
+        "moves": [],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Rhyperior",
+        "level": 86,
+        "moves": [],
+        "ability": "Rock Head",
+        "item": null
+      },
+      {
+        "name": "Gyarados",
+        "level": 87,
+        "moves": [],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Leafeon",
+        "level": 87,
+        "moves": [],
+        "ability": "Leaf Guard",
+        "item": null
+      },
+      {
+        "name": "Charizard",
+        "level": 90,
+        "moves": [],
+        "ability": "Blaze",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-9",
+    "variant": "Bulbasaur",
+    "phase": "postgame"
+  },
+  {
+    "id": "gary-9-charmander",
+    "name": "Gary",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Indigo Plateau · Revanche após a missão das Sevii Islands",
+    "party": [
+      {
+        "name": "Pidgeot",
+        "level": 86,
+        "moves": [],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Alakazam",
+        "level": 86,
+        "moves": [],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Rhyperior",
+        "level": 86,
+        "moves": [],
+        "ability": "Rock Head",
+        "item": null
+      },
+      {
+        "name": "Exeggutor",
+        "level": 87,
+        "moves": [],
+        "ability": "Chlorophyll",
+        "item": null
+      },
+      {
+        "name": "Flareon",
+        "level": 87,
+        "moves": [],
+        "ability": "Flash Fire",
+        "item": null
+      },
+      {
+        "name": "Blastoise",
+        "level": 90,
+        "moves": [],
+        "ability": "Torrent",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gary",
+    "kind": "rival",
+    "group": "gary-9",
+    "variant": "Charmander",
+    "phase": "postgame"
+  },
+  {
+    "id": "silver-1",
+    "name": "Silver",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Route 29 · Saída de Cherrygrove City",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "rival"
+  },
+  {
+    "id": "silver-2",
+    "name": "Silver",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Azalea Town · Entrada de Ilex Forest",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "rival"
+  },
+  {
+    "id": "silver-3",
+    "name": "Silver",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Ecruteak City · Burned Tower",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "rival"
+  },
+  {
+    "id": "silver-4",
+    "name": "Silver",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Goldenrod City · Underground, durante a tomada da Radio Tower",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "rival"
+  },
+  {
+    "id": "silver-5",
+    "name": "Silver",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Victory Road · Acesso à Liga",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "rival"
+  },
+  {
+    "id": "brendan-may-1",
+    "name": "Brendan / May",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Route 103 · Ao norte de Oldale Town",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "brendan-may-2",
+    "name": "Brendan / May",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Rustboro City · Saída para Route 104",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "rival",
+    "phase": "optional"
+  },
+  {
+    "id": "brendan-may-3",
+    "name": "Brendan / May",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Route 110 · Caminho para Mauville City",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "brendan-may-4",
+    "name": "Brendan / May",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Route 119 · Ponte após o Weather Institute",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "brendan-may-lilycove",
+    "name": "Brendan / May",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Lilycove City · Entrada da loja de departamentos",
+    "party": [],
+    "source": "https://www.youtube.com/watch?v=vc60oSpqryw&t=1522s",
+    "kind": "rival",
+    "phase": "optional"
+  },
+  {
+    "id": "wally-1",
+    "name": "Wally",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Mauville City · Entrada do ginásio",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "rival"
+  },
+  {
+    "id": "wally-2",
+    "name": "Wally",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Victory Road · Acesso à Liga",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "rival"
+  },
+  {
+    "id": "wally-3",
+    "name": "Wally",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Victory Road · Revanche com seis Pokémon",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "rival",
+    "phase": "postgame"
+  },
+  {
+    "id": "barry-1-piplup",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Route 201 · Escolha do inicial",
+    "party": [
+      {
+        "name": "Turtwig",
+        "level": 5,
+        "moves": [
+          "Tackle",
+          "Withdraw"
+        ],
+        "ability": "Overgrow",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-1",
+    "variant": "Piplup"
+  },
+  {
+    "id": "barry-1-turtwig",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Route 201 · Escolha do inicial",
+    "party": [
+      {
+        "name": "Chimchar",
+        "level": 5,
+        "moves": [
+          "Scratch",
+          "Leer"
+        ],
+        "ability": "Blaze",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-1",
+    "variant": "Turtwig"
+  },
+  {
+    "id": "barry-1-chimchar",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Route 201 · Escolha do inicial",
+    "party": [
+      {
+        "name": "Piplup",
+        "level": 5,
+        "moves": [
+          "Pound",
+          "Growl"
+        ],
+        "ability": "Torrent",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-1",
+    "variant": "Chimchar"
+  },
+  {
+    "id": "barry-2-piplup",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Route 203 · Saída de Jubilife City",
+    "party": [
+      {
+        "name": "Starly",
+        "level": 8,
+        "moves": [
+          "Quick Attack",
+          "Tackle",
+          "Growl"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Turtwig",
+        "level": 9,
+        "moves": [
+          "Tackle",
+          "Withdraw"
+        ],
+        "ability": "Overgrow",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-2",
+    "variant": "Piplup"
+  },
+  {
+    "id": "barry-2-turtwig",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Route 203 · Saída de Jubilife City",
+    "party": [
+      {
+        "name": "Starly",
+        "level": 8,
+        "moves": [
+          "Quick Attack",
+          "Tackle",
+          "Growl"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Chimchar",
+        "level": 9,
+        "moves": [
+          "Scratch",
+          "Leer"
+        ],
+        "ability": "Blaze",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-2",
+    "variant": "Turtwig"
+  },
+  {
+    "id": "barry-2-chimchar",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Route 203 · Saída de Jubilife City",
+    "party": [
+      {
+        "name": "Starly",
+        "level": 8,
+        "moves": [
+          "Quick Attack",
+          "Tackle",
+          "Growl"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Piplup",
+        "level": 9,
+        "moves": [
+          "Pound",
+          "Growl"
+        ],
+        "ability": "Torrent",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-2",
+    "variant": "Chimchar"
+  },
+  {
+    "id": "barry-3-piplup",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Hearthome City · Portão para Route 209",
+    "party": [
+      {
+        "name": "Staravia",
+        "level": 25,
+        "moves": [
+          "Wing Attack",
+          "Retaliate"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Buizel",
+        "level": 25,
+        "moves": [
+          "Water Pulse"
+        ],
+        "ability": "Swift Swim",
+        "item": null
+      },
+      {
+        "name": "Ponyta",
+        "level": 25,
+        "moves": [
+          "Flame Charge"
+        ],
+        "ability": "Flash Fire",
+        "item": null
+      },
+      {
+        "name": "Grotle",
+        "level": 26,
+        "moves": [
+          "Bulldoze"
+        ],
+        "ability": "Overgrow",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-3",
+    "variant": "Piplup"
+  },
+  {
+    "id": "barry-3-turtwig",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Hearthome City · Portão para Route 209",
+    "party": [
+      {
+        "name": "Staravia",
+        "level": 25,
+        "moves": [
+          "Wing Attack",
+          "Retaliate"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Buizel",
+        "level": 25,
+        "moves": [],
+        "ability": "Swift Swim",
+        "item": null
+      },
+      {
+        "name": "Roselia",
+        "level": 25,
+        "moves": [
+          "Magical Leaf",
+          "Venoshock"
+        ],
+        "ability": "Poison Point",
+        "item": null
+      },
+      {
+        "name": "Monferno",
+        "level": 26,
+        "moves": [
+          "Mach Punch",
+          "Grass Knot"
+        ],
+        "ability": "Blaze",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-3",
+    "variant": "Turtwig"
+  },
+  {
+    "id": "barry-3-chimchar",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Hearthome City · Portão para Route 209",
+    "party": [
+      {
+        "name": "Staravia",
+        "level": 25,
+        "moves": [
+          "Wing Attack",
+          "Retaliate"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Ponyta",
+        "level": 25,
+        "moves": [
+          "Flame Charge",
+          "Double Hit"
+        ],
+        "ability": "Flash Fire",
+        "item": null
+      },
+      {
+        "name": "Roselia",
+        "level": 25,
+        "moves": [
+          "Magical Leaf",
+          "Venoshock"
+        ],
+        "ability": "Poison Point",
+        "item": null
+      },
+      {
+        "name": "Prinplup",
+        "level": 26,
+        "moves": [
+          "Bubble Beam",
+          "Pluck",
+          "Grass Knot"
+        ],
+        "ability": "Torrent",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-3",
+    "variant": "Chimchar"
+  },
+  {
+    "id": "barry-4-piplup",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Pastoria City · Em frente ao ginásio",
+    "party": [
+      {
+        "name": "Staravia",
+        "level": 32,
+        "moves": [],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Munchlax",
+        "level": 31,
+        "moves": [],
+        "ability": "Thick Fat",
+        "item": null
+      },
+      {
+        "name": "Buizel",
+        "level": 31,
+        "moves": [],
+        "ability": "Swift Swim",
+        "item": null
+      },
+      {
+        "name": "Ponyta",
+        "level": 31,
+        "moves": [],
+        "ability": "Flash Fire",
+        "item": null
+      },
+      {
+        "name": "Grotle",
+        "level": 33,
+        "moves": [],
+        "ability": "Overgrow",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-4",
+    "variant": "Piplup"
+  },
+  {
+    "id": "barry-4-turtwig",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Pastoria City · Em frente ao ginásio",
+    "party": [
+      {
+        "name": "Staravia",
+        "level": 32,
+        "moves": [],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Munchlax",
+        "level": 31,
+        "moves": [],
+        "ability": "Thick Fat",
+        "item": null
+      },
+      {
+        "name": "Buizel",
+        "level": 31,
+        "moves": [],
+        "ability": "Swift Swim",
+        "item": null
+      },
+      {
+        "name": "Roselia",
+        "level": 31,
+        "moves": [],
+        "ability": "Poison Point",
+        "item": null
+      },
+      {
+        "name": "Monferno",
+        "level": 33,
+        "moves": [],
+        "ability": "Blaze",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-4",
+    "variant": "Turtwig"
+  },
+  {
+    "id": "barry-4-chimchar",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Pastoria City · Em frente ao ginásio",
+    "party": [
+      {
+        "name": "Staravia",
+        "level": 32,
+        "moves": [
+          "Retaliate",
+          "Endeavor"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Munchlax",
+        "level": 31,
+        "moves": [
+          "Bite",
+          "Body Slam",
+          "Bulldoze"
+        ],
+        "ability": "Thick Fat",
+        "item": null
+      },
+      {
+        "name": "Ponyta",
+        "level": 31,
+        "moves": [
+          "Flame Wheel",
+          "Skull Bash"
+        ],
+        "ability": "Flash Fire",
+        "item": null
+      },
+      {
+        "name": "Roselia",
+        "level": 31,
+        "moves": [
+          "Giga Drain",
+          "Venoshock"
+        ],
+        "ability": "Poison Point",
+        "item": null
+      },
+      {
+        "name": "Prinplup",
+        "level": 33,
+        "moves": [
+          "Brine",
+          "Grass Knot",
+          "Pluck"
+        ],
+        "ability": "Torrent",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-4",
+    "variant": "Chimchar"
+  },
+  {
+    "id": "barry-5-piplup",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Canalave City · Ponte",
+    "party": [
+      {
+        "name": "Staraptor",
+        "level": 35,
+        "moves": [
+          "Retaliate",
+          "Fly",
+          "Close Combat"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Munchlax",
+        "level": 34,
+        "moves": [
+          "Earthquake",
+          "Body Slam",
+          "Thunderbolt"
+        ],
+        "ability": "Thick Fat",
+        "item": null
+      },
+      {
+        "name": "Heracross",
+        "level": 35,
+        "moves": [
+          "Brick Break",
+          "Pin Missile",
+          "Aerial Ace"
+        ],
+        "ability": "Swarm",
+        "item": null
+      },
+      {
+        "name": "Floatzel",
+        "level": 34,
+        "moves": [
+          "Surf",
+          "Crunch",
+          "Brick Break",
+          "Ice Fang"
+        ],
+        "ability": "Swift Swim",
+        "item": null
+      },
+      {
+        "name": "Rapidash",
+        "level": 34,
+        "moves": [
+          "Flamethrower",
+          "Poison Jab"
+        ],
+        "ability": "Flash Fire",
+        "item": null
+      },
+      {
+        "name": "Torterra",
+        "level": 36,
+        "moves": [
+          "Wood Hammer",
+          "Earthquake",
+          "Sleep Powder",
+          "Stealth Rock"
+        ],
+        "ability": "Overgrow",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-5",
+    "variant": "Piplup"
+  },
+  {
+    "id": "barry-5-turtwig",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Canalave City · Ponte",
+    "party": [
+      {
+        "name": "Staraptor",
+        "level": 35,
+        "moves": [
+          "Retaliate",
+          "Close Combat",
+          "Fly"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Munchlax",
+        "level": 34,
+        "moves": [
+          "Body Slam"
+        ],
+        "ability": "Thick Fat",
+        "item": null
+      },
+      {
+        "name": "Heracross",
+        "level": 35,
+        "moves": [
+          "Brick Break"
+        ],
+        "ability": "Swarm",
+        "item": null
+      },
+      {
+        "name": "Floatzel",
+        "level": 34,
+        "moves": [
+          "Surf",
+          "Brick Break"
+        ],
+        "ability": "Swift Swim",
+        "item": null
+      },
+      {
+        "name": "Roserade",
+        "level": 34,
+        "moves": [
+          "Giga Drain",
+          "Poison Jab"
+        ],
+        "ability": "Poison Point",
+        "item": null
+      },
+      {
+        "name": "Infernape",
+        "level": 36,
+        "moves": [
+          "Flamethrower",
+          "Close Combat"
+        ],
+        "ability": "Blaze",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-5",
+    "variant": "Turtwig"
+  },
+  {
+    "id": "barry-5-chimchar",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Canalave City · Ponte",
+    "party": [
+      {
+        "name": "Staraptor",
+        "level": 35,
+        "moves": [
+          "Retaliate",
+          "Fly",
+          "Close Combat"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Munchlax",
+        "level": 34,
+        "moves": [],
+        "ability": "Thick Fat",
+        "item": null
+      },
+      {
+        "name": "Heracross",
+        "level": 35,
+        "moves": [
+          "Brick Break"
+        ],
+        "ability": "Swarm",
+        "item": null
+      },
+      {
+        "name": "Rapidash",
+        "level": 34,
+        "moves": [
+          "Flamethrower",
+          "Megahorn"
+        ],
+        "ability": "Flash Fire",
+        "item": null
+      },
+      {
+        "name": "Roserade",
+        "level": 34,
+        "moves": [
+          "Shadow Ball"
+        ],
+        "ability": "Poison Point",
+        "item": null
+      },
+      {
+        "name": "Empoleon",
+        "level": 36,
+        "moves": [
+          "Surf",
+          "Grass Knot"
+        ],
+        "ability": "Torrent",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-5",
+    "variant": "Chimchar"
+  },
+  {
+    "id": "barry-6-piplup",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Pokémon League · Antes da Elite Four",
+    "party": [
+      {
+        "name": "Staraptor",
+        "level": 49,
+        "moves": [
+          "Return",
+          "Brave Bird",
+          "Close Combat",
+          "U Turn"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Heracross",
+        "level": 48,
+        "moves": [
+          "Megahorn",
+          "Close Combat",
+          "Aerial Ace",
+          "Shadow Claw"
+        ],
+        "ability": "Guts",
+        "item": null
+      },
+      {
+        "name": "Floatzel",
+        "level": 47,
+        "moves": [
+          "Crunch",
+          "Brick Break",
+          "Ice Beam",
+          "Waterfall"
+        ],
+        "ability": "Swift Swim",
+        "item": null
+      },
+      {
+        "name": "Rapidash",
+        "level": 47,
+        "moves": [
+          "Wild Charge",
+          "Iron Tail",
+          "Megahorn",
+          "Flamethrower"
+        ],
+        "ability": "Flash Fire",
+        "item": null
+      },
+      {
+        "name": "Snorlax",
+        "level": 49,
+        "moves": [
+          "Rest",
+          "Crunch",
+          "Body Slam",
+          "Earthquake"
+        ],
+        "ability": "Thick Fat",
+        "item": null
+      },
+      {
+        "name": "Torterra",
+        "level": 50,
+        "moves": [
+          "Sleep Powder",
+          "Earthquake",
+          "Stealth Rock",
+          "Wood Hammer"
+        ],
+        "ability": "Overgrow",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-6",
+    "variant": "Piplup"
+  },
+  {
+    "id": "barry-6-turtwig",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Pokémon League · Antes da Elite Four",
+    "party": [
+      {
+        "name": "Staraptor",
+        "level": 49,
+        "moves": [
+          "Return",
+          "Brave Bird",
+          "Close Combat",
+          "U Turn"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Heracross",
+        "level": 48,
+        "moves": [
+          "Megahorn",
+          "Close Combat",
+          "Aerial Ace",
+          "Shadow Claw"
+        ],
+        "ability": "Guts",
+        "item": null
+      },
+      {
+        "name": "Floatzel",
+        "level": 47,
+        "moves": [
+          "Crunch",
+          "Brick Break",
+          "Ice Beam",
+          "Waterfall"
+        ],
+        "ability": "Swift Swim",
+        "item": null
+      },
+      {
+        "name": "Roserade",
+        "level": 47,
+        "moves": [
+          "Sludge Bomb"
+        ],
+        "ability": "Poison Point",
+        "item": null
+      },
+      {
+        "name": "Snorlax",
+        "level": 49,
+        "moves": [
+          "Rest",
+          "Crunch",
+          "Body Slam",
+          "Earthquake"
+        ],
+        "ability": "Thick Fat",
+        "item": null
+      },
+      {
+        "name": "Infernape",
+        "level": 50,
+        "moves": [
+          "Close Combat"
+        ],
+        "ability": "Blaze",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-6",
+    "variant": "Turtwig"
+  },
+  {
+    "id": "barry-6-chimchar",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Pokémon League · Antes da Elite Four",
+    "party": [
+      {
+        "name": "Staraptor",
+        "level": 49,
+        "moves": [
+          "Return",
+          "Brave Bird",
+          "Close Combat",
+          "U Turn"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Heracross",
+        "level": 48,
+        "moves": [
+          "Megahorn",
+          "Close Combat",
+          "Aerial Ace",
+          "Shadow Claw"
+        ],
+        "ability": "Guts",
+        "item": null
+      },
+      {
+        "name": "Rapidash",
+        "level": 47,
+        "moves": [
+          "Wild Charge",
+          "Iron Tail",
+          "Megahorn",
+          "Flamethrower"
+        ],
+        "ability": "Flash Fire",
+        "item": null
+      },
+      {
+        "name": "Roserade",
+        "level": 47,
+        "moves": [
+          "Sludge Bomb"
+        ],
+        "ability": "Poison Point",
+        "item": null
+      },
+      {
+        "name": "Snorlax",
+        "level": 49,
+        "moves": [
+          "Rest",
+          "Crunch",
+          "Body Slam",
+          "Earthquake"
+        ],
+        "ability": "Thick Fat",
+        "item": null
+      },
+      {
+        "name": "Empoleon",
+        "level": 50,
+        "moves": [
+          "Surf",
+          "Ice Beam"
+        ],
+        "ability": "Torrent",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/barry",
+    "kind": "rival",
+    "group": "barry-6",
+    "variant": "Chimchar"
+  },
+  {
+    "id": "barry-fight-area",
+    "name": "Barry",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Fight Area · Revanche aos sábados e domingos",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "rival",
+    "phase": "postgame"
+  },
+  {
+    "id": "bianca-1",
+    "name": "Bianca",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Nuvema Town · Quarto do jogador",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "bianca-2",
+    "name": "Bianca",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Route 2 · Entrada de Striaton City",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "bianca-3",
+    "name": "Bianca",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Castelia City · Portão para Route 4",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "bianca-4",
+    "name": "Bianca",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Driftveil City · Saída para Route 6",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "bianca-5",
+    "name": "Bianca",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Route 8 · Acesso à Tubeline Bridge",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "cheren-1",
+    "name": "Cheren",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Nuvema Town · Quarto do jogador",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "cheren-2",
+    "name": "Cheren",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Striaton City · Trainers’ School",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "cheren-3",
+    "name": "Cheren",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Route 3 · Antes de Wellspring Cave",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "cheren-4",
+    "name": "Cheren",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Route 4 · Caminho para Nimbasa City",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "cheren-5",
+    "name": "Cheren",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Route 5 · Saída de Nimbasa City",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "cheren-6",
+    "name": "Cheren",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Route 7 · Escadaria de Twist Mountain",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "cheren-7",
+    "name": "Cheren",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Route 10 · Antes dos portões de Victory Road",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "cheren-victory-road",
+    "name": "Cheren",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Victory Road · Revanche após a Liga",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76821-more-money-centered-npc/&do=findComment&comment=1510471",
+    "kind": "rival",
+    "phase": "postgame"
+  },
+  {
+    "id": "n-story-1",
+    "name": "N",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Accumula Town · Após o discurso da Team Plasma",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "n-story-2",
+    "name": "N",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Nacrene City · Entrada do museu",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "n-story-3",
+    "name": "N",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Nimbasa City · Roda-gigante",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "n-story-4",
+    "name": "N",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Chargestone Cave · Antes da saída para Mistralton City",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "rival"
+  },
+  {
+    "id": "viridian-forest-sammy",
+    "name": "Bug Catcher Sammy",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Viridian Forest · Último treinador antes da saída norte",
+    "party": [],
+    "source": "https://www.pikammo.fr/Pokemmo/en/locations/viridian-forest",
+    "kind": "required"
+  },
+  {
+    "id": "mt-moon-rocket",
+    "name": "Capanga da Team Rocket",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Mt. Moon · Túnel que leva aos fósseis",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "mt-moon-fossils",
+    "name": "Super Nerd Miguel",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Mt. Moon · Escolha do fóssil",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "nugget-bridge-1",
+    "name": "Treinador da Nugget Bridge 1",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Route 24 · Nugget Bridge",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "nugget-bridge-2",
+    "name": "Treinador da Nugget Bridge 2",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Route 24 · Nugget Bridge",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "nugget-bridge-3",
+    "name": "Treinador da Nugget Bridge 3",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Route 24 · Nugget Bridge",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "nugget-bridge-4",
+    "name": "Treinador da Nugget Bridge 4",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Route 24 · Nugget Bridge",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "nugget-bridge-5",
+    "name": "Treinador da Nugget Bridge 5",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Route 24 · Nugget Bridge",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "nugget-bridge-rocket",
+    "name": "Capanga da Team Rocket",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Route 24 · Recrutador no fim da Nugget Bridge",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "cerulean-rocket",
+    "name": "Capanga da Team Rocket",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Cerulean City · Fundos da casa assaltada",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "celadon-poster-rocket",
+    "name": "Capanga da Team Rocket",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Celadon Game Corner · Guarda do pôster que abre o esconderijo",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "celadon-lift-key-rocket",
+    "name": "Capanga da Team Rocket",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Rocket Hideout · B4F, guarda da Lift Key",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "celadon-giovanni-guard-1",
+    "name": "Capanga da Team Rocket 1",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Rocket Hideout · B4F, porta de acesso a Giovanni",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "celadon-giovanni-guard-2",
+    "name": "Capanga da Team Rocket 2",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Rocket Hideout · B4F, porta de acesso a Giovanni",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "pokemon-tower-rocket-1",
+    "name": "Capanga da Team Rocket 1",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Pokémon Tower · 7F, resgate do Sr. Fuji",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "pokemon-tower-rocket-2",
+    "name": "Capanga da Team Rocket 2",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Pokémon Tower · 7F, resgate do Sr. Fuji",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "pokemon-tower-rocket-3",
+    "name": "Capanga da Team Rocket 3",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Pokémon Tower · 7F, resgate do Sr. Fuji",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "silph-card-key-rocket",
+    "name": "Capanga da Team Rocket",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Silph Co. · 5F, passagem para o Card Key",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "silph-door-rocket",
+    "name": "Capanga da Team Rocket",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Silph Co. · 11F, porta da sala do presidente",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "sprout-tower-elder",
+    "name": "Elder Li",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Sprout Tower · Andar superior, antes do ginásio de Violet City",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "slowpoke-well-rocket-1",
+    "name": "Capanga da Team Rocket 1",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Slowpoke Well · Resgate dos Slowpoke",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "slowpoke-well-rocket-2",
+    "name": "Capanga da Team Rocket 2",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Slowpoke Well · Resgate dos Slowpoke",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "slowpoke-well-rocket-3",
+    "name": "Capanga da Team Rocket 3",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Slowpoke Well · Resgate dos Slowpoke",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "slowpoke-well-proton",
+    "name": "Proton",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Slowpoke Well · Resgate dos Slowpoke",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "ecruteak-theater-rocket",
+    "name": "Capanga da Team Rocket",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Ecruteak Dance Theater · Libera o HM Surf",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "mahogany-hq-scientist",
+    "name": "Cientista da Team Rocket",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Team Rocket HQ · Painel do sistema de alarme",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "mahogany-hq-password-1",
+    "name": "Capanga da Team Rocket",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Team Rocket HQ · B3F, capanga junto ao computador, com a senha",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "mahogany-hq-password-2",
+    "name": "Capanga da Team Rocket",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Team Rocket HQ · B3F, capanga na sala a sudoeste, com a senha",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "mahogany-hq-petrel",
+    "name": "Petrel",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Team Rocket HQ · Escritório atrás da porta com senha",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "mahogany-hq-ariana",
+    "name": "Ariana e capanga da Team Rocket",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Team Rocket HQ · Batalha em dupla com Lance",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "radio-tower-entrance",
+    "name": "Capanga da Team Rocket",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Goldenrod Radio Tower · Entrada durante a invasão",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "radio-tower-petrel",
+    "name": "Petrel",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Goldenrod Radio Tower · Sala do diretor",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "goldenrod-underground-rocket-1",
+    "name": "Capanga da Team Rocket 1",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Goldenrod Underground · Passagem para o diretor",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "goldenrod-underground-rocket-2",
+    "name": "Capanga da Team Rocket 2",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Goldenrod Underground · Passagem para o diretor",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "radio-tower-proton",
+    "name": "Proton",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Goldenrod Radio Tower · Após abrir a porta com o Card Key",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "radio-tower-ariana",
+    "name": "Ariana",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Goldenrod Radio Tower · Antes do elevador para Archer",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "dragons-den-entrance",
+    "name": "Treinador da entrada",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Dragon’s Den · Acesso ao santuário após Clair",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "kimono-zuki",
+    "name": "Kimono Girl Zuki",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Ecruteak Dance Theater · Sequência para obter o Clear Bell",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "kimono-naoko",
+    "name": "Kimono Girl Naoko",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Ecruteak Dance Theater · Sequência para obter o Clear Bell",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "kimono-miki",
+    "name": "Kimono Girl Miki",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Ecruteak Dance Theater · Sequência para obter o Clear Bell",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "kimono-sayo",
+    "name": "Kimono Girl Sayo",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Ecruteak Dance Theater · Sequência para obter o Clear Bell",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "kimono-kuni",
+    "name": "Kimono Girl Kuni",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Ecruteak Dance Theater · Sequência para obter o Clear Bell",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "petalburg-woods-aqua",
+    "name": "Capanga da Team Aqua",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Petalburg Woods · Resgate do funcionário da Devon",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "rusturf-tunnel-aqua",
+    "name": "Capanga da Team Aqua",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Rusturf Tunnel · Resgate de Peeko e recuperação da Devon Goods",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "mt-chimney-magma",
+    "name": "Capanga da Team Magma",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Mt. Chimney · Caminho até Maxie",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "mt-chimney-tabitha",
+    "name": "Tabitha",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Mt. Chimney · Antes de Maxie",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "weather-institute-aqua-1",
+    "name": "Capanga da Team Aqua 1",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Route 119 · Weather Institute",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "weather-institute-aqua-2",
+    "name": "Capanga da Team Aqua 2",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Route 119 · Weather Institute",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "weather-institute-shelly",
+    "name": "Shelly",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Route 119 · Weather Institute",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "mt-pyre-aqua-1",
+    "name": "Capanga da Team Aqua 1",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Mt. Pyre · Subida até o Magma Emblem",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "mt-pyre-aqua-2",
+    "name": "Capanga da Team Aqua 2",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Mt. Pyre · Subida até o Magma Emblem",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "mt-pyre-aqua-3",
+    "name": "Capanga da Team Aqua 3",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Mt. Pyre · Subida até o Magma Emblem",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "aqua-hideout-teleporter-aqua",
+    "name": "Capanga da Team Aqua",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Aqua Hideout · Caminho para o teletransportador",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "aqua-hideout-end-aqua",
+    "name": "Capanga da Team Aqua",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Aqua Hideout · Após o teletransportador",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "aqua-hideout-matt",
+    "name": "Matt",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Aqua Hideout · Cais do submarino",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "space-center-magma-1",
+    "name": "Capanga da Team Magma 1",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Mossdeep Space Center · Primeiro andar",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "space-center-magma-2",
+    "name": "Capanga da Team Magma 2",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Mossdeep Space Center · Primeiro andar",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "space-center-magma-3",
+    "name": "Capanga da Team Magma 3",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Mossdeep Space Center · Primeiro andar",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "space-center-maxie-tabitha",
+    "name": "Maxie e Tabitha",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Mossdeep Space Center · Batalha em dupla com Steven",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "jubilife-galactic-pair",
+    "name": "Dupla da Team Galactic",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Jubilife City · Saída norte, com Dawn ou Lucas",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "floaroma-meadow-galactic-1",
+    "name": "Capanga da Team Galactic 1",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Floaroma Meadow · Recuperação da Works Key",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "floaroma-meadow-galactic-2",
+    "name": "Capanga da Team Galactic 2",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Floaroma Meadow · Recuperação da Works Key",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "windworks-door-galactic",
+    "name": "Capanga da Team Galactic",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Valley Windworks · Guarda da porta",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "windworks-inside-galactic-1",
+    "name": "Capanga da Team Galactic 1",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Valley Windworks · Dentro do prédio",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "windworks-inside-galactic-2",
+    "name": "Capanga da Team Galactic 2",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Valley Windworks · Dentro do prédio",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "windworks-mars",
+    "name": "Mars",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Valley Windworks · Resgate do cientista",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "eterna-jupiter",
+    "name": "Jupiter",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Eterna Galactic Building · Resgate dos Pokémon roubados",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "veilstone-galactic-pair",
+    "name": "Dupla da Team Galactic",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Veilstone City · Em frente ao armazém, com Dawn ou Lucas",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "valor-lakefront-pursuit",
+    "name": "Capanga da Team Galactic",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Valor Lakefront · Fim da perseguição que começa em Pastoria City",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "celestic-door-galactic",
+    "name": "Capanga da Team Galactic",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Celestic Town · Guarda das ruínas",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "celestic-cyrus",
+    "name": "Cyrus",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Celestic Town · Interior das ruínas",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "lake-valor-saturn",
+    "name": "Saturn",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Lake Valor · Caverna do lago",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "lake-verity-galactic-1",
+    "name": "Capanga da Team Galactic 1",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Lake Verity · Caminho até Mars",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "lake-verity-galactic-2",
+    "name": "Capanga da Team Galactic 2",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Lake Verity · Caminho até Mars",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "lake-verity-mars",
+    "name": "Mars",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Lake Verity · Resgate de Dawn ou Lucas",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "galactic-hq-cyrus",
+    "name": "Cyrus",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Galactic HQ · Sala da Master Ball",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "galactic-hq-saturn",
+    "name": "Saturn",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Galactic HQ · Sala dos lendários dos lagos",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "spear-pillar-galactic-1",
+    "name": "Capanga da Team Galactic 1",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Spear Pillar · Entrada no topo de Mt. Coronet",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "spear-pillar-galactic-2",
+    "name": "Capanga da Team Galactic 2",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Spear Pillar · Entrada no topo de Mt. Coronet",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "spear-pillar-mars-jupiter",
+    "name": "Mars e Jupiter",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Spear Pillar · Batalha em dupla com Barry",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "striaton-gym-trainer-1",
+    "name": "Treinador do ginásio 1",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Striaton Gym · Salas do teste de tipos",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "striaton-gym-trainer-2",
+    "name": "Treinador do ginásio 2",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Striaton Gym · Salas do teste de tipos",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "dreamyard-plasma-1",
+    "name": "Capanga da Team Plasma 1",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Dreamyard · Resgate de Munna",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "dreamyard-plasma-2",
+    "name": "Capanga da Team Plasma 2",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Dreamyard · Resgate de Munna",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "wellspring-plasma-solo",
+    "name": "Capanga da Team Plasma",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Wellspring Cave · Primeira luta pelo Pokémon roubado",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "wellspring-plasma-pair",
+    "name": "Dupla da Team Plasma",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Wellspring Cave · Batalha em dupla com Cheren",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "pinwheel-plasma-1",
+    "name": "Capanga da Team Plasma 1",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Pinwheel Forest · Recuperação do Dragon Skull",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "pinwheel-plasma-2",
+    "name": "Capanga da Team Plasma 2",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Pinwheel Forest · Recuperação do Dragon Skull",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "pinwheel-plasma-3",
+    "name": "Capanga da Team Plasma 3",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Pinwheel Forest · Recuperação do Dragon Skull",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "pinwheel-plasma-4",
+    "name": "Capanga da Team Plasma 4",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Pinwheel Forest · Recuperação do Dragon Skull",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "castelia-plasma",
+    "name": "Capanga da Team Plasma",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Castelia City · Entrada do esconderijo, resgate de Munna",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "nimbasa-plasma",
+    "name": "Capanga da Team Plasma",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Nimbasa City · Entrada, antes de receber a bicicleta",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "route-5-preschoolers",
+    "name": "Dupla de crianças",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Route 5 · Batalha em dupla com Cheren no encontro com Alder",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "cold-storage-plasma-1",
+    "name": "Capanga da Team Plasma 1",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Cold Storage · Contêiner, lado do jogador",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "cold-storage-plasma-2",
+    "name": "Capanga da Team Plasma 2",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Cold Storage · Contêiner, lado do jogador",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "cold-storage-plasma-3",
+    "name": "Capanga da Team Plasma 3",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Cold Storage · Contêiner, lado do jogador",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "cold-storage-plasma-4",
+    "name": "Capanga da Team Plasma 4",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Cold Storage · Contêiner, lado do jogador",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "chargestone-plasma-1",
+    "name": "Capanga da Team Plasma 1",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Chargestone Cave · B1F, caminho até N",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "chargestone-plasma-2",
+    "name": "Capanga da Team Plasma 2",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Chargestone Cave · B1F, caminho até N",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "chargestone-plasma-3",
+    "name": "Capanga da Team Plasma 3",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Chargestone Cave · B1F, caminho até N",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "chargestone-plasma-4",
+    "name": "Capanga da Team Plasma 4",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Chargestone Cave · B1F, caminho até N",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "chargestone-plasma-5",
+    "name": "Capanga da Team Plasma 5",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Chargestone Cave · B1F, caminho até N",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "chargestone-plasma-6",
+    "name": "Capanga da Team Plasma 6",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Chargestone Cave · B1F, caminho até N",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "chargestone-plasma-7",
+    "name": "Capanga da Team Plasma 7",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Chargestone Cave · B1F, caminho até N",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "kind": "required"
+  },
+  {
+    "id": "dragonspiral-plasma-4f",
+    "name": "Capangas da Team Plasma",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Dragonspiral Tower · 4F, subida durante a invasão",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "dragonspiral-plasma-6f",
+    "name": "Capangas da Team Plasma",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Dragonspiral Tower · 6F, sequência antes de encontrar N",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
+    "kind": "required"
+  },
+  {
+    "id": "relic-castle-plasma",
+    "name": "Capangas da Team Plasma",
+    "region": "Unova",
+    "gym": null,
+    "detail": "Relic Castle · Passagem para os andares inferiores",
+    "party": [],
+    "source": "https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/",
+    "kind": "required"
+  }
+]

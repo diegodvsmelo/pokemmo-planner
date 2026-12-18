@@ -153,7 +153,7 @@ export function Calculator({data,index,run,team,initial}:{data:Catalog;index:Ind
       <label className="field"><span>{teamLabel}</span><select aria-label={teamLabel} value={selectedTeam} onChange={e=>chooseMember(e.target.value)}>
         <option value="">Atacante manual</option>{members.map(e=><option key={e.uid} value={e.uid}>{index.pokemon.get(e.id)?.name}</option>)}
       </select>{members.length===0&&<small>Time sem Pokémon salvos.</small>}</label>
-      <label className="field"><span>Luta predefinida</span><select value={enemy} onChange={e=>chooseBattle(e.target.value)}><option value="">Defensor manual</option>{data.battles.map(b=><option key={b.id} value={b.id}>{b.region} · {b.name}{b.gym?'':` · ${b.detail}`}</option>)}</select></label>
+      <label className="field"><span>Luta predefinida</span><select value={enemy} onChange={e=>chooseBattle(e.target.value)}><option value="">Defensor manual</option>{data.battles.filter(b=>b.party.length>0).map(b=><option key={b.id} value={b.id}>{b.region} · {b.name}{b.gym?'':` · ${b.detail}`}{b.variant?` · ${b.variant}`:''}</option>)}</select></label>
       {!!encounter?.party.length&&<label className="field"><span>Adversário da luta</span><select value={enemyIndex} onChange={e=>chooseFighter(encounter.party[+e.target.value],e.target.value)}><option value="" disabled>Escolher</option>{encounter.party.map((f,i)=><option key={i} value={i}>{f.name} · nv. {f.level}</option>)}</select></label>}
     </div>
     {encounter?.note&&<p className="warning">{encounter.note}</p>}

@@ -15,6 +15,8 @@ Projeto comunitário sem vínculo com o PokeMMO.
 - [X-Ray Vision, equipes de chefes no PokeMMO](https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/)
 - [Referência comunitária da tabela de tipos do PokeMMO](https://forums.pokemmo.com/index.php?/topic/160440-pokemmo-damage-calculator/)
 - [Guia de progressão no fórum do PokeMMO](https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/)
+- [Rotas de campanha nas cinco regiões, guia de syhR](https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/)
+- [Guia da campanha de Unova no fórum do PokeMMO](https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/)
 - [Changelog de encontros de 2026](https://forums.pokemmo.com/index.php?/topic/199536-changelog-shiny-wars-2026/)
 - [PokeMMO Wiki, itens equipáveis](https://pokemmo.shoutwiki.com/wiki/Hold_Items)
 - [PokeMMO Zone, referência dos efeitos de golpes](https://github.com/PokeMMOZone/PokeMMO-Data)

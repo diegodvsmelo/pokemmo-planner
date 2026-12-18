@@ -162,7 +162,7 @@ export function TeamBuilder({activeSlot,run,setRun,index,book,heldItems,onSlot,o
       <Coverage entries={slots} index={index}/>
     </div>
     <div className="team-pool" ref={candidates}>
-      <div className="section-head"><div><h2>{red?'Pokémon elegíveis':'Pokémon para o time'}</h2>{!red&&position!==undefined&&!slots[position]&&<small>Adicionar à vaga {position+1}</small>}</div><button className="secondary" onClick={onRules}>Alterar regras</button></div>
+      <div className="section-head"><div><h2>{red?'Pokémon elegíveis':'Pokémon para o time'}</h2>{!red&&position!==undefined&&!slots[position]&&<small>Adicionar à vaga {position+1}</small>}</div><button className="team-rules-action" onClick={onRules}>Alterar regras</button></div>
       {red?<div className="section red-candidates">
         {run.order.map(region=><div key={region} className="panel"><h3>{region}</h3>
           {run.teams[region].filter(e=>canAddRed(region,e)).map(entry=>{

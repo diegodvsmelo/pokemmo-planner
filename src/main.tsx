@@ -339,17 +339,24 @@ function Settings({run,setRun}:{run:Run;setRun:React.Dispatch<React.SetStateActi
 
 function Battles({data,region,onCalc}:{data:Catalog;region:Region;onCalc:(battle:Battle)=>void}){
   const [kind,setKind]=useState('all');
+  const [query,setQuery]=useState('');
   const matches=data.battles.filter(b=>(b.region===region||b.id==='red-0')&&
-    (kind==='all'||kind==='gym'&&b.gym!==null||kind==='boss'&&b.gym===null));
+    (kind==='all'||kind==='gym'&&b.gym!==null||kind==='boss'&&b.gym===null&&!b.kind||kind===b.kind||kind==='rival'&&b.id==='n'));
   const groups=new Map<string,Battle[]>();
   for(const battle of matches){
-    const key=battle.gym===null?battle.id:`${battle.region}-${battle.gym}`;
+    const key=battle.group??(battle.gym===null?battle.id:`${battle.region}-${battle.gym}`);
     const list=groups.get(key)??[];
     list.push(battle);
     groups.set(key,list);
   }
-  return <section className="section"><div className="section-head"><div><p className="eyebrow">Campanha</p><h2>Combates em {region}</h2></div><Field label="Mostrar"><select value={kind} onChange={e=>setKind(e.target.value)}><option value="all">Todos</option><option value="gym">Ginásios</option><option value="boss">Chefes e Red</option></select></Field></div>
-    <div className="battles-grid">{[...groups].map(([key,battles])=><BattleCard key={key} {...{battles,data,onCalc}}/>)}</div>
+  const term=normalize(query.trim());
+  const visible=[...groups].filter(([,battles])=>!term||battles.some(b=>normalize(`${b.name} ${b.detail} ${b.variant??''}`).includes(term)));
+  return <section className="section"><div className="section-head battle-section-head"><div><p className="eyebrow">Campanha</p><h2>Combates em {region}</h2></div><div className="battle-filters">
+    <Field label="Buscar luta"><input type="search" value={query} placeholder="Treinador ou local" onChange={e=>setQuery(e.target.value)}/></Field>
+    <Field label="Mostrar"><select value={kind} onChange={e=>setKind(e.target.value)}><option value="all">Todos</option><option value="gym">Ginásios</option><option value="boss">Chefes e Red</option><option value="rival">Rivais</option><option value="required">NPCs obrigatórios</option></select></Field>
+  </div></div>
+    <div className="battles-grid">{visible.map(([key,battles])=><BattleCard key={key} {...{battles,data,onCalc}}/>)}</div>
+    {!visible.length&&<p className="empty">Nenhuma luta encontrada.</p>}
   </section>;
 }
 
@@ -359,17 +366,18 @@ function BattleCard({battles,data,onCalc}:{battles:Battle[];data:Catalog;onCalc:
   const striaton=battle.region==='Unova'&&battle.gym===1;
   const name=striaton?'Striaton':battle.name;
   return <article className="panel battle-card" aria-label={name}>
-    <p className="eyebrow">{battle.gym!==null?`Ginásio ${battle.gym}`:'Luta da história'}</p><h3>{name}</h3><p>{battle.detail}</p>
-    {battles.length>1&&<Field label={striaton?'Líder de Striaton':'Líder do ginásio'}><select value={battle.id} onChange={e=>setSelected(e.target.value)}>
-      {battles.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}
+    <p className="eyebrow">{battle.gym!==null?`Ginásio ${battle.gym}`:battle.kind==='rival'?'Rival':battle.kind==='required'?'NPC obrigatório':'Luta da história'}{battle.phase==='optional'?' · Opcional':battle.phase==='postgame'?' · Pós-Liga':''}</p><h3>{name}</h3><p>{battle.detail}</p>
+    {battles.length>1&&<Field label={striaton?'Líder de Striaton':battle.variant?'Inicial do jogador':'Variante da luta'}><select value={battle.id} onChange={e=>setSelected(e.target.value)}>
+      {battles.map(b=><option key={b.id} value={b.id}>{b.variant??b.name}</option>)}
     </select></Field>}
     {battle.party.length>0&&<ul className="fighters">{battle.party.map((f,i)=>{
       const p=data.pokemon.find(p=>p.name.toLowerCase()===f.name.toLowerCase());
       return <li key={i}><div className="pokemon-cell">{p&&<Sprite pokemon={p}/>}<div><strong>{f.name}</strong><small>Nível {f.level}{f.moves.length?` · ${f.moves.join(', ')}`:''}</small></div></div></li>;
     })}</ul>}
+    {!battle.party.length&&<p className="subtext">Equipe da primeira luta a confirmar.</p>}
     {battle.note&&<p className="warning">{battle.note}</p>}
     <div className="battle-card-actions">
-      <button type="button" onClick={()=>onCalc(battle)}>Simular luta</button>
+      {battle.party.length>0&&<button type="button" onClick={()=>onCalc(battle)}>Simular luta</button>}
       {battle.source&&<a href={battle.source} target="_blank" rel="noreferrer">Fonte da luta</a>}
     </div>
   </article>;

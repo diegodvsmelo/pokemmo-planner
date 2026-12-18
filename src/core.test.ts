@@ -12,6 +12,26 @@ const dex=indexCatalog(catalog);
 const p=(id:number)=>dex.pokemon.get(id)!;
 const fresh=()=>structuredClone(initialRun);
 
+describe('lutas de campanha',()=>{
+  it('carrega rivais e NPCs obrigatórios nas cinco regiões sem duplicar identificadores',()=>{
+    const battles=catalog.battles;
+    expect(new Set(battles.map(battle=>battle.id)).size).toBe(battles.length);
+    for(const region of initialRun.order){
+      expect(battles.some(battle=>battle.region===region&&battle.kind==='rival')).toBe(true);
+      expect(battles.some(battle=>battle.region===region&&battle.kind==='required')).toBe(true);
+    }
+    expect(battles.find(battle=>battle.id==='viridian-forest-sammy')?.kind).toBe('required');
+    expect(battles.find(battle=>battle.id==='silph-card-key-rocket')?.detail).toContain('Silph Co.');
+  });
+  it('mantém uma equipe por inicial nas lutas verificadas de Gary e Barry',()=>{
+    for(const [group,starters] of [['gary-1',['Bulbasaur','Charmander','Squirtle']],['barry-1',['Chimchar','Piplup','Turtwig']]] as const){
+      const variants=catalog.battles.filter(battle=>battle.group===group);
+      expect(variants.map(battle=>battle.variant).sort()).toEqual(starters);
+      expect(variants.every(battle=>battle.party.length===1&&battle.party[0].level===5)).toBe(true);
+    }
+  });
+});
+
 describe('slots e cobertura defensiva',()=>{
   it('mantém vagas vazias e posiciona membros gravados na versão anterior',()=>{
     const older={uid:'antigo',id:1,level:12,origin:'Kanto' as const,moves:[]};

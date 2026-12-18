@@ -130,6 +130,7 @@ tbody tr:hover{background:#fafbf5}
 .fighters li{display:flex;justify-content:space-between;align-items:center;gap:.7rem;padding:.55rem 0;border-top:1px solid var(--line)}
 .fighters li small{display:block}
 .battle-card{display:flex;flex-direction:column}
+.battle-section-head,.battle-filters{display:flex;align-items:end;flex-wrap:wrap;gap:.55rem .8rem}
 .battle-card-actions{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}
 .damage-panel{margin-top:1rem}
 .damage-result{background:#e9efdf;padding:1rem;border-radius:9px}
@@ -210,7 +211,12 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem;justify-co
 .team-empty-slot,.team-member{min-width:0;position:relative;border-radius:10px;padding:.74rem;background:#f5f7ee;border:1px solid var(--line);color:var(--ink)}
 .team-empty-slot{min-height:128px;align-self:stretch;border-style:dashed;display:grid;place-content:center;gap:.12rem;font-size:.8rem;color:var(--muted);width:100%}
 .team-empty-slot[aria-pressed=true]{background:#e9efdf;border-color:var(--teal);color:var(--teal)}
-.team-position{font-size:.64rem;border-radius:4px;background:var(--paper);border:1px solid var(--line);padding:.12rem .26rem}
+.team-position{display:grid;place-items:center;flex:none;min-width:1.85rem;height:1.85rem;border-radius:.55rem;background:var(--teal);color:white;font-size:.98rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+[data-theme=dark] .team-position{background:#cce6a5;color:#1c321d}
+.team-rules-action{min-height:2.65rem;white-space:nowrap;font-weight:800}
+.picker-controls-with-order{grid-template-columns:1.4fr 1fr 1fr}
+.move-type-group{margin:.5rem .15rem .2rem;padding:.22rem .45rem;border-left:3px solid var(--teal);color:var(--teal);font-size:.83rem}
+@media(max-width:530px){.picker-controls-with-order{grid-template-columns:1fr 1fr}.picker-controls-with-order>.field:first-child{grid-column:1/-1}}
 .team-empty-slot .team-position{position:absolute;top:.4rem;left:.42rem}
 .slot-plus{font-size:1.45rem;line-height:.9}
 .team-member-top{display:flex;align-items:center;gap:.5rem;min-width:0}

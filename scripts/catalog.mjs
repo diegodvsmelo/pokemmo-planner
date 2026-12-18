@@ -14,6 +14,8 @@ const read = async name => {
 };
 await fs.mkdir(folder,{recursive:true});
 const battles = JSON.parse(await fs.readFile('data/battles.json','utf8'));
+const storyBattles = JSON.parse(await fs.readFile('data/story-battles.json','utf8'));
+battles.push(...storyBattles);
 const gifts = JSON.parse(await fs.readFile('data/gifts.json','utf8'));
 const moveEffects=JSON.parse(await fs.readFile('data/move-effects.json','utf8'));
 const [source,dexRows,moveRows,itemRows] = await Promise.all(['monster','dex','moves','item'].map(read));
