@@ -8,12 +8,14 @@ Projeto comunitário sem vínculo com o PokeMMO.
 
 ## Referências externas
 
-- [PokeMMO Hub, dados do jogo](https://github.com/PokeMMO-Tools/pokemmo-hub/tree/main/src/data/pokemmo)
+- [PokeMMO Hub, dados do jogo e ícones de itens](https://github.com/PokeMMO-Tools/pokemmo-hub)
 - [Cliente oficial do PokeMMO, ícones de tipos e categorias de golpes](https://pokemmo.com/en/downloads/)
-- [PokéAPI, sprites de batalha de Black & White](https://github.com/PokeAPI/sprites)
+- [PokéAPI, sprites de batalha de Black & White e ícones de Plates e Drives](https://github.com/PokeAPI/sprites)
 - [PikaMMO, fichas de campanha](https://www.pikammo.fr/Pokemmo/en/npcs)
 - [X-Ray Vision, equipes de chefes no PokeMMO](https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/)
 - [Referência comunitária da tabela de tipos do PokeMMO](https://forums.pokemmo.com/index.php?/topic/160440-pokemmo-damage-calculator/)
 - [Guia de progressão no fórum do PokeMMO](https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/)
 - [Changelog de encontros de 2026](https://forums.pokemmo.com/index.php?/topic/199536-changelog-shiny-wars-2026/)
 - [PokeMMO Wiki, itens equipáveis](https://pokemmo.shoutwiki.com/wiki/Hold_Items)
+- [PokeMMO Zone, referência dos efeitos de golpes](https://github.com/PokeMMOZone/PokeMMO-Data)
+- [PokeMMO StratDex, mecânicas de batalha](https://mmoshowdown.com/resources/mechanics-reference)

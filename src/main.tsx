@@ -167,7 +167,7 @@ function App(){
       {run.rules.budget&&tab==='Pokédex'&&<p className="budget-line" aria-live="polite"><strong>{total(run.teams[region],index)} / {run.rules.total} BST</strong> · {run.teams[region].length}/6 no time de {region}</p>}
       {notice&&<div className="notice" role="status">{notice}<button aria-label="Dispensar aviso" onClick={()=>setNotice('')}>×</button></div>}
       {tab==='Pokédex'&&<Dex {...{data,index,run,region,badge,cap}} open={p=>{setDetailPosition(undefined);setDetail(p.id);}} add={add} />}
-      {tab==='Times'&&<TeamBuilder key={`${book.active}:${viewRed?'Red':region}`} {...{index,run,setRun,book}} activeSlot={viewRed?'Red':region}
+      {tab==='Times'&&<TeamBuilder key={`${book.active}:${viewRed?'Red':region}`} {...{index,run,setRun,book}} heldItems={data.heldItems??[]} activeSlot={viewRed?'Red':region}
         milestone={viewRed?undefined:milestone} onCalc={attacker=>openCalc({attacker})} onSlot={selectSlot} onRules={()=>setTab('Regras')} onCreate={createSave}
         pool={position=><Dex key={region} embedded {...{data,index,run,region,badge,cap}} open={p=>{setDetailPosition(position);setDetail(p.id);}} add={p=>add(p,position)}/>}/>}
       {tab==='Combates'&&<Battles {...{data,region}} onCalc={battle=>openCalc({battle})} />}
@@ -302,6 +302,7 @@ function DexDetail({pokemon:p,index,run,region,badge,cap,onClose,add}:{pokemon:P
       const move=index.moves.get(m.id);
       return <div key={i}><div className="learnset-move"><strong>{m.name}</strong>{move&&<><span className="move-icons"><TypeIcon type={move.type}/><CategoryIcon category={move.category}/></span><MoveFacts move={move}/></>}</div>
         <small>{methodLabel[m.type]??m.type}{m.type==='level'&&m.level!==undefined?` · nv. ${m.level}${cap&&m.level<=cap?' · dentro do teto':cap?' · acima do teto':''}`:' · acesso ao recurso a conferir'}</small>
+        {move?.description&&<p className="effect-description">{move.description}</p>}
       </div>;
     })}</div>
     <div className="actions"><button disabled={!!failures.length||run.teams[region].length===6} onClick={()=>{add(p);onClose();}}>Adicionar ao time</button>{failures.length>0&&<small>{failures.join(' · ')}</small>}</div>

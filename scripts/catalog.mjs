@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import {heldEffects} from '../data/held-effects.mjs';
 
 const hub = 'https://raw.githubusercontent.com/PokeMMO-Tools/pokemmo-hub/main/src/data/pokemmo/';
 const revision = 'https://api.github.com/repos/PokeMMO-Tools/pokemmo-hub/commits?path=src/data/pokemmo&per_page=1';
@@ -14,7 +15,8 @@ const read = async name => {
 await fs.mkdir(folder,{recursive:true});
 const battles = JSON.parse(await fs.readFile('data/battles.json','utf8'));
 const gifts = JSON.parse(await fs.readFile('data/gifts.json','utf8'));
-const [source,dexRows,moveRows] = await Promise.all(['monster','dex','moves'].map(read));
+const moveEffects=JSON.parse(await fs.readFile('data/move-effects.json','utf8'));
+const [source,dexRows,moveRows,itemRows] = await Promise.all(['monster','dex','moves','item'].map(read));
 const dex = new Map(dexRows.map(row=>[row.id,row]));
 const regions = ['Kanto','Johto','Hoenn','Sinnoh','Unova'];
 const identity = new Map();
@@ -73,8 +75,16 @@ const pokemon = source.filter(p=>identity.has(p.id)).map(p=>{
   };
 }).filter(p=>p.bst>0);
 if(pokemon.length<600||moveRows.length<500||pokemon.some(p=>p.types.length<1||p.types.length>2||p.encounters.some(e=>!regions.includes(e.region)))) throw new Error('Formato ou cobertura inesperados na fonte');
-const moves=moveRows.filter(m=>m.id>0&&m.type).map(m=>({id:m.id,name:m.name,type:m.type,category:m.skill_damage_type,power:m.base_power,accuracy:m.base_accuracy,priority:m.priority,fixed:m.true_damage}));
-const payload={pokemon,moves,battles};
+const moves=moveRows.filter(m=>m.id>0&&m.type).map(m=>({id:m.id,name:m.name,type:m.type,category:m.skill_damage_type,power:m.base_power,accuracy:m.base_accuracy,priority:m.priority,fixed:m.true_damage,description:moveEffects[m.id]}));
+const itemKey=name=>name.toLowerCase().replace(/[^a-z0-9]/g,'');
+const battleItems=new Map(itemRows.filter(i=>(i.category===0||i.category===2)&&i.en_name).map(i=>[itemKey(i.en_name),i]));
+const heldItems=Object.entries(heldEffects).flatMap(([name,description])=>{
+  const item=battleItems.get(itemKey(name));
+  if(!item)return [];
+  const category=item.category===2?'Berry':name.endsWith(' Gem')?'Gem':'Equipamento';
+  return [{id:item.id,name:item.en_name,category,description}];
+}).sort((a,b)=>a.name.localeCompare(b.name));
+const payload={pokemon,moves,battles,heldItems};
 const version=createHash('sha256').update(JSON.stringify(payload)).digest('hex').slice(0,14);
 const checkedAt=new Date().toISOString();
 let upstream=null;
@@ -90,4 +100,4 @@ const manifest={schema:1,version, checkedAt,file:'catalog.json',upstream:upstrea
 if(previous?.version!==version)
   await fs.writeFile(`${folder}/catalog.json`,JSON.stringify({schema:1,version,checkedAt,...payload}));
 await fs.writeFile(`${folder}/manifest.json`,JSON.stringify(manifest,null,2)+'\n');
-console.log(`${pokemon.length} formas, ${moves.length} golpes e ${battles.length} lutas · ${version}`);
+console.log(`${pokemon.length} formas, ${moves.length} golpes, ${heldItems.length} itens equipáveis e ${battles.length} lutas · ${version}`);

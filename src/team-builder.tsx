@@ -1,19 +1,19 @@
-import {useId,useRef,useState,type Dispatch,type ReactNode,type SetStateAction} from 'react';
-import {itemName,items,matchup,types} from './damage';
+import {useRef,useState,type Dispatch,type ReactNode,type SetStateAction} from 'react';
+import {itemName,matchup,types} from './damage';
 import {CategoryIcon,TypeIcon} from './battle-icons';
 import {MovePicker} from './move-picker';
+import {ItemIcon,ItemPicker} from './item-picker';
 import {eligibility,redIssues,redTeam,teamAbility,teamSlots,total,type Index} from './planner';
 import {Sprite} from './sprite';
-import type {Entry,Pokemon,Region,Run,SaveBook,SaveSlot} from './types';
+import type {Entry,HeldItem,Pokemon,Region,Run,SaveBook,SaveSlot} from './types';
 
 type BuilderProps={
-  activeSlot:SaveSlot;run:Run;setRun:Dispatch<SetStateAction<Run>>;index:Index;book:SaveBook;
+  activeSlot:SaveSlot;run:Run;setRun:Dispatch<SetStateAction<Run>>;index:Index;book:SaveBook;heldItems:HeldItem[];
   onSlot:(slot:SaveSlot,id?:string)=>void;onCreate:(name:string)=>void;
   onRules:()=>void;onCalc:(e:Entry)=>void;milestone?:ReactNode;pool:(position:number|undefined)=>ReactNode;
 };
 const ratio=(value:number)=>value===0?'immune':value<1?'resist':value>1?'weak':'neutral';
 const label=(slot:SaveSlot)=>slot==='Red'?'Time do Red':`Time de ${slot}`;
-const itemSuggestions=[...items,'Black Sludge','Charcoal','Choice Scarf','Flame Orb','Focus Band','Hard Stone','Lum Berry','Miracle Seed','Mystic Water','Oran Berry','Quick Claw','Rocky Helmet','Sitrus Berry','Toxic Orb'].sort();
 
 export function coverage(type:string,team:(Pokemon|undefined)[],abilities:(string|undefined)[]=[]){
   const factors=team.map((p,i)=>p?matchup(type,p.types,abilities[i]).multiplier:undefined);
@@ -53,12 +53,13 @@ function RemoveMember({name,onClick}:{name:string;onClick:()=>void}){
   </button>;
 }
 
-function TeamMember({entry,pokemon,index,position,issues,source,itemList,change,remove,onCalc}:{entry:Entry;pokemon:Pokemon;index:Index;position:number;issues:string[];source?:Region;itemList:string;change?:(patch:Partial<Entry>)=>void;remove:()=>void;onCalc:()=>void}){
+function TeamMember({entry,pokemon,index,position,issues,source,heldItems,change,remove,onCalc}:{entry:Entry;pokemon:Pokemon;index:Index;position:number;issues:string[];source?:Region;heldItems:HeldItem[];change?:(patch:Partial<Entry>)=>void;remove:()=>void;onCalc:()=>void}){
   const moves=change?[...new Set([...pokemon.learn.map(m=>m.id),...entry.moves])].flatMap(id=>{
     const move=index.moves.get(id);
     return move?[move]:[];
   }).sort((a,b)=>a.name.localeCompare(b.name)):[];
   const ability=teamAbility(pokemon,entry.ability);
+  const equipped=heldItems.find(item=>item.name===itemName(entry.item));
   return <article className="team-member">
     <div className="team-member-top">
       <span className="team-position">{position+1}</span><Sprite pokemon={pokemon} large/>
@@ -66,10 +67,9 @@ function TeamMember({entry,pokemon,index,position,issues,source,itemList,change,
       <RemoveMember name={pokemon.name} onClick={remove}/>
     </div>
     {issues.length>0&&<p className="warning">{issues.join(' · ')}</p>}
-    {change?<label className="field team-item">
-      <span>Item equipado</span><input aria-label={`Item equipado de ${pokemon.name}`} list={itemList} maxLength={80} placeholder="Nenhum" value={entry.item??''}
-        onChange={e=>change({item:e.target.value})} onBlur={e=>{const item=itemName(e.target.value);if(item!==e.target.value)change({item});}}/>
-    </label>:<p className="team-item-value"><small>Item equipado</small> {entry.item?.trim()||'Nenhum'}</p>}
+    {change?<div className="field team-item">
+      <span>Item equipado</span><ItemPicker label={`Item equipado de ${pokemon.name}`} items={heldItems} value={entry.item} change={item=>change({item})}/>
+    </div>:<p className="team-item-value"><small>Item equipado</small>{equipped&&<ItemIcon item={equipped}/>} {entry.item?.trim()||'Nenhum'}</p>}
     <div className="team-moves" aria-label={`Golpes de ${pokemon.name}`}>
       {Array.from({length:4},(_,i)=>{
         const placeholder=`Golpe ${i+1}`;
@@ -102,12 +102,11 @@ function TeamMember({entry,pokemon,index,position,issues,source,itemList,change,
   </article>;
 }
 
-export function TeamBuilder({activeSlot,run,setRun,index,book,onSlot,onCreate,onRules,onCalc,milestone,pool}:BuilderProps){
+export function TeamBuilder({activeSlot,run,setRun,index,book,heldItems,onSlot,onCreate,onRules,onCalc,milestone,pool}:BuilderProps){
   const [position,setPosition]=useState<number>();
   const [creating,setCreating]=useState(false);
   const [name,setName]=useState('');
   const candidates=useRef<HTMLDivElement>(null);
-  const itemList=useId();
   const activeSave=book.extras.find(save=>save.id===book.active);
   const red=activeSlot==='Red';
   const picks=redTeam(run);
@@ -149,14 +148,13 @@ export function TeamBuilder({activeSlot,run,setRun,index,book,onSlot,onCreate,on
         <div className="section-head team-center-head"><div><h2>{activeSave?.name??label(activeSlot)}</h2>{activeSave&&<small>{activeSlot}</small>}<strong className="count">{entries.length}/6 · {bst}{run.rules.budget?` / ${budget}`:''} BST</strong></div>{milestone}</div>
         {red&&run.rules.budget&&<label className="field"><span>Orçamento próprio do Red</span><input type="number" min="1" max="6000" value={run.redBudget} onChange={e=>setRun(s=>({...s,redBudgetCustom:true,redBudget:Math.min(6000,Math.max(1,Math.trunc(+e.target.value)||1))}))}/></label>}
         {red&&issues.length>0&&<p className="warning">{issues.join(' ')}</p>}
-        {!red&&<datalist id={itemList}>{itemSuggestions.map(item=><option key={item} value={item}/>)}</datalist>}
         <div className="team-slot-grid" aria-label="Seis vagas do time">{slots.map((entry,i)=>{
           const p=entry&&index.pokemon.get(entry.id);
           if(!entry)return <button type="button" key={i} className="team-empty-slot" aria-label={`Vaga ${i+1} vazia`} aria-pressed={red?undefined:position===i} onClick={()=>{setPosition(red?undefined:i);candidates.current?.scrollIntoView({block:'start'});}}>
             <span className="team-position">{i+1}</span><span className="slot-plus" aria-hidden="true">+</span><span>Vaga vazia</span>
           </button>;
           if(!p)return <div className="team-member" key={entry.uid}><p>Forma {entry.id} indisponível</p><button className="secondary compact" onClick={()=>remove(entry.uid)}>Remover</button></div>;
-          return <TeamMember key={entry.uid} entry={entry} pokemon={p} index={index} position={i} itemList={itemList}
+          return <TeamMember key={entry.uid} entry={entry} pokemon={p} index={index} position={i} heldItems={heldItems}
             issues={red?[]:eligibility(p,run,activeSlot,index,entry.uid)} source={red?picks[i].region:undefined}
             remove={()=>remove(entry.uid)} onCalc={()=>onCalc(entry)} change={red?undefined:patch=>setRun(s=>({...s,teams:{...s.teams,[activeSlot]:s.teams[activeSlot].map(e=>e.uid===entry.uid?{...e,...patch}:e)}}))}/>;
         })}</div>

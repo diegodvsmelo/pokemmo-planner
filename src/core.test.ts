@@ -118,6 +118,19 @@ describe('planejamento da campanha',()=>{
 });
 
 describe('calculadora',()=>{
+  it('exibe a mecânica do PokeMMO para Chople Berry, Hidden Power e Knock Off',()=>{
+    const chople=catalog.heldItems?.find(item=>item.name==='Chople Berry');
+    expect(chople?.category).toBe('Berry');
+    expect(chople?.description).toMatch(/superefetivo.*Lutador.*metade/);
+    expect(chople?.description).not.toContain('Ripen');
+    expect(dex.moves.get(237)?.description).toContain('potência fixa de 60');
+    const move=dex.moves.get(282)!;
+    const build=defaultBuild(50);
+    const context={weather:'none',critical:false,screen:false,spread:false};
+    expect(move.power).toBe(20);
+    expect(damage(p(19),build,p(74),{...build,item:'Leftovers'},move,context).max)
+      .toBe(damage(p(19),build,p(74),build,move,context).max);
+  });
   it('mapeia as formas alternativas para a sprite de batalha correspondente',()=>{
     expect(battleSprite(p(25))).toMatch(/black-white\/25\.png$/);
     expect(battleSprite(p(658))).toMatch(/black-white\/10009\.png$/);

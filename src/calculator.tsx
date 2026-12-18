@@ -1,10 +1,11 @@
 import {useRef,useState,type Ref} from 'react';
-import {damage,defaultBuild,effectiveMove,finalStat,itemName,items,matchup,natures,type Build,type Context} from './damage';
+import {damage,defaultBuild,effectiveMove,finalStat,itemName,matchup,natures,type Build,type Context} from './damage';
 import {CategoryIcon,TypeIcon} from './battle-icons';
 import {statKeys,type Battle,type Catalog,type Entry,type Fighter,type Move,type Pokemon,type Run,type SaveSlot,type StatKey} from './types';
 import {redTeam,teamAbility,teamSlots,type Index} from './planner';
 import {Sprite} from './sprite';
 import {MoveFacts,MovePicker} from './move-picker';
+import {ItemPicker} from './item-picker';
 
 export type CalcInput={attacker?:Entry;battle?:Battle;level:number};
 type Side='left'|'right';
@@ -36,7 +37,7 @@ function BuildEditor({side,pokemon,value,update,choose,catalog,heading}:{side:Si
       <label className="field"><span>Nível</span><input type="number" min="1" max="100" value={build.level} onChange={e=>setBuild({level:number(e.target.value,1,100)})}/></label>
       <label className="field"><span>Nature</span><select value={build.nature} onChange={e=>setBuild({nature:e.target.value})}>{natures.map(n=><option key={n}>{n}</option>)}</select></label>
       <label className="field"><span>Habilidade</span><select value={build.ability} onChange={e=>setBuild({ability:e.target.value})}><option value="">Sem efeito aplicado</option>{[...new Set([...pokemon.abilities,...(build.ability?[build.ability]:[])])].map(a=><option key={a}>{a}</option>)}</select></label>
-      <label className="field"><span>Item</span><select value={build.item} onChange={e=>setBuild({item:e.target.value})}><option value="">Nenhum</option>{[...new Set([...items,...(build.item?[build.item]:[])])].map(i=><option key={i}>{i}</option>)}</select></label>
+      <div className="field"><span>Item</span><ItemPicker label={`Item de ${title}`} items={catalog.heldItems??[]} value={build.item} change={item=>setBuild({item})}/></div>
       <label className="field"><span>HP atual</span><input type="number" min="1" max={finalStat(pokemon,build,'hp')} value={hp} placeholder={String(finalStat(pokemon,build,'hp'))} onChange={e=>update({...value,hp:e.target.value})}/></label>
       <label className="field"><span>Estágio ofensivo/defensivo</span><select value={build.stage} onChange={e=>setBuild({stage:+e.target.value})}>{Array.from({length:13},(_,i)=>i-6).map(n=><option key={n} value={n}>{n>0?`+${n}`:n}</option>)}</select></label>
     </div>
@@ -185,6 +186,7 @@ export function Calculator({data,index,run,team,initial}:{data:Catalog;index:Ind
           {outcome.result.notes.map(note=><p className="warning" key={note}>{note}</p>)}
         </>:<p>{outcome.message}</p>}
         {selectedMove&&<div className="learnset-move"><span className="move-icons"><TypeIcon type={selectedMove.type}/><CategoryIcon category={selectedMove.category}/></span><MoveFacts move={selectedMove}/></div>}
+        {selectedMove?.description&&<p className="effect-description">{selectedMove.description}</p>}
       </div>
       {outcome.factor!==undefined&&<div className="calc-effect"><small>Efetividade</small><strong className="multiplier" data-match={outcomeTone(outcome.factor)}>{outcome.factor}x</strong></div>}
     </div>

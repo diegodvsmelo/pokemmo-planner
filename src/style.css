@@ -165,6 +165,16 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem;justify-co
 .move-option{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;gap:.45rem;width:100%;text-align:left;color:var(--ink);background:var(--paper);border-color:var(--line);font-weight:500;padding:.35rem .55rem}
 .move-option[aria-pressed=true],.move-option:hover{background:#e9efdf}
 .move-option-name{overflow-wrap:anywhere}
+.picker-description{grid-column:2/-1;font-size:.83rem;line-height:1.42;color:var(--muted);font-weight:400;white-space:normal}
+.picker-clear{display:flex;align-items:center;min-height:2.2rem}
+.move-option .move-option-name{font-weight:700}
+.held-option{grid-template-columns:2.1rem minmax(0,1fr) auto;row-gap:.17rem}
+.held-option .held-icon{grid-row:span 2;align-self:start}
+.held-category{font-size:.7rem;padding:.18rem .4rem;border:1px solid var(--line);border-radius:5px;white-space:nowrap}
+.held-icon{width:28px;height:28px;flex:none;object-fit:contain;image-rendering:pixelated}
+.held-icon-fallback{display:inline-grid;place-items:center;background:var(--paper);border:1px solid var(--line);border-radius:5px;color:var(--muted)}
+.move-choice .held-icon{width:23px;height:23px}
+.effect-description{font-size:.86rem;line-height:1.42;color:var(--muted);margin:.26rem 0 .12rem}
 .move-facts{display:inline-flex;align-items:center;gap:.65rem;color:var(--muted);font-size:.74rem;font-variant-numeric:tabular-nums}
 .move-facts strong{color:var(--ink);font-size:inherit}
 .move-facts>span{white-space:nowrap}
@@ -214,8 +224,8 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem;justify-co
 .team-member .remove-member{display:inline-flex;align-items:center;justify-content:center;gap:.2rem;min-height:2.15rem;flex:none;padding:.25rem .4rem;color:#962e23;background:#f9e4e0;border:1px solid #eac1b8;font-size:.67rem}
 .team-member .remove-member:hover{background:#f1cbc4;border-color:#ad513f}
 .team-item{grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:.6rem}
-.team-item input{padding:.38rem .52rem;font-size:.83rem}
-.team-item-value{display:flex;gap:.55rem;margin:0;font-size:.82rem;overflow-wrap:anywhere}
+.team-item .move-choice,.calc-build .field .move-choice{min-height:2.3rem;padding:.38rem .52rem;font-size:.83rem}
+.team-item-value{display:flex;align-items:center;gap:.55rem;margin:0;font-size:.82rem;overflow-wrap:anywhere}
 .team-moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.33rem;margin:.56rem 0}
 .team-moves .move-choice,.team-move-summary{min-height:2.35rem;padding:.35rem .44rem}
 .team-move-summary{display:flex;flex-wrap:wrap;align-items:center;gap:.24rem .45rem;min-width:0;font-size:.77rem;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
@@ -261,5 +271,6 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem;justify-co
 @media(max-width:690px){.team-layout{grid-template-columns:minmax(0,1fr)}.team-coverage{grid-column:auto}.save-slots{grid-template-columns:repeat(3,minmax(0,1fr))}.team-center{padding:.7rem}}
 @media(max-width:530px){.calc-move-row{grid-template-columns:.65rem minmax(0,1fr) 2.3rem minmax(3.7rem,auto);gap:.26rem;padding:.28rem}.move-result{font-size:.68rem}.team-slot-grid{grid-template-columns:1fr}.team-save{padding:.43rem .35rem}.calc-outcome{grid-template-columns:1fr}.calc-effect{justify-self:start;text-align:left}}
 @media(max-width:440px){.move-option{grid-template-columns:max-content minmax(0,1fr);gap:.2rem .4rem}.move-option .move-facts{grid-column:2}.move-option .move-icons{grid-row:span 2;align-self:center}.move-option .move-facts{flex-wrap:wrap;gap:.1rem .5rem}}
+@media(max-width:440px){.held-option{grid-template-columns:1.8rem minmax(0,1fr) auto}.picker-description{font-size:.79rem}}
 @media(max-width:900px){.team-member-actions .moves-grid{grid-template-columns:1fr}.team-member-top{gap:.35rem}}
 @media(max-width:360px){.team-member-top>.pokemon-sprite,.team-member-top>.sprite-fallback{width:54px;height:54px}.team-moves{grid-template-columns:minmax(0,1fr)}}

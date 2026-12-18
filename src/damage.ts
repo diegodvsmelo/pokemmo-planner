@@ -63,7 +63,7 @@ export function matchup(type:string, defender:string[], defenseAbility='', attac
 }
 const modeled = ['Adaptability','Aerilate','Arena Trap','Battle Armor','Blaze','Chlorophyll','Clear Body','Compound Eyes','Dry Skin','Filter','Flash Fire','Guts','Heatproof','Huge Power','Immunity','Levitate','Lightning Rod','Mold Breaker','Motor Drive','Overgrow','Pickup','Pure Power','Rock Head','Sap Sipper','Scrappy','Shell Armor','Solid Rock','Static','Storm Drain','Sturdy','Technician','Teravolt','Thick Fat','Torrent','Turboblaze','Volt Absorb','Water Absorb','Wonder Guard'];
 const ignored = ['Aerilate','Blaze','Overgrow','Torrent'];
-const variable=/^(acrobatics|assurance|avalanche|beat up|brine|crush grip|earthquake underground|electro ball|eruption|facade|flail|fling|frustration|grass knot|gyro ball|heat crash|heavy slam|hex|hidden power|knock off|low kick|magnitude|natural gift|payback|present|punishment|rage fist|return|revenge|reversal|rollout|stored power|trump card|venoshock|water spout|weather ball|wring out)$/i;
+const variable=/^(acrobatics|assurance|avalanche|beat up|brine|crush grip|earthquake underground|electro ball|eruption|facade|flail|fling|frustration|grass knot|gyro ball|heat crash|heavy slam|hex|hidden power|low kick|magnitude|natural gift|payback|present|punishment|rage fist|return|revenge|reversal|rollout|stored power|trump card|venoshock|water spout|weather ball|wring out)$/i;
 const multi=/^(arm thrust|barrage|bone rush|bonemerang|bullet seed|comet punch|double hit|double kick|double slap|dual chop|fury attack|fury swipes|icicle spear|pin missile|rock blast|spike cannon|tail slap|triple kick|twineedle)$/i;
 const inRange=(n:number,min:number,max:number)=>Number.isInteger(n)&&n>=min&&n<=max;
 
