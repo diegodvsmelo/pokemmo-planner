@@ -1,9 +1,10 @@
 import {useState} from 'react';
-import {damage,defaultBuild,effectiveMove,finalStat,items,matchup,natures,typeLabels,type Build,type Context} from './damage';
+import {damage,defaultBuild,effectiveMove,finalStat,items,matchup,natures,type Build,type Context} from './damage';
+import {CategoryIcon,TypeIcon} from './battle-icons';
 import {statKeys,type Battle,type Catalog,type Entry,type Fighter,type Move,type Pokemon,type Run,type StatKey} from './types';
 import type {Index} from './planner';
 import {Sprite} from './sprite';
-import {MovePicker} from './move-picker';
+import {MoveFacts,MovePicker} from './move-picker';
 
 export type CalcInput={attacker?:Entry;defender?:Fighter;battle?:Battle;level:number};
 type Side='left'|'right';
@@ -28,7 +29,7 @@ function BuildEditor({side,pokemon,value,update,choose,catalog}:{side:Side;pokem
   return <article className="panel build calc-build">
     <div className="calc-mon">
       <Sprite pokemon={pokemon} large/>
-      <div><p className="eyebrow">{title}</p><h3>{pokemon.name}</h3><small>{pokemon.types.map(t=>typeLabels[t]??t).join(' · ')} · {pokemon.bst} BST</small></div>
+      <div><p className="eyebrow">{title}</p><h3>{pokemon.name}</h3><span className="team-member-facts"><span className="move-icons">{pokemon.types.map(t=><TypeIcon key={t} type={t}/>)}</span><small>{pokemon.bst} BST</small></span></div>
     </div>
     <div className="moves-grid calc-attributes">
       <label className="field calc-species"><span>Pokémon</span><select aria-label={`Espécie — ${title}`} value={pokemon.id} onChange={e=>choose(+e.target.value)}>{catalog.pokemon.map(p=><option value={p.id} key={p.id}>{p.name}</option>)}</select></label>
@@ -153,6 +154,7 @@ export function Calculator({data,index,run,initial}:{data:Catalog;index:Index;ru
           <progress aria-label="Dano máximo em porcentagem do HP atual" value={Math.min(outcome.result.max,outcome.result.hp)} max={outcome.result.hp}/>
           {outcome.result.notes.map(note=><p className="warning" key={note}>{note}</p>)}
         </>:<p>{outcome.message}</p>}
+        {selectedMove&&<div className="learnset-move"><span className="move-icons"><TypeIcon type={selectedMove.type}/><CategoryIcon category={selectedMove.category}/></span><MoveFacts move={selectedMove}/></div>}
       </div>
       {outcome.factor!==undefined&&<div className="calc-effect"><small>Efetividade</small><strong className="multiplier" data-match={outcomeTone(outcome.factor)}>{outcome.factor}x</strong></div>}
     </div>

@@ -21,9 +21,10 @@ describe('slots e cobertura defensiva',()=>{
   });
   it('separa imunidades, resistências e fraquezas e ignora vagas vazias',()=>{
     expect(coverage('GROUND',[p(81),p(12),p(69),undefined],['Levitate',undefined,undefined]))
-      .toEqual({factors:[0,0,1,undefined],immune:2,resist:0,weak:0});
+      .toEqual({factors:[0,0,1,undefined],immune:2,resist:0,weak:0,balance:2});
     expect(coverage('FIRE',[p(1),p(7),p(74),undefined]))
-      .toEqual({factors:[2,0.5,0.5,undefined],immune:0,resist:2,weak:1});
+      .toEqual({factors:[2,0.5,0.5,undefined],immune:0,resist:2,weak:1,balance:1});
+    expect(coverage('FIRE',[p(1)]).balance).toBe(-1);
   });
   it('calcula imunidade por habilidade, quebra de imunidade e exceções do tipo',()=>{
     expect(matchup('ELECTRIC',p(74).types).multiplier).toBe(0);
@@ -75,6 +76,7 @@ describe('planejamento da campanha',()=>{
   });
   it('audita o estoque de lutas e usa o nível do ás',()=>{
     expect(new Set(catalog.battles.filter(b=>b.gym).map(b=>b.region+':'+b.gym)).size).toBe(40);
+    expect(capFor(catalog,'Kanto',null)).toBeNull();
     expect(capFor(catalog,'Kanto',0)).toBe(12);
     expect(capFor(catalog,'Johto',2)).toBe(25);
     expect(capFor(catalog,'Unova',1)).toBe(18);
@@ -86,6 +88,7 @@ describe('planejamento da campanha',()=>{
     const encounter={...area,rarity:[]};
     expect(access(encounter)?.badge).toBe(5);
     expect(access({...encounter,area:'Battle Frontier',place:'Battle Frontier'})?.badge).toBe(9);
+    expect(availability(p(8),'Kanto',null,null,run,dex)).toMatchObject({kind:'local',level:16});
     expect(availability(p(19),'Johto',0,14,run,dex,e=>e.region==='Kanto').kind).toBe('transfer');
     run.order=['Johto','Kanto','Hoenn','Sinnoh','Unova'];
     expect(availability(p(19),'Johto',0,14,run,dex,e=>e.region==='Kanto').kind).not.toBe('transfer');

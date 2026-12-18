@@ -1,6 +1,7 @@
 import {useRef,useState,type Dispatch,type ReactNode,type SetStateAction} from 'react';
-import {matchup,typeLabels,types} from './damage';
-import {MovePicker,TypeIcon} from './move-picker';
+import {matchup,types} from './damage';
+import {TypeIcon} from './battle-icons';
+import {MovePicker} from './move-picker';
 import {eligibility,redIssues,redTeam,teamSlots,total,type Index} from './planner';
 import {Sprite} from './sprite';
 import {regions,type Entry,type Pokemon,type Region,type Run,type SaveBook,type SaveSlot} from './types';
@@ -15,10 +16,10 @@ const label=(slot:SaveSlot)=>slot==='Red'?'Time do Red':`Time de ${slot}`;
 
 export function coverage(type:string,team:(Pokemon|undefined)[],abilities:(string|undefined)[]=[]){
   const factors=team.map((p,i)=>p?matchup(type,p.types,abilities[i]).multiplier:undefined);
-  return {factors,
-    immune:factors.filter(v=>v===0).length,
-    resist:factors.filter(v=>v!==undefined&&v>0&&v<1).length,
-    weak:factors.filter(v=>v!==undefined&&v>1).length};
+  const immune=factors.filter(v=>v===0).length;
+  const resist=factors.filter(v=>v!==undefined&&v>0&&v<1).length;
+  const weak=factors.filter(v=>v!==undefined&&v>1).length;
+  return {factors,immune,resist,weak,balance:immune+resist-weak};
 }
 
 function Coverage({entries,index}:{entries:(Entry|undefined)[];index:Index}){
@@ -31,16 +32,24 @@ function Coverage({entries,index}:{entries:(Entry|undefined)[];index:Index}){
     <div className="table-wrap"><table aria-label="Efetividade defensiva do time">
       <thead><tr><th scope="col">Tipo</th>
         {team.map((p,i)=><th scope="col" key={i} title={p?.name??`Vaga ${i+1}`} aria-label={p?.name??`Vaga ${i+1}`}>{p?<Sprite pokemon={p}/>:i+1}</th>)}
-        <th scope="col" title="Imunidades" aria-label="Imunidades">I</th><th scope="col" title="Resistências" aria-label="Resistências">R</th><th scope="col" title="Fraquezas" aria-label="Fraquezas">F</th>
+        <th scope="col" title="Imunidades" aria-label="Imunidades">I</th><th scope="col" title="Resistências" aria-label="Resistências">R</th><th scope="col" title="Fraquezas" aria-label="Fraquezas">F</th><th className="coverage-balance" scope="col" title="Imunidades + resistências − fraquezas">Saldo</th>
       </tr></thead>
       <tbody>{types.map(type=>{
-        const {factors,immune,resist,weak}=coverage(type,team,abilities);
+        const {factors,immune,resist,weak,balance}=coverage(type,team,abilities);
         return <tr key={type}><th scope="row"><TypeIcon type={type}/></th>{factors.map((value,i)=><td key={i} data-match={value===undefined?undefined:ratio(value)}>{value===undefined?'—':`${value}x`}</td>)}
-          <td data-match={active&&immune?'immune':undefined}>{immune}</td><td data-match={active&&resist?'resist':undefined}>{resist}</td><td data-match={active&&weak?'weak':undefined}>{weak}</td></tr>;
+          <td data-match={active&&immune?'immune':undefined}>{immune}</td><td data-match={active&&resist?'resist':undefined}>{resist}</td><td data-match={active&&weak?'weak':undefined}>{weak}</td>
+          <td className="coverage-balance" data-match={balance>0?'resist':balance<0?'weak':undefined}>{balance>0?`+${balance}`:balance}</td></tr>;
       })}</tbody>
     </table></div>
     <small className="coverage-key"><span data-match="immune">I Imunidades</span><span data-match="resist">R Resistências</span><span data-match="weak">F Fraquezas</span></small>
   </aside>;
+}
+
+function RemoveMember({name,onClick}:{name:string;onClick:()=>void}){
+  return <button type="button" className="quiet remove-member" aria-label={`Remover ${name}`} onClick={onClick}>
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+    Remover
+  </button>;
 }
 
 function TeamMember({entry,pokemon,run,region,index,position,change,remove,onCalc}:{entry:Entry;pokemon:Pokemon;run:Run;region:Region;index:Index;position:number;change:(patch:Partial<Entry>)=>void;remove:()=>void;onCalc:()=>void}){
@@ -52,8 +61,8 @@ function TeamMember({entry,pokemon,run,region,index,position,change,remove,onCal
   return <article className="team-member">
     <div className="team-member-top">
       <span className="team-position">{position+1}</span><Sprite pokemon={pokemon}/>
-      <div><h3>{pokemon.name}</h3><small>{pokemon.types.map(t=>typeLabels[t]??t).join(' · ')} · {pokemon.bst} BST · Nv. {entry.level}</small></div>
-      <button className="quiet compact" aria-label={`Remover ${pokemon.name}`} onClick={remove}>×</button>
+      <div><h3>{pokemon.name}</h3><span className="team-member-facts"><span className="move-icons">{pokemon.types.map(t=><TypeIcon key={t} type={t}/>)}</span><small>{pokemon.bst} BST · Nv. {entry.level}</small></span></div>
+      <RemoveMember name={pokemon.name} onClick={remove}/>
     </div>
     {issues.length>0&&<p className="warning">{issues.join(' · ')}</p>}
     <details>
@@ -127,7 +136,7 @@ export function TeamBuilder({activeSlot,run,setRun,index,book,onSlot,onCreate,on
             <span className="team-position">{i+1}</span><span className="slot-plus" aria-hidden="true">+</span><span>Vaga vazia</span>
           </button>;
           if(!p)return <div className="team-member" key={entry.uid}><p>Forma {entry.id} indisponível</p><button className="secondary compact" onClick={()=>remove(entry.uid)}>Remover</button></div>;
-          if(red)return <article className="team-member" key={entry.uid}><div className="team-member-top"><span className="team-position">{i+1}</span><Sprite pokemon={p}/><div><h3>{p.name}</h3><small>{picks[i].region} · {p.bst} BST</small></div><button className="quiet compact" aria-label={`Remover ${p.name}`} onClick={()=>remove(entry.uid)}>×</button></div><button className="secondary compact" onClick={()=>onCalc(entry)}>Calcular dano</button></article>;
+          if(red)return <article className="team-member" key={entry.uid}><div className="team-member-top"><span className="team-position">{i+1}</span><Sprite pokemon={p}/><div><h3>{p.name}</h3><span className="team-member-facts"><span className="move-icons">{p.types.map(t=><TypeIcon key={t} type={t}/>)}</span><small>{picks[i].region} · {p.bst} BST</small></span></div><RemoveMember name={p.name} onClick={()=>remove(entry.uid)}/></div><button className="secondary compact" onClick={()=>onCalc(entry)}>Calcular dano</button></article>;
           return <TeamMember key={entry.uid} entry={entry} pokemon={p} index={index} run={run} region={activeSlot} position={i}
             remove={()=>remove(entry.uid)} onCalc={()=>onCalc(entry)} change={patch=>setRun(s=>({...s,teams:{...s.teams,[activeSlot]:s.teams[activeSlot].map(e=>e.uid===entry.uid?{...e,...patch}:e)}}))}/>;
         })}</div>
@@ -135,7 +144,7 @@ export function TeamBuilder({activeSlot,run,setRun,index,book,onSlot,onCreate,on
       <Coverage entries={slots} index={index}/>
     </div>
     <div className="team-pool" ref={candidates}>
-      <div className="section-head"><div><h2>Pokémon elegíveis</h2>{!red&&position!==undefined&&!slots[position]&&<small>Adicionar à vaga {position+1}</small>}</div><button className="secondary" onClick={onRules}>Alterar regras</button></div>
+      <div className="section-head"><div><h2>{red?'Pokémon elegíveis':'Pokémon para o time'}</h2>{!red&&position!==undefined&&!slots[position]&&<small>Adicionar à vaga {position+1}</small>}</div><button className="secondary" onClick={onRules}>Alterar regras</button></div>
       {red?<div className="section red-candidates">
         {run.order.map(region=><div key={region} className="panel"><h3>{region}</h3>
           {run.teams[region].filter(e=>canAddRed(region,e)).map(entry=>{

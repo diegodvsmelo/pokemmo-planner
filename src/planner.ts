@@ -181,14 +181,15 @@ export function access(encounter:Encounter):Gate|undefined {
 }
 
 const leagueCaps:Record<Region,number>={Kanto:62,Johto:55,Hoenn:58,Sinnoh:60,Unova:56};
-export function capFor(data:Catalog,region:Region,badge:number,battleId?:string){
+export function capFor(data:Catalog,region:Region,badge:number|null,battleId?:string){
+  if(badge===null) return null;
   if(badge===8) return leagueCaps[region];
   const battles=data.battles.filter(b=>b.region===region&&b.gym===badge+1);
   const battle=battles.find(b=>b.id===battleId)??battles[0];
   return battle?.party.length ? Math.max(...battle.party.map(p=>p.level)) : null;
 }
-export type Availability = {kind:'local'|'transfer'|'market'|'later'|'unknown'; text:string; detail:string; encounter?:Encounter};
-export function availability(p:Pokemon,region:Region,badge:number,cap:number|null,run:Run,index:Index,
+export type Availability = {kind:'local'|'transfer'|'market'|'later'|'unknown'; text:string; detail:string; encounter?:Encounter; level?:number};
+export function availability(p:Pokemon,region:Region,badge:number|null,cap:number|null,run:Run,index:Index,
   matches:(encounter:Encounter)=>boolean=()=>true):Availability {
   const ancestors=(candidate:Pokemon):{pokemon:Pokemon; level:number; evolution:string[]}[]=>{
     const gathered=[{pokemon:candidate,level:0,evolution:[] as string[]}];
@@ -213,9 +214,9 @@ export function availability(p:Pokemon,region:Region,badge:number,cap:number|nul
     if(!local&&(!run.rules.transfer||!visited.includes(e.region))) continue;
     const gate=access(e);
     const level=Math.max(e.min??0,path.level);
-    const uncertain=!gate||(!cap&&badge<8);
+    const uncertain=!gate||(badge!==null&&!cap&&badge<8);
     const special=path.evolution.length>0 && path.evolution.some(s=>!s.startsWith('evolução no nv.'));
-    const canUse=!!gate&&gate.badge<=(local?badge:9)&&(!cap||level<=cap);
+    const canUse=local&&badge===null||!!gate&&gate.badge<=(local?(badge??9):9)&&(cap===null||level<=cap);
     const kind=canUse&&!special?(local?'local':'transfer'):uncertain||special?'unknown':'later';
     const score=priority[kind]*1000+(gate?.badge??11)*100+Math.min(level,99)+(path.evolution.length/10);
     if(score>=rank) continue;
@@ -223,8 +224,8 @@ export function availability(p:Pokemon,region:Region,badge:number,cap:number|nul
     best={kind,
       text:{local:'Disponível na região',transfer:'Trazer de outra região',later:'Mais adiante',unknown:'Disponibilidade a conferir',market:'Consultar GTL'}[kind],
       detail:[e.region+' · '+e.place,e.method,level?`nv. ${level}+`:undefined,gate?.requirement,
-        gate&&kind==='later'&&gate.badge>badge?(gate.badge===9?'pós-Liga':gate.badge===10?'após as cinco Ligas e Dex OT':`após ${gate.badge} insígnias`):undefined,
-        ...path.evolution].filter(Boolean).join(' · '),encounter:e};
+        gate&&gate.badge>(badge??8)&&(kind==='later'||badge===null)?(gate.badge===9?'pós-Liga':gate.badge===10?'após as cinco Ligas e Dex OT':`após ${gate.badge} insígnias`):undefined,
+        ...path.evolution].filter(Boolean).join(' · '),encounter:e,level:level||undefined};
   }
   if(best&&(best.kind==='local'||best.kind==='transfer'||!run.rules.market)) return best;
   if(run.rules.market) return {kind:'market',text:'Consultar GTL',detail:best?`Origem conhecida: ${best.detail}. Estoque e nível no GTL a conferir.`:'Sem origem confirmada para este marco. Estoque e nível a conferir no jogo.'};
