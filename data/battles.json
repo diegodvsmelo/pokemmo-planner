@@ -1,0 +1,3112 @@
+[
+  {
+    "id": "brock-0",
+    "name": "Brock",
+    "region": "Kanto",
+    "gym": 1,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Geodude",
+        "level": 10,
+        "moves": [
+          "Rock Tomb",
+          "Tackle"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Onix",
+        "level": 12,
+        "moves": [
+          "Rock Tomb",
+          "Tackle",
+          "Dragon Breath"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/brock"
+  },
+  {
+    "id": "misty-0",
+    "name": "Misty",
+    "region": "Kanto",
+    "gym": 2,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Goldeen",
+        "level": 16,
+        "moves": [
+          "Water Pulse",
+          "Peck",
+          "Horn Attack",
+          "Quick Attack"
+        ],
+        "ability": "Water Veil",
+        "item": null
+      },
+      {
+        "name": "Psyduck",
+        "level": 18,
+        "moves": [
+          "Water Pulse",
+          "Confusion",
+          "Aerial Ace"
+        ],
+        "ability": "Damp",
+        "item": null
+      },
+      {
+        "name": "Starmie",
+        "level": 20,
+        "moves": [
+          "Water Pulse",
+          "Psywave",
+          "Confuse Ray",
+          "Swift"
+        ],
+        "ability": "Natural Cure",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/misty"
+  },
+  {
+    "id": "lt-surge-0",
+    "name": "Lt. Surge",
+    "region": "Kanto",
+    "gym": 3,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Elekid",
+        "level": 25,
+        "moves": [
+          "Shock Wave",
+          "Brick Break",
+          "Swift"
+        ],
+        "ability": "Static",
+        "item": null
+      },
+      {
+        "name": "Voltorb",
+        "level": 25,
+        "moves": [
+          "Shock Wave",
+          "Mirror Shot",
+          "Thunder Wave",
+          "Self Destruct"
+        ],
+        "ability": "Static",
+        "item": null
+      },
+      {
+        "name": "Magnemite",
+        "level": 25,
+        "moves": [
+          "Shock Wave",
+          "Mirror Shot",
+          "Thunder Wave",
+          "Self Destruct"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Raichu",
+        "level": 27,
+        "moves": [
+          "Shock Wave",
+          "Grass Knot",
+          "Brick Break",
+          "Swift"
+        ],
+        "ability": "Static",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/lt-surge"
+  },
+  {
+    "id": "erika-0",
+    "name": "Erika",
+    "region": "Kanto",
+    "gym": 4,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Tangela",
+        "level": 30,
+        "moves": [
+          "Giga Drain",
+          "Ancient Power",
+          "Sleep Powder",
+          "Synthesis"
+        ],
+        "ability": "Chlorophyll",
+        "item": null
+      },
+      {
+        "name": "Victreebel",
+        "level": 31,
+        "moves": [
+          "Giga Drain",
+          "Venoshock",
+          "Sleep Powder"
+        ],
+        "ability": "Chlorophyll",
+        "item": null
+      },
+      {
+        "name": "Vileplume",
+        "level": 31,
+        "moves": [
+          "Giga Drain",
+          "Venoshock",
+          "Natural Gift"
+        ],
+        "ability": "Chlorophyll",
+        "item": null
+      },
+      {
+        "name": "Bellossom",
+        "level": 33,
+        "moves": [
+          "Giga Drain",
+          "Hidden Power",
+          "Natural Gift",
+          "Moonlight"
+        ],
+        "ability": "Chlorophyll",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/erika"
+  },
+  {
+    "id": "koga-0",
+    "name": "Koga",
+    "region": "Kanto",
+    "gym": 5,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Crobat",
+        "level": 43,
+        "moves": [
+          "Cross Poison",
+          "Wing Attack",
+          "Shadow Ball",
+          "Steel Wing"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Muk",
+        "level": 41,
+        "moves": [
+          "Toxic",
+          "Venoshock",
+          "Shadow Ball",
+          "Brick Break"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Venomoth",
+        "level": 41,
+        "moves": [
+          "Psybeam",
+          "Toxic",
+          "Giga Drain",
+          "Signal Beam"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Weezing",
+        "level": 41,
+        "moves": [
+          "Sludge Bomb",
+          "Shadow Ball",
+          "Self Destruct",
+          "Assurance"
+        ],
+        "ability": "Levitate",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/koga"
+  },
+  {
+    "id": "sabrina-0",
+    "name": "Sabrina",
+    "region": "Kanto",
+    "gym": 6,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Mr. Mime",
+        "level": 40,
+        "moves": [
+          "Psybeam",
+          "Shadow Ball"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Slowbro",
+        "level": 40,
+        "moves": [
+          "Ice Beam",
+          "Scald",
+          "Flamethrower",
+          "Zen Headbutt"
+        ],
+        "ability": "Own Tempo",
+        "item": null
+      },
+      {
+        "name": "Jynx",
+        "level": 41,
+        "moves": [
+          "Ice Beam",
+          "Psyshock",
+          "Shadow Ball"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Espeon",
+        "level": 41,
+        "moves": [
+          "Psybeam",
+          "Morning Sun",
+          "Morning Sun",
+          "Signal Beam"
+        ],
+        "ability": "Chlorophyll",
+        "item": null
+      },
+      {
+        "name": "Alakazam",
+        "level": 43,
+        "moves": [
+          "Psyshock",
+          "Signal Beam",
+          "Recover"
+        ],
+        "ability": null,
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/sabrina"
+  },
+  {
+    "id": "blaine-0",
+    "name": "Blaine",
+    "region": "Kanto",
+    "gym": 7,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Magcargo",
+        "level": 44,
+        "moves": [
+          "Fire Blast",
+          "Ancient Power",
+          "Earth Power",
+          "Will O Wisp"
+        ],
+        "ability": "Flame Body",
+        "item": null
+      },
+      {
+        "name": "Magmar",
+        "level": 44,
+        "moves": [
+          "Fire Blast",
+          "Psychic",
+          "Brick Break",
+          "Wild Charge"
+        ],
+        "ability": "Flame Body",
+        "item": null
+      },
+      {
+        "name": "Ninetales",
+        "level": 44,
+        "moves": [
+          "Fire Blast",
+          "Energy Ball",
+          "Psyshock",
+          "Will O Wisp"
+        ],
+        "ability": "Flash Fire",
+        "item": null
+      },
+      {
+        "name": "Rapidash",
+        "level": 45,
+        "moves": [
+          "Fire Blast",
+          "Hidden Power",
+          "Solar Beam"
+        ],
+        "ability": "Flash Fire",
+        "item": null
+      },
+      {
+        "name": "Arcanine",
+        "level": 47,
+        "moves": [
+          "Fire Blast",
+          "Close Combat",
+          "Extreme Speed",
+          "Wild Charge"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/blaine"
+  },
+  {
+    "id": "giovanni-0",
+    "name": "Giovanni",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Celadon City Rocket Base",
+    "party": [
+      {
+        "name": "Nidorina",
+        "level": 29,
+        "moves": [
+          "Water Pulse",
+          "Shock Wave",
+          "Crunch"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Murkrow",
+        "level": 30,
+        "moves": [
+          "Wing Attack",
+          "Thunder Wave",
+          "Snarl"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Nidorino",
+        "level": 29,
+        "moves": [
+          "Double Kick",
+          "Shadow Claw",
+          "Shock Wave",
+          "Bubble Beam"
+        ],
+        "ability": null,
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/giovanni"
+  },
+  {
+    "id": "giovanni-1",
+    "name": "Giovanni",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Saffron City Silph Corp",
+    "party": [
+      {
+        "name": "Nidoqueen",
+        "level": 40,
+        "moves": [
+          "Flamethrower",
+          "Ice Beam",
+          "Sludge Bomb",
+          "Superpower"
+        ],
+        "ability": "Poison Point",
+        "item": null
+      },
+      {
+        "name": "Honchkrow",
+        "level": 37,
+        "moves": [
+          "Drill Peck",
+          "Dark Pulse",
+          "Psychic",
+          "Heat Wave"
+        ],
+        "ability": "Super Luck",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/giovanni"
+  },
+  {
+    "id": "giovanni-2",
+    "name": "Giovanni",
+    "region": "Kanto",
+    "gym": 8,
+    "detail": "Viridian Gym",
+    "party": [
+      {
+        "name": "Dugtrio",
+        "level": 48,
+        "moves": [
+          "Earthquake",
+          "Reversal",
+          "Stone Edge"
+        ],
+        "ability": "Arena Trap",
+        "item": null
+      },
+      {
+        "name": "Nidoqueen",
+        "level": 48,
+        "moves": [
+          "Earthquake",
+          "Ice Beam",
+          "Sludge Bomb",
+          "Stealth Rock"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Rhydon",
+        "level": 49,
+        "moves": [
+          "Earthquake",
+          "Rock Blast",
+          "Double Edge"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Nidoking",
+        "level": 49,
+        "moves": [
+          "Double Kick",
+          "Thunderbolt",
+          "Earthquake",
+          "Flamethrower"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Rhyperior",
+        "level": 52,
+        "moves": [
+          "Rock Wrecker",
+          "Earthquake",
+          "Hammer Arm",
+          "Megahorn"
+        ],
+        "ability": null,
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/giovanni"
+  },
+  {
+    "id": "falkner-0",
+    "name": "Falkner",
+    "region": "Johto",
+    "gym": 1,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Pidgey",
+        "level": 12,
+        "moves": [
+          "Quick Attack",
+          "Gust",
+          "Roost",
+          "Mud Slap"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      },
+      {
+        "name": "Pidgeotto",
+        "level": 14,
+        "moves": [
+          "Quick Attack",
+          "Gust",
+          "Steel Wing",
+          "Mud Slap"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/falkner"
+  },
+  {
+    "id": "bugsy-0",
+    "name": "Bugsy",
+    "region": "Johto",
+    "gym": 2,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Butterfree",
+        "level": 17,
+        "moves": [
+          "Mega Drain",
+          "Confusion",
+          "Stun Spore",
+          "U Turn"
+        ],
+        "ability": "Compound Eyes",
+        "item": null
+      },
+      {
+        "name": "Beedrill",
+        "level": 17,
+        "moves": [
+          "Aerial Ace",
+          "Rock Smash",
+          "Fury Attack",
+          "U Turn"
+        ],
+        "ability": "Swarm",
+        "item": null
+      },
+      {
+        "name": "Scyther",
+        "level": 19,
+        "moves": [
+          "Wing Attack",
+          "Pursuit",
+          "Steel Wing",
+          "U Turn"
+        ],
+        "ability": "Swarm",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/bugsy"
+  },
+  {
+    "id": "whitney-0",
+    "name": "Whitney",
+    "region": "Johto",
+    "gym": 3,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Clefairy",
+        "level": 23,
+        "moves": [
+          "Water Pulse",
+          "Magical Leaf",
+          "Incinerate",
+          "Attract"
+        ],
+        "ability": "Cute Charm",
+        "item": null
+      },
+      {
+        "name": "Teddiursa",
+        "level": 23,
+        "moves": [
+          "Covet",
+          "Bulldoze",
+          "Faint Attack",
+          "Attract"
+        ],
+        "ability": "Quick Feet",
+        "item": null
+      },
+      {
+        "name": "Miltank",
+        "level": 25,
+        "moves": [
+          "Stomp",
+          "Rollout",
+          "Rock Smash",
+          "Attract"
+        ],
+        "ability": "Scrappy",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/whitney"
+  },
+  {
+    "id": "morty-0",
+    "name": "Morty",
+    "region": "Johto",
+    "gym": 4,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Misdreavus",
+        "level": 27,
+        "moves": [
+          "Psybeam",
+          "Perish Song",
+          "Mean Look",
+          "Shadow Ball"
+        ],
+        "ability": "Levitate",
+        "item": null
+      },
+      {
+        "name": "Haunter",
+        "level": 27,
+        "moves": [
+          "Poison Gas",
+          "Venoshock",
+          "Energy Ball",
+          "Shadow Ball"
+        ],
+        "ability": "Levitate",
+        "item": null
+      },
+      {
+        "name": "Gengar",
+        "level": 29,
+        "moves": [
+          "Acid Spray",
+          "Dream Eater",
+          "Hypnosis",
+          "Shadow Ball"
+        ],
+        "ability": "Cursed Body",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/morty"
+  },
+  {
+    "id": "chuck-0",
+    "name": "Chuck",
+    "region": "Johto",
+    "gym": 5,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Machoke",
+        "level": 32,
+        "moves": [
+          "Rock Slide",
+          "Dynamic Punch",
+          "Mega Kick",
+          "Focus Punch"
+        ],
+        "ability": "No Guard",
+        "item": null
+      },
+      {
+        "name": "Hitmontop",
+        "level": 32,
+        "moves": [
+          "Brick Break",
+          "Drill Run",
+          "Fake Out",
+          "Sucker Punch"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Primeape",
+        "level": 32,
+        "moves": [
+          "Brick Break",
+          "Focus Punch",
+          "Aerial Ace",
+          "Brick Break"
+        ],
+        "ability": "Vital Spirit",
+        "item": null
+      },
+      {
+        "name": "Poliwrath",
+        "level": 34,
+        "moves": [
+          "Surf",
+          "Body Slam",
+          "Hypnosis",
+          "Focus Punch"
+        ],
+        "ability": "Water Absorb",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/chuck"
+  },
+  {
+    "id": "jasmine-0",
+    "name": "Jasmine",
+    "region": "Johto",
+    "gym": 6,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Skarmory",
+        "level": 34,
+        "moves": [
+          "Roost",
+          "Toxic",
+          "Drill Peck",
+          "Spikes"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Steelix",
+        "level": 36,
+        "moves": [
+          "Thunder Fang",
+          "Drill Run",
+          "Crunch",
+          "Iron Tail"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Magneton",
+        "level": 34,
+        "moves": [
+          "Discharge",
+          "Flash Cannon",
+          "Light Screen",
+          "Magnet Rise"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Forretress",
+        "level": 34,
+        "moves": [
+          "Explosion",
+          "Pin Missile",
+          "Gyro Ball",
+          "Stealth Rock"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Skarmory",
+        "level": 36,
+        "moves": [
+          "Roost",
+          "Toxic",
+          "Drill Peck",
+          "Spikes"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Steelix",
+        "level": 38,
+        "moves": [
+          "Thunder Fang",
+          "Drill Run",
+          "Crunch",
+          "Iron Tail"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Magneton",
+        "level": 35,
+        "moves": [
+          "Discharge",
+          "Flash Cannon",
+          "Light Screen",
+          "Magnet Rise"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Forretress",
+        "level": 36,
+        "moves": [
+          "Explosion",
+          "Pin Missile",
+          "Gyro Ball",
+          "Stealth Rock"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Scizor",
+        "level": 35,
+        "moves": [
+          "Bullet Punch",
+          "U Turn",
+          "Brick Break",
+          "Psycho Cut"
+        ],
+        "ability": "Technician",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/jasmine"
+  },
+  {
+    "id": "pryce-0",
+    "name": "Pryce",
+    "region": "Johto",
+    "gym": 7,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Cloyster",
+        "level": 35,
+        "moves": [
+          "Rock Blast",
+          "Icicle Spear",
+          "Razor Shell",
+          "Snowscape"
+        ],
+        "ability": "Skill Link",
+        "item": null
+      },
+      {
+        "name": "Dewgong",
+        "level": 36,
+        "moves": [
+          "Brine",
+          "Blizzard",
+          "Fake Out",
+          "Snowscape"
+        ],
+        "ability": "Thick Fat",
+        "item": null
+      },
+      {
+        "name": "Mamoswine",
+        "level": 38,
+        "moves": [
+          "Ice Shard",
+          "Icicle Crash",
+          "Bulldoze",
+          "Snowscape"
+        ],
+        "ability": "Oblivious",
+        "item": null
+      },
+      {
+        "name": "Lapras",
+        "level": 36,
+        "moves": [
+          "Surf",
+          "Ice Beam",
+          "Thunderbolt",
+          "Snowscape"
+        ],
+        "ability": "Water Absorb",
+        "item": null
+      },
+      {
+        "name": "Glaceon",
+        "level": 35,
+        "moves": [
+          "Water Pulse",
+          "Snowscape",
+          "Blizzard",
+          "Shadow Ball"
+        ],
+        "ability": "Snow Cloak",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/pryce"
+  },
+  {
+    "id": "clair-0",
+    "name": "Clair",
+    "region": "Johto",
+    "gym": 8,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Dragonair",
+        "level": 42,
+        "moves": [
+          "Thunder",
+          "Extreme Speed",
+          "Dragon Pulse",
+          "Flamethrower"
+        ],
+        "ability": "Shed Skin",
+        "item": null
+      },
+      {
+        "name": "Dragonair",
+        "level": 42,
+        "moves": [
+          "Hydro Pump",
+          "Dragon Pulse",
+          "Flamethrower"
+        ],
+        "ability": "Shed Skin",
+        "item": null
+      },
+      {
+        "name": "Gyarados",
+        "level": 42,
+        "moves": [
+          "Power Whip",
+          "Outrage",
+          "Waterfall",
+          "Dragon Dance"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Aerodactyl",
+        "level": 42,
+        "moves": [
+          "Double Edge",
+          "Rock Slide",
+          "Dragon Claw"
+        ],
+        "ability": "Rock Head",
+        "item": null
+      },
+      {
+        "name": "Kingdra",
+        "level": 44,
+        "moves": [
+          "Surf",
+          "Dragon Pulse",
+          "Hurricane"
+        ],
+        "ability": "Sniper",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/clair"
+  },
+  {
+    "id": "roxanne-0",
+    "name": "Roxanne",
+    "region": "Hoenn",
+    "gym": 1,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Aron",
+        "level": 12,
+        "moves": [
+          "Rock Tomb",
+          "Headbutt",
+          "Metal Claw"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Geodude",
+        "level": 12,
+        "moves": [
+          "Rock Tomb",
+          "Magnitude"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Nosepass",
+        "level": 15,
+        "moves": [
+          "Rock Tomb",
+          "Rock Smash",
+          "Harden",
+          "Thunder Wave"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/roxanne"
+  },
+  {
+    "id": "brawly-0",
+    "name": "Brawly",
+    "region": "Hoenn",
+    "gym": 2,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Makuhita",
+        "level": 19,
+        "moves": [
+          "Force Palm",
+          "Fake Out",
+          "Knock Off"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Meditite",
+        "level": 17,
+        "moves": [
+          "Force Palm",
+          "Feint",
+          "Confusion",
+          "Bulk Up"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Machop",
+        "level": 15,
+        "moves": [
+          "Low Sweep",
+          "Thief",
+          "Bullet Punch"
+        ],
+        "ability": null,
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/brawly"
+  },
+  {
+    "id": "wattson-0",
+    "name": "Wattson",
+    "region": "Hoenn",
+    "gym": 3,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Electrike",
+        "level": 21,
+        "moves": [
+          "Snarl",
+          "Thunder Wave",
+          "Shock Wave",
+          "Quick Attack"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Magneton",
+        "level": 21,
+        "moves": [
+          "Swift",
+          "Shock Wave",
+          "Magnet Bomb"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Manectric",
+        "level": 24,
+        "moves": [
+          "Fire Fang",
+          "Volt Switch",
+          "Shock Wave",
+          "Snarl"
+        ],
+        "ability": "Static",
+        "item": null
+      },
+      {
+        "name": "Voltorb",
+        "level": 21,
+        "moves": [
+          "Swift",
+          "Thunder Wave",
+          "Shock Wave",
+          "Self Destruct"
+        ],
+        "ability": "Static",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/wattson"
+  },
+  {
+    "id": "flannery-0",
+    "name": "Flannery",
+    "region": "Hoenn",
+    "gym": 4,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Camerupt",
+        "level": 27,
+        "moves": [
+          "Earth Power",
+          "Overheat",
+          "Rock Slide"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Torkoal",
+        "level": 29,
+        "moves": [
+          "Overheat",
+          "Body Slam",
+          "Flame Wheel"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Numel",
+        "level": 26,
+        "moves": [
+          "Magnitude",
+          "Overheat"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Slugma",
+        "level": 26,
+        "moves": [
+          "Overheat"
+        ],
+        "ability": null,
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/flannery"
+  },
+  {
+    "id": "norman-0",
+    "name": "Norman",
+    "region": "Hoenn",
+    "gym": 5,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Vigoroth",
+        "level": 28,
+        "moves": [
+          "Facade",
+          "Fire Punch",
+          "Shadow Claw",
+          "Low Sweep"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Linoone",
+        "level": 29,
+        "moves": [
+          "Facade",
+          "Fling",
+          "Shadow Claw",
+          "Rock Smash"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Zangoose",
+        "level": 28,
+        "moves": [
+          "Facade",
+          "Brick Break",
+          "Thunder Punch",
+          "Night Slash"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Spinda",
+        "level": 29,
+        "moves": [
+          "Facade",
+          "Teeter Dance",
+          "Fake Out"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Slaking",
+        "level": 31,
+        "moves": [
+          "Facade",
+          "Night Slash",
+          "Ice Punch",
+          "Brick Break"
+        ],
+        "ability": null,
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/norman"
+  },
+  {
+    "id": "winona-0",
+    "name": "Winona",
+    "region": "Hoenn",
+    "gym": 6,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Swellow",
+        "level": 32,
+        "moves": [
+          "U Turn",
+          "Aerial Ace",
+          "Endeavor",
+          "Steel Wing"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Skarmory",
+        "level": 33,
+        "moves": [
+          "Iron Head",
+          "Aerial Ace",
+          "Roost"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Altaria",
+        "level": 35,
+        "moves": [
+          "Dragon Claw",
+          "Earthquake",
+          "Aerial Ace",
+          "Dragon Dance"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Pelipper",
+        "level": 33,
+        "moves": [
+          "Scald",
+          "Aerial Ace",
+          "Ice Beam",
+          "Roost"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Tropius",
+        "level": 32,
+        "moves": [
+          "Leaf Storm",
+          "Aerial Ace",
+          "Earthquake"
+        ],
+        "ability": null,
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/winona"
+  },
+  {
+    "id": "tate-and-liza-0",
+    "name": "Tate and Liza",
+    "region": "Hoenn",
+    "gym": 7,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Grumpig",
+        "level": 40,
+        "moves": [
+          "Energy Ball",
+          "Psychic",
+          "Focus Blast"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Xatu",
+        "level": 40,
+        "moves": [
+          "Shadow Ball",
+          "Psychic",
+          "Heat Wave"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Solrock",
+        "level": 41,
+        "moves": [
+          "Helping Hand",
+          "Flare Blitz",
+          "Earthquake"
+        ],
+        "ability": "Levitate",
+        "item": null
+      },
+      {
+        "name": "Lunatone",
+        "level": 41,
+        "moves": [
+          "Ice Beam",
+          "Psychic",
+          "Grass Knot"
+        ],
+        "ability": "Levitate",
+        "item": null
+      },
+      {
+        "name": "Claydol",
+        "level": 40,
+        "moves": [
+          "Earth Power",
+          "Psychic"
+        ],
+        "ability": "Levitate",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/tate-and-liza"
+  },
+  {
+    "id": "juan-0",
+    "name": "Juan",
+    "region": "Hoenn",
+    "gym": 8,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Crawdaunt",
+        "level": 43,
+        "moves": [
+          "Waterfall",
+          "Crunch",
+          "Ice Beam",
+          "Close Combat"
+        ],
+        "ability": "Hyper Cutter",
+        "item": null
+      },
+      {
+        "name": "Gorebyss",
+        "level": 43,
+        "moves": [
+          "Water Pulse",
+          "Shadow Ball",
+          "Psychic",
+          "Toxic"
+        ],
+        "ability": "Swift Swim",
+        "item": null
+      },
+      {
+        "name": "Walrein",
+        "level": 44,
+        "moves": [
+          "Water Pulse",
+          "Ice Beam",
+          "Rest",
+          "Sleep Talk"
+        ],
+        "ability": "Thick Fat",
+        "item": null
+      },
+      {
+        "name": "Whiscash",
+        "level": 44,
+        "moves": [
+          "Water Pulse",
+          "Earthquake",
+          "Ice Beam"
+        ],
+        "ability": "Oblivious",
+        "item": null
+      },
+      {
+        "name": "Kingdra",
+        "level": 45,
+        "moves": [
+          "Water Pulse",
+          "Dragon Pulse",
+          "Hurricane"
+        ],
+        "ability": "Swift Swim",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/juan"
+  },
+  {
+    "id": "roark-0",
+    "name": "Roark",
+    "region": "Sinnoh",
+    "gym": 1,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Geodude",
+        "level": 12,
+        "moves": [
+          "Rollout",
+          "Magnitude",
+          "Tackle"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Onix",
+        "level": 12,
+        "moves": [
+          "Rock Tomb",
+          "Bulldoze",
+          "Headbutt",
+          "Bite"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Cranidos",
+        "level": 14,
+        "moves": [
+          "Rock Smash",
+          "Bulldoze",
+          "Headbutt",
+          "Bite"
+        ],
+        "ability": "Mold Breaker",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/roark"
+  },
+  {
+    "id": "gardenia-0",
+    "name": "Gardenia",
+    "region": "Sinnoh",
+    "gym": 2,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Grotle",
+        "level": 20,
+        "moves": [
+          "Grass Knot",
+          "Bite"
+        ],
+        "ability": "Overgrow",
+        "item": null
+      },
+      {
+        "name": "Cherrim",
+        "level": 20,
+        "moves": [
+          "Grass Knot",
+          "Sunny Day"
+        ],
+        "ability": "Flower Gift",
+        "item": null
+      },
+      {
+        "name": "Roserade",
+        "level": 22,
+        "moves": [
+          "Grass Knot",
+          "Natural Gift",
+          "Weather Ball",
+          "Stun Spore"
+        ],
+        "ability": "Natural Cure",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/gardenia"
+  },
+  {
+    "id": "fantina-0",
+    "name": "Fantina",
+    "region": "Sinnoh",
+    "gym": 3,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Duskull",
+        "level": 23,
+        "moves": [
+          "Hex",
+          "Toxic",
+          "Rest"
+        ],
+        "ability": "Levitate",
+        "item": null
+      },
+      {
+        "name": "Drifloon",
+        "level": 23,
+        "moves": [
+          "Hex",
+          "Icy Wind",
+          "Destiny Bond",
+          "Thunder Wave"
+        ],
+        "ability": "Aftermath",
+        "item": null
+      },
+      {
+        "name": "Haunter",
+        "level": 24,
+        "moves": [
+          "Shadow Claw",
+          "Secret Power",
+          "Dream Eater",
+          "Hypnosis"
+        ],
+        "ability": "Levitate",
+        "item": null
+      },
+      {
+        "name": "Mismagius",
+        "level": 25,
+        "moves": [
+          "Hex",
+          "Extrasensory",
+          "Magical Leaf",
+          "Will O Wisp"
+        ],
+        "ability": "Levitate",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/fantina"
+  },
+  {
+    "id": "maylene-0",
+    "name": "Maylene",
+    "region": "Sinnoh",
+    "gym": 4,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Monferno",
+        "level": 28,
+        "moves": [
+          "Flame Wheel",
+          "Low Sweep",
+          "Grass Knot",
+          "U Turn"
+        ],
+        "ability": "Blaze",
+        "item": null
+      },
+      {
+        "name": "Meditite",
+        "level": 28,
+        "moves": [
+          "Drain Punch",
+          "Psycho Cut",
+          "Fake Out"
+        ],
+        "ability": "Pure Power",
+        "item": null
+      },
+      {
+        "name": "Machoke",
+        "level": 29,
+        "moves": [
+          "Submission",
+          "Fire Blast",
+          "Payback"
+        ],
+        "ability": "No Guard",
+        "item": null
+      },
+      {
+        "name": "Lucario",
+        "level": 30,
+        "moves": [
+          "Drain Punch",
+          "Thunder Punch",
+          "Water Pulse",
+          "Crunch"
+        ],
+        "ability": "Steadfast",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/maylene"
+  },
+  {
+    "id": "crasher-wake-0",
+    "name": "Crasher Wake",
+    "region": "Sinnoh",
+    "gym": 5,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Prinplup",
+        "level": 31,
+        "moves": [
+          "Brine",
+          "Ice Beam",
+          "Grass Knot",
+          "Drill Peck"
+        ],
+        "ability": "Torrent",
+        "item": null
+      },
+      {
+        "name": "Quagsire",
+        "level": 32,
+        "moves": [
+          "Muddy Water",
+          "Bulldoze",
+          "Sludge Wave",
+          "Yawn"
+        ],
+        "ability": "Water Absorb",
+        "item": null
+      },
+      {
+        "name": "Gyarados",
+        "level": 32,
+        "moves": [
+          "Waterfall",
+          "Bulldoze",
+          "Fire Blast",
+          "Dragon Tail"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Floatzel",
+        "level": 34,
+        "moves": [
+          "Brine",
+          "Ice Punch",
+          "Rock Tomb",
+          "Crunch"
+        ],
+        "ability": "Swift Swim",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/crasher-wake"
+  },
+  {
+    "id": "byron-0",
+    "name": "Byron",
+    "region": "Sinnoh",
+    "gym": 6,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Magneton",
+        "level": 38,
+        "moves": [
+          "Explosion",
+          "Thunderbolt",
+          "Flash Cannon"
+        ],
+        "ability": "Magnet Pull",
+        "item": null
+      },
+      {
+        "name": "Magnezone",
+        "level": 38,
+        "moves": [
+          "Flash Cannon",
+          "Thunder Shock",
+          "Thunderbolt",
+          "Tri Attack"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Bronzong",
+        "level": 38,
+        "moves": [
+          "Psychic",
+          "Flash Cannon",
+          "Earthquake"
+        ],
+        "ability": "Levitate",
+        "item": null
+      },
+      {
+        "name": "Steelix",
+        "level": 38,
+        "moves": [
+          "Earthquake",
+          "Fire Fang",
+          "Gyro Ball",
+          "Aqua Tail"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Bastiodon",
+        "level": 40,
+        "moves": [
+          "Flash Cannon",
+          "Toxic"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/byron"
+  },
+  {
+    "id": "candice-0",
+    "name": "Candice",
+    "region": "Sinnoh",
+    "gym": 7,
+    "detail": "Gym Leader Candice",
+    "party": [
+      {
+        "name": "Mamoswine",
+        "level": 41,
+        "moves": [
+          "Earthquake",
+          "Avalanche"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Weavile",
+        "level": 41,
+        "moves": [
+          "Avalanche",
+          "Foul Play",
+          "Psycho Cut",
+          "Low Kick"
+        ],
+        "ability": "Pressure",
+        "item": null
+      },
+      {
+        "name": "Medicham",
+        "level": 41,
+        "moves": [
+          "Thunder Punch",
+          "Hi Jump Kick",
+          "Zen Headbutt"
+        ],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Abomasnow",
+        "level": 42,
+        "moves": [
+          "Earthquake",
+          "Wood Hammer",
+          "Blizzard",
+          "Ice Shard"
+        ],
+        "ability": "Snow Warning",
+        "item": null
+      },
+      {
+        "name": "Froslass",
+        "level": 43,
+        "moves": [
+          "Blizzard",
+          "Shadow Ball",
+          "Thunderbolt"
+        ],
+        "ability": "Snow Cloak",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/candice"
+  },
+  {
+    "id": "volkner-0",
+    "name": "Volkner",
+    "region": "Sinnoh",
+    "gym": 8,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Electivire",
+        "level": 49,
+        "moves": [
+          "Wild Charge",
+          "Ice Punch",
+          "Flamethrower",
+          "Psychic"
+        ],
+        "ability": "Motor Drive",
+        "item": null
+      },
+      {
+        "name": "Luxray",
+        "level": 47,
+        "moves": [
+          "Wild Charge",
+          "Ice Fang",
+          "Superpower",
+          "Crunch"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Jolteon",
+        "level": 47,
+        "moves": [
+          "Volt Switch",
+          "Signal Beam",
+          "Shadow Ball",
+          "Hyper Beam"
+        ],
+        "ability": "Volt Absorb",
+        "item": null
+      },
+      {
+        "name": "Rotom",
+        "level": 47,
+        "moves": [
+          "Charge Beam",
+          "Shadow Ball",
+          "Will O Wisp",
+          "Air Slash"
+        ],
+        "ability": "Levitate",
+        "item": null
+      },
+      {
+        "name": "Raichu",
+        "level": 47,
+        "moves": [
+          "Counter",
+          "Reversal",
+          "Grass Knot",
+          "Charge Beam"
+        ],
+        "ability": "Static",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/volkner"
+  },
+  {
+    "id": "cilan-0",
+    "name": "Cilan",
+    "region": "Unova",
+    "gym": 1,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Lillipup",
+        "level": 10,
+        "moves": [
+          "Tackle"
+        ],
+        "ability": "Pickup",
+        "item": null
+      },
+      {
+        "name": "Pansage",
+        "level": 12,
+        "moves": [
+          "Vine Whip",
+          "Scratch"
+        ],
+        "ability": "Gluttony",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/cilan"
+  },
+  {
+    "id": "chili-0",
+    "name": "Chili",
+    "region": "Unova",
+    "gym": 1,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Lillipup",
+        "level": 10,
+        "moves": [
+          "Tackle"
+        ],
+        "ability": "Pickup",
+        "item": null
+      },
+      {
+        "name": "Pansear",
+        "level": 12,
+        "moves": [
+          "Incinerate",
+          "Scratch"
+        ],
+        "ability": "Gluttony",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/chili"
+  },
+  {
+    "id": "cress-0",
+    "name": "Cress",
+    "region": "Unova",
+    "gym": 1,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Lillipup",
+        "level": 10,
+        "moves": [
+          "Tackle"
+        ],
+        "ability": "Pickup",
+        "item": null
+      },
+      {
+        "name": "Panpour",
+        "level": 12,
+        "moves": [
+          "Water Gun",
+          "Scratch"
+        ],
+        "ability": "Gluttony",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/cress"
+  },
+  {
+    "id": "lenora-0",
+    "name": "Lenora",
+    "region": "Unova",
+    "gym": 2,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Herdier",
+        "level": 15,
+        "moves": [
+          "Retaliate",
+          "Bite",
+          "Aerial Ace",
+          "Rock Smash"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Audino",
+        "level": 16,
+        "moves": [
+          "Retaliate",
+          "Sweet Kiss",
+          "Refresh",
+          "Pound"
+        ],
+        "ability": "Healer",
+        "item": null
+      },
+      {
+        "name": "Watchog",
+        "level": 18,
+        "moves": [
+          "Retaliate",
+          "Crunch",
+          "Hypnosis",
+          "Low Kick"
+        ],
+        "ability": "Illuminate",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/lenora"
+  },
+  {
+    "id": "burgh-0",
+    "name": "Burgh",
+    "region": "Unova",
+    "gym": 3,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Dwebble",
+        "level": 21,
+        "moves": [
+          "Struggle Bug",
+          "Rock Blast",
+          "Smack Down"
+        ],
+        "ability": "Sturdy",
+        "item": null
+      },
+      {
+        "name": "Swadloon",
+        "level": 21,
+        "moves": [
+          "Struggle Bug",
+          "Razor Leaf",
+          "Grass Whistle"
+        ],
+        "ability": "Chlorophyll",
+        "item": null
+      },
+      {
+        "name": "Whirlipede",
+        "level": 22,
+        "moves": [
+          "Struggle Bug",
+          "Poison Tail"
+        ],
+        "ability": "Swarm",
+        "item": null
+      },
+      {
+        "name": "Leavanny",
+        "level": 23,
+        "moves": [
+          "Struggle Bug",
+          "Razor Leaf",
+          "Bug Bite"
+        ],
+        "ability": "Swarm",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/burgh"
+  },
+  {
+    "id": "elesa-0",
+    "name": "Elesa",
+    "region": "Unova",
+    "gym": 4,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Emolga",
+        "level": 24,
+        "moves": [
+          "Volt Switch",
+          "Aerial Ace",
+          "U Turn",
+          "Thunder Wave"
+        ],
+        "ability": "Static",
+        "item": null
+      },
+      {
+        "name": "Emolga",
+        "level": 24,
+        "moves": [
+          "Volt Switch",
+          "Aerial Ace",
+          "U Turn",
+          "Thunder Wave"
+        ],
+        "ability": "Static",
+        "item": null
+      },
+      {
+        "name": "Joltik",
+        "level": 25,
+        "moves": [
+          "Volt Switch",
+          "Leech Life",
+          "Giga Drain",
+          "Thunder Wave"
+        ],
+        "ability": "Unnerve",
+        "item": null
+      },
+      {
+        "name": "Zebstrika",
+        "level": 27,
+        "moves": [
+          "Volt Switch",
+          "Pursuit",
+          "Flame Charge",
+          "Stomp"
+        ],
+        "ability": "Lightning Rod",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/elesa"
+  },
+  {
+    "id": "clay-0",
+    "name": "Clay",
+    "region": "Unova",
+    "gym": 5,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Krokorok",
+        "level": 29,
+        "moves": [
+          "Bulldoze",
+          "Crunch",
+          "Thunder Fang",
+          "Fire Fang"
+        ],
+        "ability": "Moxie",
+        "item": null
+      },
+      {
+        "name": "Palpitoad",
+        "level": 29,
+        "moves": [
+          "Bulldoze",
+          "Muddy Water",
+          "Sludge Wave"
+        ],
+        "ability": "Swift Swim",
+        "item": null
+      },
+      {
+        "name": "Golett",
+        "level": 29,
+        "moves": [
+          "Bulldoze",
+          "Shadow Punch",
+          "Fire Punch"
+        ],
+        "ability": "Iron Fist",
+        "item": null
+      },
+      {
+        "name": "Excadrill",
+        "level": 31,
+        "moves": [
+          "Bulldoze",
+          "Hone Claws",
+          "Shadow Claw",
+          "Rock Slide"
+        ],
+        "ability": "Sand Rush",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/clay"
+  },
+  {
+    "id": "skyla-0",
+    "name": "Skyla",
+    "region": "Unova",
+    "gym": 6,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Swoobat",
+        "level": 31,
+        "moves": [
+          "Psychic",
+          "Acrobatics",
+          "Heat Wave",
+          "Giga Drain"
+        ],
+        "ability": "Unaware",
+        "item": null
+      },
+      {
+        "name": "Sigilyph",
+        "level": 31,
+        "moves": [
+          "Psyshock",
+          "Charge Beam"
+        ],
+        "ability": "Magic Guard",
+        "item": null
+      },
+      {
+        "name": "Tranquill",
+        "level": 31,
+        "moves": [
+          "Facade",
+          "Aerial Ace",
+          "U Turn",
+          "Secret Power"
+        ],
+        "ability": "Big Pecks",
+        "item": null
+      },
+      {
+        "name": "Unfezant",
+        "level": 32,
+        "moves": [
+          "Facade",
+          "Aerial Ace",
+          "Steel Wing"
+        ],
+        "ability": "Big Pecks",
+        "item": null
+      },
+      {
+        "name": "Swanna",
+        "level": 34,
+        "moves": [
+          "Scald",
+          "Air Slash",
+          "Ice Beam",
+          "Roost"
+        ],
+        "ability": "Keen Eye",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/skyla"
+  },
+  {
+    "id": "brycen-0",
+    "name": "Brycen",
+    "region": "Unova",
+    "gym": 7,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Dewgong",
+        "level": 37,
+        "moves": [
+          "Surf",
+          "Frost Breath",
+          "Sleep Talk",
+          "Rest"
+        ],
+        "ability": "Thick Fat",
+        "item": null
+      },
+      {
+        "name": "Walrein",
+        "level": 37,
+        "moves": [
+          "Frost Breath",
+          "Surf",
+          "Body Slam",
+          "Rest"
+        ],
+        "ability": "Thick Fat",
+        "item": null
+      },
+      {
+        "name": "Cryogonal",
+        "level": 37,
+        "moves": [
+          "Frost Breath",
+          "Ancient Power"
+        ],
+        "ability": "Levitate",
+        "item": null
+      },
+      {
+        "name": "Vanilluxe",
+        "level": 38,
+        "moves": [
+          "Frost Breath",
+          "Water Pulse",
+          "Flash Cannon"
+        ],
+        "ability": "Snow Warning",
+        "item": null
+      },
+      {
+        "name": "Beartic",
+        "level": 40,
+        "moves": [
+          "Icicle Crash",
+          "Aqua Jet",
+          "Superpower",
+          "Bulk Up"
+        ],
+        "ability": "Snow Cloak",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/brycen"
+  },
+  {
+    "id": "iris-0",
+    "name": "Iris",
+    "region": "Unova",
+    "gym": 8,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Fraxure",
+        "level": 40,
+        "moves": [
+          "Dual Chop",
+          "Shadow Claw",
+          "Dragon Tail"
+        ],
+        "ability": "Mold Breaker",
+        "item": null
+      },
+      {
+        "name": "Zweilous",
+        "level": 40,
+        "moves": [
+          "Crunch",
+          "Dragon Tail",
+          "Fire Fang",
+          "Thunder Wave"
+        ],
+        "ability": "Hustle",
+        "item": null
+      },
+      {
+        "name": "Altaria",
+        "level": 40,
+        "moves": [
+          "Dragon Pulse",
+          "Flamethrower",
+          "Roost"
+        ],
+        "ability": "Natural Cure",
+        "item": null
+      },
+      {
+        "name": "Druddigon",
+        "level": 41,
+        "moves": [
+          "Dragon Claw",
+          "Dragon Tail",
+          "Revenge",
+          "Glare"
+        ],
+        "ability": "Rough Skin",
+        "item": null
+      },
+      {
+        "name": "Haxorus",
+        "level": 43,
+        "moves": [
+          "Dragon Claw",
+          "Close Combat"
+        ],
+        "ability": "Mold Breaker",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/iris"
+  },
+  {
+    "id": "red-0",
+    "name": "Red",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Primeira luta no Mt. Silver",
+    "party": [
+      {
+        "name": "Snorlax",
+        "level": 100,
+        "moves": [
+          "Earthquake",
+          "Body Slam",
+          "Rest",
+          "Sleep Talk"
+        ],
+        "ability": "Immunity",
+        "item": null
+      },
+      {
+        "name": "Venusaur",
+        "level": 100,
+        "moves": [
+          "Giga Drain",
+          "Sludge Bomb",
+          "Weather Ball",
+          "Earth Power"
+        ],
+        "ability": "Chlorophyll",
+        "item": null
+      },
+      {
+        "name": "Espeon",
+        "level": 100,
+        "moves": [
+          "Psyshock",
+          "Shadow Ball",
+          "Power Gem",
+          "Weather Ball"
+        ],
+        "ability": "Magic Bounce",
+        "item": null
+      },
+      {
+        "name": "Charizard",
+        "level": 100,
+        "moves": [
+          "Air Slash",
+          "Dragon Pulse",
+          "Flamethrower",
+          "Focus Blast"
+        ],
+        "ability": "Solar Power",
+        "item": null
+      },
+      {
+        "name": "Pikachu",
+        "level": 100,
+        "moves": [
+          "Volt Switch",
+          "Thunder",
+          "Grass Knot",
+          "Hidden Power"
+        ],
+        "ability": "Lightning Rod",
+        "item": null
+      },
+      {
+        "name": "Blastoise",
+        "level": 100,
+        "moves": [
+          "Water Spout",
+          "Ice Beam",
+          "Surf",
+          "Hidden Power"
+        ],
+        "ability": "Rain Dish",
+        "item": null
+      }
+    ],
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/red",
+    "note": "Os IVs, EVs, nature, itens não confirmados e efeitos especiais da abertura devem ser conferidos no jogo."
+  },
+  {
+    "id": "archie",
+    "name": "Archie",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Seafloor Cavern",
+    "source": "https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/",
+    "note": "Equipe documentada no guia comunitário da campanha. Atributos internos e alterações posteriores devem ser conferidos no jogo.",
+    "party": [
+      {
+        "name": "Sharpedo",
+        "level": 43,
+        "moves": [
+          "Crunch",
+          "Ice Beam",
+          "Waterfall",
+          "Earthquake"
+        ],
+        "ability": "Rough Skin",
+        "item": "Wacan Berry"
+      },
+      {
+        "name": "Lanturn",
+        "level": 43,
+        "moves": [
+          "Volt Switch",
+          "Surf",
+          "Ice Beam",
+          "Rain Dance"
+        ],
+        "ability": "Volt Absorb",
+        "item": "Electric Gem"
+      },
+      {
+        "name": "Tentacruel",
+        "level": 41,
+        "moves": [
+          "Rain Dance",
+          "Surf",
+          "Ice Beam",
+          "Giga Drain"
+        ],
+        "ability": "Liquid Ooze",
+        "item": "Black Sludge"
+      },
+      {
+        "name": "Crobat",
+        "level": 41,
+        "moves": [
+          "Cross Poison",
+          "Acrobatics",
+          "Giga Drain",
+          "Shadow Ball"
+        ],
+        "ability": "Inner Focus",
+        "item": "Sitrus Berry"
+      },
+      {
+        "name": "Mightyena",
+        "level": 41,
+        "moves": [
+          "Crunch",
+          "Fire Fang",
+          "Thunder Fang",
+          "Ice Fang"
+        ],
+        "ability": "Intimidate",
+        "item": "Expert Belt"
+      }
+    ]
+  },
+  {
+    "id": "maxie-mt",
+    "name": "Maxie",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Mt. Chimney",
+    "source": "https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/",
+    "note": "Equipe documentada no guia comunitário da campanha. Atributos internos e alterações posteriores devem ser conferidos no jogo.",
+    "party": [
+      {
+        "name": "Houndoom",
+        "level": 25,
+        "moves": [
+          "Incinerate",
+          "Snarl",
+          "Thunder Fang",
+          "Rock Smash"
+        ],
+        "ability": "Flash Fire",
+        "item": "Sitrus Berry"
+      },
+      {
+        "name": "Camerupt",
+        "level": 24,
+        "moves": [
+          "Flame Burst",
+          "Magnitude",
+          "Rock Tomb",
+          "Sunny Day"
+        ],
+        "ability": "Solid Rock",
+        "item": "Passho Berry"
+      },
+      {
+        "name": "Golbat",
+        "level": 24,
+        "moves": [
+          "Wing Attack",
+          "Crunch",
+          "Poison Fang",
+          "Steel Wing"
+        ],
+        "ability": "Inner Focus",
+        "item": null
+      },
+      {
+        "name": "Mightyena",
+        "level": 23,
+        "moves": [
+          "Bite",
+          "Fire Fang",
+          "Thunder Fang",
+          "Ice Fang"
+        ],
+        "ability": "Intimidate",
+        "item": null
+      },
+      {
+        "name": "Kadabra",
+        "level": 23,
+        "moves": [
+          "Psybeam",
+          "Shock Wave",
+          "Disable",
+          "Night Shade"
+        ],
+        "ability": "Synchronize",
+        "item": null
+      }
+    ]
+  },
+  {
+    "id": "maxie",
+    "name": "Maxie",
+    "region": "Hoenn",
+    "gym": null,
+    "detail": "Magma Hideout",
+    "source": "https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/",
+    "note": "Equipe documentada no guia comunitário da campanha. Atributos internos e alterações posteriores devem ser conferidos no jogo.",
+    "party": [
+      {
+        "name": "Houndoom",
+        "level": 38,
+        "moves": [
+          "Flamethrower",
+          "Snarl",
+          "Thunder Fang",
+          "Nasty Plot"
+        ],
+        "ability": "Flash Fire",
+        "item": "Passho Berry"
+      },
+      {
+        "name": "Alakazam",
+        "level": 37,
+        "moves": [
+          "Psyshock",
+          "Shock Wave",
+          "Recover",
+          "Reflect"
+        ],
+        "ability": "Synchronize",
+        "item": "Sitrus Berry"
+      },
+      {
+        "name": "Camerupt",
+        "level": 37,
+        "moves": [
+          "Lava Plume",
+          "Earth Power",
+          "Rock Slide",
+          "Sunny Day"
+        ],
+        "ability": "Solid Rock",
+        "item": "Charcoal"
+      },
+      {
+        "name": "Mightyena",
+        "level": 36,
+        "moves": [
+          "Crunch",
+          "Fire Fang",
+          "Thunder Fang",
+          "Ice Fang"
+        ],
+        "ability": "Intimidate",
+        "item": "Expert Belt"
+      },
+      {
+        "name": "Crobat",
+        "level": 36,
+        "moves": [
+          "Wing Attack",
+          "Crunch",
+          "Giga Drain",
+          "Cross Poison"
+        ],
+        "ability": "Inner Focus",
+        "item": "Black Sludge"
+      }
+    ]
+  },
+  {
+    "id": "archer",
+    "name": "Archer",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Radio Tower",
+    "source": "https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/",
+    "note": "Equipe documentada no guia comunitário da campanha. Atributos internos e alterações posteriores devem ser conferidos no jogo.",
+    "party": [
+      {
+        "name": "Houndoom",
+        "level": 40,
+        "moves": [
+          "Fire Blast",
+          "Dark Pulse",
+          "Iron Tail",
+          "Thunder Fang"
+        ],
+        "ability": "Flash Fire",
+        "item": "Wide Lens"
+      },
+      {
+        "name": "Weezing",
+        "level": 38,
+        "moves": [
+          "Sludge Bomb",
+          "Thunderbolt",
+          "Shadow Ball",
+          "Explosion"
+        ],
+        "ability": "Levitate",
+        "item": "Black Sludge"
+      },
+      {
+        "name": "Magmar",
+        "level": 38,
+        "moves": [
+          "Lava Plume",
+          "Low Kick",
+          "Thunder Punch",
+          "Hyper Beam"
+        ],
+        "ability": "Flame Body",
+        "item": "Fire Gem"
+      },
+      {
+        "name": "Golbat",
+        "level": 37,
+        "moves": [
+          "Brave Bird",
+          "Cross Poison",
+          "Heat Wave",
+          "Super Fang"
+        ],
+        "ability": "Inner Focus",
+        "item": "Poison Barb"
+      },
+      {
+        "name": "Electrode",
+        "level": 37,
+        "moves": [
+          "Thunderbolt",
+          "Magnet Rise",
+          "Signal Beam",
+          "Explosion"
+        ],
+        "ability": "Soundproof",
+        "item": "Normal Gem"
+      }
+    ]
+  },
+  {
+    "id": "n",
+    "name": "N",
+    "region": "Unova",
+    "gym": null,
+    "detail": "N’s Castle",
+    "source": "https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/",
+    "note": "Equipe documentada no guia comunitário da campanha. Atributos internos e alterações posteriores devem ser conferidos no jogo.",
+    "party": [
+      {
+        "name": "Reshiram",
+        "level": 52,
+        "moves": [
+          "Fusion Fire",
+          "Dragon Pulse",
+          "Roost",
+          "Psychic"
+        ],
+        "ability": "Turboblaze",
+        "item": null
+      },
+      {
+        "name": "Zoroark",
+        "level": 51,
+        "moves": [
+          "Night Daze",
+          "Flamethrower",
+          "Focus Blast",
+          "U-turn"
+        ],
+        "ability": "Illusion",
+        "item": "Focus Sash"
+      },
+      {
+        "name": "Klinklang",
+        "level": 51,
+        "moves": [
+          "Gear Grind",
+          "Thunderbolt",
+          "Shift Gear",
+          "Magnet Rise"
+        ],
+        "ability": "Plus",
+        "item": "Metal Coat"
+      },
+      {
+        "name": "Archeops",
+        "level": 50,
+        "moves": [
+          "Stone Edge",
+          "Acrobatics",
+          "Earthquake",
+          "U-turn"
+        ],
+        "ability": "Defeatist",
+        "item": "Flying Gem"
+      },
+      {
+        "name": "Carracosta",
+        "level": 50,
+        "moves": [
+          "Stone Edge",
+          "Aqua Jet",
+          "Waterfall",
+          "Earthquake"
+        ],
+        "ability": "Sturdy",
+        "item": "Leftovers"
+      },
+      {
+        "name": "Vanilluxe",
+        "level": 50,
+        "moves": [
+          "Blizzard",
+          "Flash Cannon",
+          "Water Pulse",
+          "Ice Shard"
+        ],
+        "ability": "Snow Warning",
+        "item": "Sitrus Berry"
+      }
+    ]
+  },
+  {
+    "id": "ghetsis",
+    "name": "Ghetsis",
+    "region": "Unova",
+    "gym": null,
+    "detail": "N’s Castle",
+    "source": "https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/",
+    "note": "Equipe documentada no guia comunitário da campanha. Atributos internos e alterações posteriores devem ser conferidos no jogo.",
+    "party": [
+      {
+        "name": "Hydreigon",
+        "level": 52,
+        "moves": [
+          "Dragon Pulse",
+          "Focus Blast",
+          "Fire Blast",
+          "Surf"
+        ],
+        "ability": "Levitate",
+        "item": "Lum Berry"
+      },
+      {
+        "name": "Eelektross",
+        "level": 51,
+        "moves": [
+          "Wild Charge",
+          "Flamethrower",
+          "Crunch",
+          "Acrobatics"
+        ],
+        "ability": "Levitate",
+        "item": "Life Orb"
+      },
+      {
+        "name": "Seismitoad",
+        "level": 51,
+        "moves": [
+          "Muddy Water",
+          "Sludge Wave",
+          "Earthquake",
+          "Power Whip"
+        ],
+        "ability": "Swift Swim",
+        "item": "Rindo Berry"
+      },
+      {
+        "name": "Bouffalant",
+        "level": 51,
+        "moves": [
+          "Head Charge",
+          "Wild Charge",
+          "Earthquake",
+          "Swords Dance"
+        ],
+        "ability": "Sap Sipper",
+        "item": "Sitrus Berry"
+      },
+      {
+        "name": "Cofagrigus",
+        "level": 51,
+        "moves": [
+          "Hex",
+          "Psychic",
+          "Rest",
+          "Will-O-Wisp"
+        ],
+        "ability": "Mummy",
+        "item": "Chesto Berry"
+      },
+      {
+        "name": "Bisharp",
+        "level": 51,
+        "moves": [
+          "Sucker Punch",
+          "Stone Edge",
+          "Iron Head",
+          "Brick Break"
+        ],
+        "ability": "Defiant",
+        "item": "Muscle Band"
+      }
+    ]
+  },
+  {
+    "id": "ho-oh",
+    "name": "Ho-Oh",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Bell Tower, primeira fase",
+    "source": "https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/",
+    "note": "A calculadora usa o stat base da espécie. O véu de Sacred Power, os aliados e as regras do chefe ficam fora da estimativa.",
+    "party": [
+      {
+        "name": "Ho-Oh",
+        "level": 45,
+        "moves": [
+          "Burning Wind",
+          "Sky Drop",
+          "Extrasensory",
+          "Sacred Fire"
+        ],
+        "ability": "Sacred Power",
+        "item": null
+      }
+    ]
+  },
+  {
+    "id": "ho-oh-radiant",
+    "name": "Ho-Oh radiante",
+    "region": "Johto",
+    "gym": null,
+    "detail": "Bell Tower, segunda fase",
+    "source": "https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/",
+    "note": "A calculadora usa o stat base da espécie. Ajuste o clima para Sol. A recuperação e os efeitos do chefe ficam fora da estimativa.",
+    "party": [
+      {
+        "name": "Ho-Oh",
+        "level": 45,
+        "moves": [
+          "Sacred Fire",
+          "Purification",
+          "Solar Beam",
+          "Air Slash"
+        ],
+        "ability": "Rebirth",
+        "item": null
+      }
+    ]
+  },
+  {
+    "id": "cyrus",
+    "name": "Cyrus",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Distortion World",
+    "source": "https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/",
+    "note": "Equipe documentada no guia comunitário da campanha. Atributos internos e alterações posteriores devem ser conferidos no jogo.",
+    "party": [
+      {
+        "name": "Honchkrow",
+        "level": 45,
+        "moves": [
+          "Brave Bird",
+          "Night Slash",
+          "Superpower",
+          "Heat Wave"
+        ],
+        "ability": "Super Luck",
+        "item": "Life Orb"
+      },
+      {
+        "name": "Houndoom",
+        "level": 43,
+        "moves": [
+          "Flamethrower",
+          "Thunder Fang",
+          "Destiny Bond",
+          "Dark Pulse"
+        ],
+        "ability": "Flash Fire",
+        "item": "Salac Berry"
+      },
+      {
+        "name": "Crobat",
+        "level": 43,
+        "moves": [
+          "Brave Bird",
+          "Giga Drain",
+          "U-turn",
+          "Cross Poison"
+        ],
+        "ability": "Inner Focus",
+        "item": "Black Sludge"
+      },
+      {
+        "name": "Weavile",
+        "level": 43,
+        "moves": [
+          "Ice Punch",
+          "Night Slash",
+          "Low Kick",
+          "Swords Dance"
+        ],
+        "ability": "Pressure",
+        "item": "Charti Berry"
+      },
+      {
+        "name": "Gyarados",
+        "level": 43,
+        "moves": [
+          "Waterfall",
+          "Ice Fang",
+          "Earthquake",
+          "Thunder Wave"
+        ],
+        "ability": "Intimidate",
+        "item": "Sitrus Berry"
+      }
+    ]
+  },
+  {
+    "id": "giratina",
+    "name": "Giratina",
+    "region": "Sinnoh",
+    "gym": null,
+    "detail": "Distortion World",
+    "source": "https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/",
+    "note": "Estimativa pelo stat base da forma Origem. Os efeitos e atributos especiais do chefe ficam fora do cálculo.",
+    "party": [
+      {
+        "name": "Giratina (Origin Form)",
+        "level": 47,
+        "moves": [
+          "Miasma",
+          "Drag Below",
+          "Shadow Force",
+          "Dragon Pulse"
+        ],
+        "ability": "Levitate",
+        "item": null
+      }
+    ]
+  }
+]

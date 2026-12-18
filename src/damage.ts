@@ -1,0 +1,120 @@
+import {statKeys,type Pokemon,type Move,type Stats,type StatKey} from './types';
+
+const chart:Record<string,[string,string,string?]>={
+  NORMAL:['','ROCK STEEL','GHOST'], FIRE:['GRASS ICE BUG STEEL','FIRE WATER ROCK DRAGON'],
+  WATER:['FIRE GROUND ROCK','WATER GRASS DRAGON'], ELECTRIC:['WATER FLYING','ELECTRIC GRASS DRAGON','GROUND'],
+  GRASS:['WATER GROUND ROCK','FIRE GRASS POISON FLYING BUG DRAGON STEEL'],
+  ICE:['GRASS GROUND FLYING DRAGON','FIRE WATER ICE STEEL'],
+  FIGHTING:['NORMAL ICE ROCK DARK STEEL','POISON FLYING PSYCHIC BUG','GHOST'],
+  POISON:['GRASS','POISON GROUND ROCK GHOST','STEEL'],GROUND:['FIRE ELECTRIC POISON ROCK STEEL','GRASS BUG','FLYING'],
+  FLYING:['GRASS FIGHTING BUG','ELECTRIC ROCK STEEL'],PSYCHIC:['FIGHTING POISON','PSYCHIC STEEL','DARK'],
+  BUG:['GRASS PSYCHIC DARK','FIRE FIGHTING POISON FLYING GHOST STEEL'],ROCK:['FIRE ICE FLYING BUG','FIGHTING GROUND STEEL'],
+  GHOST:['PSYCHIC GHOST','DARK STEEL','NORMAL'],DRAGON:['DRAGON','STEEL'],DARK:['PSYCHIC GHOST','FIGHTING DARK STEEL'],
+  STEEL:['ICE ROCK','FIRE WATER ELECTRIC STEEL'],
+};
+export const types = Object.keys(chart);
+export const typeLabels:Record<string,string>={NORMAL:'Normal',FIRE:'Fogo',WATER:'Água',ELECTRIC:'Elétrico',GRASS:'Planta',ICE:'Gelo',FIGHTING:'Lutador',POISON:'Veneno',GROUND:'Terrestre',FLYING:'Voador',PSYCHIC:'Psíquico',BUG:'Inseto',ROCK:'Pedra',GHOST:'Fantasma',DRAGON:'Dragão',DARK:'Sombrio',STEEL:'Aço'};
+export function effectiveness(move:string,defender:string[],scrappy=false){
+  const [strong,weak,immune='']=chart[move]??['',''];
+  return defender.reduce((m,t)=>m*(immune.split(' ').includes(t)&&!(scrappy&&t==='GHOST')?0:
+    strong.split(' ').includes(t)?2:weak.split(' ').includes(t)?0.5:1),1);
+}
+const nat:Record<string,[StatKey,StatKey]>={
+  Lonely:['attack','defense'],Brave:['attack','speed'],Adamant:['attack','sp_attack'],Naughty:['attack','sp_defense'],
+  Bold:['defense','attack'],Relaxed:['defense','speed'],Impish:['defense','sp_attack'],Lax:['defense','sp_defense'],
+  Timid:['speed','attack'],Hasty:['speed','defense'],Jolly:['speed','sp_attack'],Naive:['speed','sp_defense'],
+  Modest:['sp_attack','attack'],Mild:['sp_attack','defense'],Quiet:['sp_attack','speed'],Rash:['sp_attack','sp_defense'],
+  Calm:['sp_defense','attack'],Gentle:['sp_defense','defense'],Sassy:['sp_defense','speed'],Careful:['sp_defense','sp_attack'],
+};
+export const natures=['Hardy','Docile','Serious','Bashful','Quirky',...Object.keys(nat).sort()];
+export type Build={level:number;ivs:Stats;evs:Stats;nature:string;ability:string;item:string;stage:number;burned:boolean};
+const stats=(n:number)=>Object.fromEntries(statKeys.map(key=>[key,n])) as Stats;
+export const defaultBuild=(level=50):Build=>({level,ivs:stats(31),evs:stats(0),nature:'Hardy',item:'',ability:'',stage:0,burned:false});
+export const items=['Choice Band','Choice Specs','Life Orb','Expert Belt','Eviolite','Assault Vest','Focus Sash','Light Ball','Leftovers'];
+export function finalStat(p:Pokemon,b:Build,key:StatKey){
+  if(key==='hp'&&p.name==='Shedinja') return 1;
+  const core=Math.floor((2*p.stats[key]+b.ivs[key]+Math.floor(b.evs[key]/4))*b.level/100);
+  if(key==='hp') return core+b.level+10;
+  const [up,down]=nat[b.nature]??[];
+  return Math.floor((core+5)*(key===up?1.1:key===down?0.9:1));
+}
+function stage(number:number) {return number>=0?(2+number)/2:2/(2-number);}
+export type Context={weather:string; critical:boolean; screen:boolean; spread:boolean; currentHp?:number; manualPower?:number};
+const modeled = ['Adaptability','Aerilate','Arena Trap','Battle Armor','Blaze','Chlorophyll','Clear Body','Compound Eyes','Filter','Flash Fire','Guts','Huge Power','Immunity','Levitate','Lightning Rod','Mold Breaker','Overgrow','Pickup','Pure Power','Real Rock','Rock Head','Sap Sipper','Scrappy','Shell Armor','Solid Rock','Static','Sturdy','Technician','Thick Fat','Torrent','Volt Absorb','Water Absorb','Wonder Guard'];
+const ignored = ['Aerilate','Blaze','Overgrow','Torrent'];
+const variable=/^(acrobatics|assurance|avalanche|beat up|brine|crush grip|earthquake underground|electro ball|eruption|facade|flail|fling|frustration|grass knot|gyro ball|heat crash|heavy slam|hex|hidden power|knock off|low kick|magnitude|natural gift|payback|present|punishment|rage fist|return|revenge|reversal|rollout|stored power|trump card|venoshock|water spout|weather ball|wring out)$/i;
+const multi=/^(arm thrust|barrage|bone rush|bonemerang|bullet seed|comet punch|double hit|double kick|double slap|dual chop|fury attack|fury swipes|icicle spear|pin missile|rock blast|spike cannon|tail slap|triple kick|twineedle)$/i;
+const inRange=(n:number,min:number,max:number)=>Number.isInteger(n)&&n>=min&&n<=max;
+
+export function damage(attacker:Pokemon, a:Build, defender:Pokemon, d:Build, move:Move, c:Context){
+  if(![a,d].every(b=>inRange(b.level,1,100)&&statKeys.every(k=>inRange(b.ivs[k],0,31)&&inRange(b.evs[k],0,252))&&
+    statKeys.reduce((n,k)=>n+b.evs[k],0)<=510)) throw new Error('Confira nível, IVs e EVs. O total de EVs por Pokémon deve ser até 510.');
+  if(!['PHYSICAL','SPECIAL'].includes(move.category)) throw new Error('O golpe escolhido não calcula dano direto.');
+  const power=c.manualPower??move.power;
+  if((!power||variable.test(move.name))&&!c.manualPower&&!move.fixed)
+    throw new Error('Informe a potência efetiva para este golpe de potência variável.');
+  const notes:string[]=[];
+  const defHp=finalStat(defender,d,'hp');
+  const hp=c.currentHp??defHp;
+  if(!inRange(hp,1,defHp)) throw new Error(`HP atual deve estar entre 1 e ${defHp}.`);
+  const phy=move.category==='PHYSICAL';
+  const ak=phy?'attack':'sp_attack';
+  const dk=phy?'defense':'sp_defense';
+  const crit=c.critical&&!['Battle Armor','Shell Armor'].includes(d.ability);
+  const ability=a.ability==='Mold Breaker'?'':d.ability;
+  let type=effectiveness(move.type,defender.types,a.ability==='Scrappy');
+  if((move.type==='GROUND'&&ability==='Levitate')||
+    (move.type==='FIRE'&&ability==='Flash Fire')||
+    (move.type==='WATER'&&ability==='Water Absorb')||
+    (move.type==='ELECTRIC'&&['Volt Absorb','Lightning Rod'].includes(ability))||
+    (move.type==='GRASS'&&ability==='Sap Sipper')||(ability==='Wonder Guard'&&type<=1)) type=0;
+  let attack=finalStat(attacker,a,ak)*stage(crit?Math.max(0,a.stage):a.stage);
+  let defense=finalStat(defender,d,dk)*stage(crit?Math.min(0,d.stage):d.stage);
+  if((phy&&a.item==='Choice Band')||(!phy&&a.item==='Choice Specs')) attack*=1.5;
+  if(a.item==='Light Ball'&&attacker.name==='Pikachu') attack*=2;
+  if(phy&&['Huge Power','Pure Power'].includes(a.ability)) attack*=2;
+  if(phy&&a.burned&&a.ability==='Guts') attack*=1.5;
+  if(d.item==='Eviolite'&&defender.evolves.length) defense*=1.5;
+  if(!phy&&d.item==='Assault Vest') defense*=1.5;
+  if(!phy&&c.weather==='sand'&&defender.types.includes('ROCK')) defense*=1.5;
+  if(!phy&&move.name==='Psyshock'){
+    defense=finalStat(defender,d,'defense')*stage(crit?Math.min(0,d.stage):d.stage);
+    if(d.item==='Eviolite'&&defender.evolves.length) defense*=1.5;
+  }
+  const movePower=power*(a.ability==='Technician'&&power<=60?1.5:1);
+  let raw=Math.floor(Math.floor((Math.floor(2*a.level/5)+2)*Math.floor(movePower)*Math.floor(attack)/
+    Math.max(1,Math.floor(defense)))/50)+2;
+  if(c.spread) raw=Math.floor(raw*0.75);
+  if(c.weather==='rain'&&move.type==='WATER'||c.weather==='sun'&&move.type==='FIRE') raw=Math.floor(raw*1.5);
+  if(c.weather==='rain'&&move.type==='FIRE'||c.weather==='sun'&&move.type==='WATER') raw=Math.floor(raw*0.5);
+  if(crit) raw=Math.floor(raw*1.5);
+  const stab=attacker.types.includes(move.type)?(a.ability==='Adaptability'?2:1.5):1;
+  let modifier=1;
+  if(phy&&a.burned&&a.ability!=='Guts'&&move.name!=='Facade') modifier*=0.5;
+  if(c.screen&&!crit) modifier*=c.spread?2/3:0.5;
+  if(ability==='Thick Fat'&&['FIRE','ICE'].includes(move.type)) modifier*=0.5;
+  if(type>1&&['Filter','Solid Rock'].includes(ability)) modifier*=0.75;
+  if(a.item==='Life Orb') modifier*=1.3;
+  if(a.item==='Expert Belt'&&type>1) modifier*=1.2;
+  const fixed:Record<string,number>={'Seismic Toss':a.level,'Night Shade':a.level,'Dragon Rage':40,'Sonic Boom':20,'SonicBoom':20,'Super Fang':Math.max(1,Math.floor(hp/2))};
+  if(move.fixed&&!(move.name in fixed)) throw new Error('Este efeito de dano fixo ainda não tem fórmula na calculadora.');
+  const protectedAtFull=hp===defHp&&(ability==='Sturdy'||d.item==='Focus Sash');
+  const rolls=Array.from({length:16},(_,i)=>{
+    if(!type) return 0;
+    return fixed[move.name]??Math.max(1,Math.floor(Math.floor(Math.floor(raw*(85+i)/100)*stab)*type*modifier));
+  });
+  const first=rolls.map(n=>protectedAtFull?Math.min(hp-1,n):n);
+  const min=first[0], max=first[15];
+  const heal=d.item==='Leftovers'?Math.floor(defHp/16):0;
+  const twoOutcome=first.flatMap(f=>rolls.map(s=>f>=hp||f+s>=hp+Math.min(heal,f)));
+  if(multi.test(move.name)) notes.push('Faixa por acerto. O número de acertos não está incluído.');
+  if(variable.test(move.name)) notes.push('Potência informada manualmente. Confira o tipo e as condições do golpe no jogo.');
+  if(move.name==='Super Fang') notes.push('A estimativa de segundo golpe usa o mesmo HP inicial. O dano real do segundo golpe muda com o HP restante.');
+  for(const b of [a,d]) {
+    if(b.ability&&(!modeled.includes(b.ability)||ignored.includes(b.ability))) notes.push(`Efeito de ${b.ability} não modelado.`);
+    if(b.item&&!items.includes(b.item)) notes.push(`Efeito de ${b.item} não modelado.`);
+  }
+  if(crit!==c.critical) notes.push('A habilidade do defensor impede crítico.');
+  return {defHp,hp,min,max,type,ohko:100*first.filter(n=>n>=hp).length/16,
+    two:100*twoOutcome.filter(Boolean).length/twoOutcome.length,notes:[...new Set(notes)]};
+}

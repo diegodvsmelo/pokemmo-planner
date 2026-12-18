@@ -1,0 +1,163 @@
+import {useState} from 'react';
+import {damage,defaultBuild,finalStat,items,natures,typeLabels,type Build,type Context} from './damage';
+import {statKeys,type Battle,type Catalog,type Entry,type Fighter,type Move,type Pokemon,type Run,type StatKey} from './types';
+import type {Index} from './planner';
+import {Sprite} from './sprite';
+
+export type CalcInput={attacker?:Entry;defender?:Fighter;battle?:Battle;level:number};
+type Side='left'|'right';
+type Slot={id:number;power?:number};
+type Combatant={id:number;build:Build;hp:string;moves:Slot[];screen:boolean};
+const statLabel:Record<StatKey,string>={hp:'HP',attack:'Atq',defense:'Def',sp_attack:'Atq E.',sp_defense:'Def E.',speed:'Vel'};
+const number=(x:string,low:number,high:number)=>Math.min(high,Math.max(low,Math.trunc(Number(x))||0));
+const fold=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const sides=['left','right'] as const;
+const other=(side:Side):Side=>side==='left'?'right':'left';
+const slots=(ids:number[]=[])=>Array.from({length:4},(_,i)=>({id:ids[i]??0}));
+const combatant=(id:number,level:number,ids?:number[]):Combatant=>({id,build:defaultBuild(level),hp:'',moves:slots(ids),screen:false});
+const damaging=(m:Move)=>m.category==='PHYSICAL'||m.category==='SPECIAL';
+const pct=(value:number)=>`${value.toFixed(1).replace('.',',')}%`;
+
+function labelFor(side:Side){return side==='left'?'Seu Pokémon':'Adversário';}
+
+function BuildEditor({side,pokemon,value,update,choose,catalog}:{side:Side;pokemon:Pokemon;value:Combatant;update:(v:Combatant)=>void;choose:(n:number)=>void;catalog:Catalog}){
+  const {build,hp,screen}=value;
+  const setBuild=(b:Partial<Build>)=>update({...value,build:{...build,...b}});
+  const title=labelFor(side);
+  return <article className="panel build calc-build">
+    <div className="calc-mon">
+      <Sprite pokemon={pokemon} large/>
+      <div><p className="eyebrow">{title}</p><h3>{pokemon.name}</h3><small>{pokemon.types.map(t=>typeLabels[t]??t).join(' · ')} · {pokemon.bst} BST</small></div>
+    </div>
+    <div className="moves-grid calc-attributes">
+      <label className="field calc-species"><span>Pokémon</span><select aria-label={`Espécie — ${title}`} value={pokemon.id} onChange={e=>choose(+e.target.value)}>{catalog.pokemon.map(p=><option value={p.id} key={p.id}>{p.name}</option>)}</select></label>
+      <label className="field"><span>Nível</span><input type="number" min="1" max="100" value={build.level} onChange={e=>setBuild({level:number(e.target.value,1,100)})}/></label>
+      <label className="field"><span>Nature</span><select value={build.nature} onChange={e=>setBuild({nature:e.target.value})}>{natures.map(n=><option key={n}>{n}</option>)}</select></label>
+      <label className="field"><span>Habilidade</span><select value={build.ability} onChange={e=>setBuild({ability:e.target.value})}><option value="">Sem efeito aplicado</option>{[...new Set([...pokemon.abilities,...(build.ability?[build.ability]:[])])].map(a=><option key={a}>{a}</option>)}</select></label>
+      <label className="field"><span>Item</span><select value={build.item} onChange={e=>setBuild({item:e.target.value})}><option value="">Nenhum</option>{[...new Set([...items,...(build.item?[build.item]:[])])].map(i=><option key={i}>{i}</option>)}</select></label>
+      <label className="field"><span>HP atual</span><input type="number" min="1" max={finalStat(pokemon,build,'hp')} value={hp} placeholder={String(finalStat(pokemon,build,'hp'))} onChange={e=>update({...value,hp:e.target.value})}/></label>
+      <label className="field"><span>Estágio ofensivo/defensivo</span><select value={build.stage} onChange={e=>setBuild({stage:+e.target.value})}>{Array.from({length:13},(_,i)=>i-6).map(n=><option key={n} value={n}>{n>0?`+${n}`:n}</option>)}</select></label>
+    </div>
+    <table className="stat-table"><thead><tr><th>Stat</th>{statKeys.map(k=><th key={k}>{statLabel[k]}</th>)}</tr></thead>
+      <tbody>{(['ivs','evs'] as const).map(key=><tr key={key}><th>{key.toUpperCase()}</th>{statKeys.map(k=><td key={k}><input type="number" aria-label={`${title} ${key.toUpperCase()} ${statLabel[k]}`} min="0" max={key==='ivs'?31:252} value={build[key][k]} onChange={e=>setBuild({[key]:{...build[key],[k]:number(e.target.value,0,key==='ivs'?31:252)}})}/></td>)}</tr>)}
+      <tr><th>Final</th>{statKeys.map(k=><td key={k}>{finalStat(pokemon,build,k)}</td>)}</tr>
+      </tbody></table>
+    <div className="switches calc-side-effects">
+      <label className="check"><input type="checkbox" checked={build.burned} onChange={e=>setBuild({burned:e.target.checked})}/>Queimado</label>
+      <label className="check"><input type="checkbox" checked={screen} onChange={e=>update({...value,screen:e.target.checked})}/>Tela defensiva</label>
+    </div>
+  </article>;
+}
+
+export function Calculator({data,index,run,initial}:{data:Catalog;index:Index;run:Run;initial?:CalcInput}){
+  function fighterValue(f:Fighter):Combatant|undefined {
+    const p=data.pokemon.find(p=>fold(p.name)===fold(f.name));
+    if(!p) return;
+    const ids=f.moves.map(name=>data.moves.find(m=>fold(m.name)===fold(name))?.id??0);
+    const value=combatant(p.id,f.level,ids);
+    value.build={...value.build,ability:f.ability??'',item:f.item??''};
+    return value;
+  }
+  const [combatants,setCombatants]=useState<Record<Side,Combatant>>(()=>({
+    left:combatant(initial?.attacker?.id??25,initial?.attacker?.level??initial?.level??50,initial?.attacker?.moves),
+    right:(initial?.defender&&fighterValue(initial.defender))??combatant(74,50),
+  }));
+  const [pick,setPick]=useState<{side:Side;i:number}>({side:'left',i:0});
+  const [allMoves,setAllMoves]=useState(false);
+  const [conditions,setConditions]=useState<Context>({weather:'none',critical:false,screen:false,spread:false});
+  const [enemy,setEnemy]=useState(initial?.battle?.id??'');
+  const [enemyIndex,setEnemyIndex]=useState(()=>{
+    const i=initial?.battle?.party.indexOf(initial.defender!)??-1;
+    return i>=0?String(i):'';
+  });
+  const [selectedTeam,setSelectedTeam]=useState(initial?.attacker?.uid??'');
+  const species=(side:Side)=>index.pokemon.get(combatants[side].id)??data.pokemon[0];
+  const encounter=data.battles.find(b=>b.id===enemy);
+  const setSide=(side:Side,value:Combatant)=>setCombatants(prev=>({...prev,[side]:value}));
+  function chooseFighter(f:Fighter|undefined,i:string){
+    setEnemyIndex(i);
+    const value=f&&fighterValue(f);
+    if(value)setSide('right',value);
+  }
+  function changeSlot(side:Side,i:number,next:Slot){
+    const value=combatants[side];
+    setSide(side,{...value,moves:value.moves.map((slot,j)=>j===i?next:slot)});
+    setPick({side,i});
+  }
+  function outcomeFor(side:Side,slot:Slot){
+    const move=index.moves.get(slot.id);
+    if(!move) return {message:'Escolha um golpe para calcular o dano.'};
+    const target=combatants[other(side)];
+    try{
+      return {result:damage(species(side),combatants[side].build,species(other(side)),target.build,move,{
+        ...conditions,screen:target.screen,currentHp:target.hp?+target.hp:undefined,manualPower:slot.power,
+      })};
+    }catch(error){return {message:error instanceof Error?error.message:'Não foi possível calcular.'};}
+  }
+  const selectedSlot=combatants[pick.side].moves[pick.i];
+  const selectedMove=index.moves.get(selectedSlot.id);
+  const outcome=outcomeFor(pick.side,selectedSlot);
+  return <section className="section calc-section">
+    <div className="section-head"><div><p className="eyebrow">Confrontos</p><h1>Calculadora de dano</h1></div></div>
+    <div className="filters calc-load">
+      <label className="field"><span>Carregar Pokémon de um time</span><select value={selectedTeam} onChange={e=>{
+        setSelectedTeam(e.target.value);
+        const entry=Object.values(run.teams).flat().find(p=>p.uid===e.target.value);
+        if(entry){setSide('left',combatant(entry.id,entry.level,entry.moves));setPick({side:'left',i:0});}
+      }}><option value="">Atacante manual</option>{run.order.flatMap(r=>run.teams[r].map(e=><option key={e.uid} value={e.uid}>{r} · {index.pokemon.get(e.id)?.name??e.id}</option>))}</select></label>
+      <label className="field"><span>Luta predefinida</span><select value={enemy} onChange={e=>{
+        const id=e.target.value;setEnemy(id);
+        const f=data.battles.find(b=>b.id===id)?.party[0];chooseFighter(f,f?'0':'');
+      }}><option value="">Defensor manual</option>{data.battles.map(b=><option key={b.id} value={b.id}>{b.region} · {b.name}{b.gym?'':` · ${b.detail}`}</option>)}</select></label>
+      {!!encounter?.party.length&&<label className="field"><span>Adversário da luta</span><select value={enemyIndex} onChange={e=>chooseFighter(encounter.party[+e.target.value],e.target.value)}><option value="">Escolher</option>{encounter.party.map((f,i)=><option key={i} value={i}>{f.name} · nv. {f.level}</option>)}</select></label>}
+    </div>
+    {encounter?.note&&<p className="warning">{encounter.note}</p>}
+    <div className="calc-board">
+      {sides.map(side=>{
+        const p=species(side);
+        const learnIds=new Set(p.learn.map(m=>m.id));
+        const chosenIds=new Set(combatants[side].moves.map(m=>m.id));
+        const options=data.moves.filter(m=>chosenIds.has(m.id)||damaging(m)&&(allMoves||learnIds.has(m.id)));
+        return <div className={`calc-move-box ${side}`} key={side}>
+          <div className="calc-move-head"><Sprite pokemon={p}/><h3>Golpes de {p.name}</h3></div>
+          {combatants[side].moves.map((slot,i)=>{
+            const o=outcomeFor(side,slot);
+            const active=pick.side===side&&pick.i===i;
+            const label=side==='left'&&i===0?'Golpe':`Golpe ${i+1} — ${labelFor(side)}`;
+            return <div className={`calc-move-row ${active?'active':''}`} key={i}>
+              <span className="slot-number">{i+1}</span>
+              <select aria-label={label} value={slot.id} onChange={e=>changeSlot(side,i,{id:+e.target.value})}><option value={0}>Selecionar golpe</option>{options.map(m=><option key={m.id} value={m.id}>{m.name} · {m.power||'variável'}</option>)}</select>
+              <button className="move-result" aria-pressed={active} onClick={()=>setPick({side,i})}>{o.result?`${pct(100*o.result.min/o.result.defHp)}–${pct(100*o.result.max/o.result.defHp)}`:slot.id?'Detalhes':'—'}</button>
+            </div>;
+          })}
+        </div>;
+      })}
+    </div>
+    <div className="calc-outcome damage-result" aria-live="polite">
+      <div>
+        <p className="eyebrow">{species(pick.side).name} → {species(other(pick.side)).name}</p>
+        {outcome.result?<><strong>{selectedMove?.name} · {outcome.result.min}–{outcome.result.max} HP</strong>
+          <p>{pct(100*outcome.result.min/outcome.result.defHp)}–{pct(100*outcome.result.max/outcome.result.defHp)} do HP máximo · {pct(outcome.result.ohko)} OHKO · {pct(outcome.result.two)} em até dois acertos</p>
+          <progress aria-label="Dano máximo em porcentagem do HP atual" value={Math.min(outcome.result.max,outcome.result.hp)} max={outcome.result.hp}/>
+          {outcome.result.notes.map(note=><p className="warning" key={note}>{note}</p>)}
+        </>:<p>{outcome.message}</p>}
+      </div>
+      <label className="field"><span>Potência efetiva do golpe selecionado</span><input type="number" min="1" max="500" disabled={!selectedSlot.id} value={selectedSlot.power??''} placeholder="Potência da base" onChange={e=>changeSlot(pick.side,pick.i,{...selectedSlot,power:e.target.value?number(e.target.value,1,500):undefined})}/></label>
+    </div>
+    <div className="calc-field">
+      <strong>Campo</strong>
+      <label className="field"><span>Clima</span><select value={conditions.weather} onChange={e=>setConditions({...conditions,weather:e.target.value})}><option value="none">Sem clima</option><option value="sun">Sol</option><option value="rain">Chuva</option><option value="sand">Areia</option></select></label>
+      <label className="check"><input type="checkbox" checked={allMoves} onChange={e=>setAllMoves(e.target.checked)}/>Todos os golpes da base</label>
+      {([['critical','Golpe crítico'],['spread','Múltiplos alvos']] as const).map(([key,label])=><label className="check" key={key}><input type="checkbox" checked={conditions[key]} onChange={e=>setConditions({...conditions,[key]:e.target.checked})}/>{label}</label>)}
+    </div>
+    <div className="settings-grid">
+      {sides.map(side=><BuildEditor key={side} side={side} pokemon={species(side)} value={combatants[side]}
+        choose={id=>{
+          if(side==='left')setSelectedTeam('');else setEnemyIndex('');
+          setSide(side,combatant(id,combatants[side].build.level));
+        }}
+        update={value=>setSide(side,value)} catalog={data}/>)}
+    </div>
+    <p className="subtext calc-note">As estimativas pressupõem que o golpe acerte. Os IVs, EVs, nature e efeitos de campo das predefinições são editáveis.</p>
+  </section>;
+}

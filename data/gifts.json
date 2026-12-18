@@ -1,0 +1,504 @@
+{
+  "1": [
+    {
+      "region": "Kanto",
+      "area": "Pallet Town",
+      "place": "Escolha de inicial em Pallet Town",
+      "method": "Presente",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "4": [
+    {
+      "region": "Kanto",
+      "area": "Pallet Town",
+      "place": "Escolha de inicial em Pallet Town",
+      "method": "Presente",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "7": [
+    {
+      "region": "Kanto",
+      "area": "Pallet Town",
+      "place": "Escolha de inicial em Pallet Town",
+      "method": "Presente",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "133": [
+    {
+      "region": "Kanto",
+      "area": "Celadon City",
+      "place": "Mansão de Celadon",
+      "method": "Presente",
+      "min": 25,
+      "max": 25,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    },
+    {
+      "region": "Johto",
+      "area": "Ecruteak City",
+      "place": "Presente de Bill em Goldenrod após Ecruteak",
+      "method": "Presente",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "137": [
+    {
+      "region": "Kanto",
+      "area": "Celadon City",
+      "place": "Prêmio do Game Corner",
+      "method": "Prêmio",
+      "min": null,
+      "max": null,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "138": [
+    {
+      "region": "Kanto",
+      "area": "Cinnabar Island",
+      "place": "Fóssil do Mt. Moon, reviver em Cinnabar",
+      "method": "Fóssil",
+      "min": null,
+      "max": null,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "140": [
+    {
+      "region": "Kanto",
+      "area": "Cinnabar Island",
+      "place": "Fóssil do Mt. Moon, reviver em Cinnabar",
+      "method": "Fóssil",
+      "min": null,
+      "max": null,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "129": [
+    {
+      "region": "Kanto",
+      "area": "Route 4",
+      "place": "Vendedor no Centro Pokémon antes de Mt. Moon",
+      "method": "Vendedor",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "152": [
+    {
+      "region": "Johto",
+      "area": "New Bark Town",
+      "place": "Escolha de inicial em New Bark Town",
+      "method": "Presente",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "155": [
+    {
+      "region": "Johto",
+      "area": "New Bark Town",
+      "place": "Escolha de inicial em New Bark Town",
+      "method": "Presente",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "158": [
+    {
+      "region": "Johto",
+      "area": "New Bark Town",
+      "place": "Escolha de inicial em New Bark Town",
+      "method": "Presente",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "175": [
+    {
+      "region": "Johto",
+      "area": "Azalea Town",
+      "place": "Ovo da história após Falkner",
+      "method": "Ovo presente",
+      "min": 1,
+      "max": 1,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "185": [
+    {
+      "region": "Johto",
+      "area": "Route 36",
+      "place": "Sudowoodo após Whitney com SquirtBottle",
+      "method": "Estático",
+      "min": 20,
+      "max": 20,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "252": [
+    {
+      "region": "Hoenn",
+      "area": "Route 101",
+      "place": "Escolha de inicial na Route 101",
+      "method": "Presente",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "255": [
+    {
+      "region": "Hoenn",
+      "area": "Route 101",
+      "place": "Escolha de inicial na Route 101",
+      "method": "Presente",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "258": [
+    {
+      "region": "Hoenn",
+      "area": "Route 101",
+      "place": "Escolha de inicial na Route 101",
+      "method": "Presente",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "351": [
+    {
+      "region": "Hoenn",
+      "area": "Route 119",
+      "place": "Weather Institute",
+      "method": "Presente",
+      "min": null,
+      "max": null,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "345": [
+    {
+      "region": "Hoenn",
+      "area": "Route 111",
+      "place": "Fóssil da Mirage Tower, reviver em Rustboro",
+      "method": "Fóssil",
+      "min": null,
+      "max": null,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "347": [
+    {
+      "region": "Hoenn",
+      "area": "Route 111",
+      "place": "Fóssil da Mirage Tower, reviver em Rustboro",
+      "method": "Fóssil",
+      "min": null,
+      "max": null,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "387": [
+    {
+      "region": "Sinnoh",
+      "area": "Route 201",
+      "place": "Escolha de inicial na Route 201",
+      "method": "Presente",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "390": [
+    {
+      "region": "Sinnoh",
+      "area": "Route 201",
+      "place": "Escolha de inicial na Route 201",
+      "method": "Presente",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "393": [
+    {
+      "region": "Sinnoh",
+      "area": "Route 201",
+      "place": "Escolha de inicial na Route 201",
+      "method": "Presente",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "447": [
+    {
+      "region": "Sinnoh",
+      "area": "Iron Island",
+      "place": "Ovo de Riley",
+      "method": "Ovo presente",
+      "min": 1,
+      "max": 1,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "451": [
+    {
+      "region": "Sinnoh",
+      "area": "Great Marsh",
+      "place": "Encontro rotativo no Great Marsh",
+      "method": "Safari rotativo",
+      "min": null,
+      "max": null,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "408": [
+    {
+      "region": "Sinnoh",
+      "area": "Oreburgh Mine",
+      "place": "Fóssil via Rock Smash, reviver em Oreburgh",
+      "method": "Fóssil",
+      "min": null,
+      "max": null,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "410": [
+    {
+      "region": "Sinnoh",
+      "area": "Oreburgh Mine",
+      "place": "Fóssil via Rock Smash, reviver em Oreburgh",
+      "method": "Fóssil",
+      "min": null,
+      "max": null,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "495": [
+    {
+      "region": "Unova",
+      "area": "Route 1",
+      "place": "Escolha de inicial em Nuvema",
+      "method": "Presente",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "498": [
+    {
+      "region": "Unova",
+      "area": "Route 1",
+      "place": "Escolha de inicial em Nuvema",
+      "method": "Presente",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "501": [
+    {
+      "region": "Unova",
+      "area": "Route 1",
+      "place": "Escolha de inicial em Nuvema",
+      "method": "Presente",
+      "min": 5,
+      "max": 5,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "511": [
+    {
+      "region": "Unova",
+      "area": "Striaton City",
+      "place": "Presente do Dreamyard conforme o inicial",
+      "method": "Presente",
+      "min": 10,
+      "max": 10,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "513": [
+    {
+      "region": "Unova",
+      "area": "Striaton City",
+      "place": "Presente do Dreamyard conforme o inicial",
+      "method": "Presente",
+      "min": 10,
+      "max": 10,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "515": [
+    {
+      "region": "Unova",
+      "area": "Striaton City",
+      "place": "Presente do Dreamyard conforme o inicial",
+      "method": "Presente",
+      "min": 10,
+      "max": 10,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "564": [
+    {
+      "region": "Unova",
+      "area": "Relic Castle",
+      "place": "Fóssil do Relic Castle, reviver em Nacrene",
+      "method": "Fóssil",
+      "min": null,
+      "max": null,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "566": [
+    {
+      "region": "Unova",
+      "area": "Relic Castle",
+      "place": "Fóssil do Relic Castle, reviver em Nacrene",
+      "method": "Fóssil",
+      "min": null,
+      "max": null,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ],
+  "636": [
+    {
+      "region": "Unova",
+      "area": "Route 18",
+      "place": "Ovo no abrigo da Route 18",
+      "method": "Ovo presente",
+      "min": 1,
+      "max": 1,
+      "season": "Any",
+      "rarity": [],
+      "horde": false,
+      "lure": false
+    }
+  ]
+}
