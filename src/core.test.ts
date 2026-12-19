@@ -55,6 +55,19 @@ describe('lutas de campanha',()=>{
     expect(giratina?.party[0]?.name).toBe('Giratina (Origin Form)');
     expect(catalog.battles.find(battle=>battle.id==='viridian-forest-sammy')?.party[0]).toMatchObject({name:'Weedle',level:9});
   });
+  it('mantém os adversários da primeira Liga de Johto separados dos de Kanto',()=>{
+    const ace=(id:string)=>Math.max(...(catalog.battles.find(battle=>battle.id===id)?.party.map(fighter=>fighter.level)??[]));
+    expect(['koga','bruno','lance'].map(name=>ace(`league-johto-${name}`))).toEqual([49,49,51]);
+    expect(ace('league-kanto-lance')).toBe(56);
+    const wally=catalog.battles.find(battle=>battle.id==='wally-3');
+    expect(wally?.phase).toBe('postgame');
+    expect(wally?.party.map(fighter=>fighter.level)).toEqual([53,53,53,54,54,55]);
+  });
+  it('mantém as duas equipes conhecidas por andar da Silph Co. com a ressalva do guarda',()=>{
+    const cardKey=catalog.battles.filter(battle=>battle.group==='silph-card-key-rocket');
+    expect(cardKey.map(battle=>battle.party.map(fighter=>`${fighter.name} ${fighter.level}`))).toEqual([['Hypno 33'],['Arbok 33']]);
+    expect(cardKey.every(battle=>battle.variantBy==='trainer'&&battle.note?.includes('passagem'))).toBe(true);
+  });
 });
 
 describe('slots e cobertura defensiva',()=>{

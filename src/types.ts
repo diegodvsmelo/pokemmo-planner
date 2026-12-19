@@ -12,7 +12,7 @@ export type HeldItem = {id:number; name:string; category:'Equipamento'|'Berry'|'
 export type Fighter = {name:string; level:number; moves:string[]; ability?:string|null; item?:string|null};
 export type Battle = {
   id:string; name:string; region:Region; gym:number|null; detail:string; party:Fighter[]; source:string; note?:string;
-  kind?:'rival'|'required'|'boss'|'gym-trainer'; group?:string; variant?:string; variantBy?:'route'; phase?:'optional'|'postgame';
+  kind?:'rival'|'required'|'boss'|'gym-trainer'; group?:string; variant?:string; variantBy?:'route'|'trainer'; phase?:'optional'|'postgame';
   gymTrainer?:number; passage?:'required'|'choice'|'avoidable'; league?:'elite-four'|'champion';
 };
 export type Catalog = {schema:1; version:string; checkedAt:string; pokemon:Pokemon[]; moves:Move[]; battles:Battle[]; heldItems?:HeldItem[]; battlesReviewedOn?:string};

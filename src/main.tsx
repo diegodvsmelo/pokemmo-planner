@@ -380,10 +380,12 @@ function BattleCard({battles,data,onCalc}:{battles:Battle[];data:Catalog;onCalc:
     battle.kind==='rival'?'Rival':battle.kind==='gym-trainer'?`Treinador · Ginásio ${battle.gymTrainer}`:battle.kind==='required'?'NPC obrigatório':'Luta da história';
   const passage=battle.kind!=='gym-trainer'?'':battle.passage==='required'?'Obrigatório':battle.passage==='choice'?'Uma das rotas':
     battle.passage==='avoidable'?'Evitável':'Obrigatoriedade a confirmar';
+  const variantLabel=striaton?'Líder de Striaton':battle.variantBy==='route'?'Ordem da campanha':battle.variantBy==='trainer'?'Equipe documentada no andar':
+    battle.variant?'Inicial do jogador':'Variante da luta';
   return <article className="panel battle-card" aria-label={name}>
     <p className="eyebrow">{kind}{battle.phase==='optional'?' · Opcional':battle.phase==='postgame'?' · Pós-Liga':''}</p><h3>{name}</h3><p>{battle.detail}</p>
     {passage&&<p className="subtext">{passage}</p>}
-    {battles.length>1&&<Field label={striaton?'Líder de Striaton':battle.variantBy==='route'?'Ordem da campanha':battle.variant?'Inicial do jogador':'Variante da luta'}><select value={battle.id} onChange={e=>setSelected(e.target.value)}>
+    {battles.length>1&&<Field label={variantLabel}><select value={battle.id} onChange={e=>setSelected(e.target.value)}>
       {battles.map(b=><option key={b.id} value={b.id}>{b.variant??b.name}</option>)}
     </select></Field>}
     {battle.party.length>0&&<ul className="fighters">{battle.party.map((f,i)=>{

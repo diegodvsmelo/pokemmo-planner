@@ -2291,7 +2291,7 @@
     "party": [
       {
         "name": "Feraligatr",
-        "level": 39,
+        "level": 46,
         "moves": [
           "Surf",
           "Earthquake",
@@ -2300,6 +2300,18 @@
         ],
         "ability": "Torrent",
         "item": "Mystic Water"
+      },
+      {
+        "name": "Weavile",
+        "level": 44,
+        "moves": [
+          "Night Slash",
+          "Ice Punch",
+          "Brick Break",
+          "Swords Dance"
+        ],
+        "ability": "Pressure",
+        "item": "Expert Belt"
       },
       {
         "name": "Golbat",
@@ -2350,11 +2362,11 @@
         "item": "Sitrus Berry"
       }
     ],
-    "source": "https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/",
+    "source": "https://pokemmo.shoutwiki.com/wiki/Victory_Road_(Johto)#Trainers",
     "kind": "rival",
     "group": "silver-5",
     "variant": "Cyndaquil",
-    "note": "A ficha publicada diverge das outras variantes: registra Feraligatr no nível 39 e cinco Pokémon. Essa composição precisa de nova confirmação."
+    "note": "A wiki registra Feraligatr no nível 46 e Weavile no 44, mas troca os rótulos de Cyndaquil e Totodile nesta luta. O vínculo com o inicial segue as fichas das lutas anteriores de Silver e o guia X-Ray."
   },
   {
     "id": "silver-5-totodile",
@@ -3300,7 +3312,7 @@
           "Growl",
           "Hypnosis"
         ],
-        "ability": "Limber",
+        "ability": null,
         "item": "Oran Berry"
       },
       {
@@ -3317,7 +3329,8 @@
       }
     ],
     "source": "https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/",
-    "kind": "rival"
+    "kind": "rival",
+    "note": "O guia X-Ray registra Limber para Ralts e a ficha da wiki registra Trace. A habilidade ainda precisa de confirmação no jogo."
   },
   {
     "id": "wally-2",
@@ -3408,8 +3421,81 @@
     "region": "Hoenn",
     "gym": null,
     "detail": "Victory Road · Revanche com seis Pokémon",
-    "party": [],
-    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "party": [
+      {
+        "name": "Magnezone",
+        "level": 53,
+        "moves": [
+          "Thunderbolt",
+          "Flash Cannon",
+          "Light Screen",
+          "Reflect"
+        ],
+        "ability": "Sturdy",
+        "item": "Light Clay"
+      },
+      {
+        "name": "Azumarill",
+        "level": 53,
+        "moves": [
+          "Aqua Jet",
+          "Double-Edge",
+          "Waterfall",
+          "Brick Break"
+        ],
+        "ability": "Huge Power",
+        "item": "Water Gem"
+      },
+      {
+        "name": "Delcatty",
+        "level": 53,
+        "moves": [
+          "Ice Beam",
+          "Return",
+          "Thunderbolt",
+          "Heal Bell"
+        ],
+        "ability": "Cute Charm",
+        "item": "Focus Sash"
+      },
+      {
+        "name": "Altaria",
+        "level": 54,
+        "moves": [
+          "Dragon Claw",
+          "Earthquake",
+          "Flamethrower",
+          "Roost"
+        ],
+        "ability": "Natural Cure",
+        "item": "Leftovers"
+      },
+      {
+        "name": "Roserade",
+        "level": 54,
+        "moves": [
+          "Giga Drain",
+          "Stun Spore",
+          "Sludge Bomb",
+          "Shadow Ball"
+        ],
+        "ability": "Natural Cure",
+        "item": "Black Sludge"
+      },
+      {
+        "name": "Gallade",
+        "level": 55,
+        "moves": [
+          "Psycho Cut",
+          "Leaf Blade",
+          "Close Combat",
+          "Bulk Up"
+        ],
+        "ability": "Steadfast",
+        "item": "Sitrus Berry"
+      }
+    ],
+    "source": "https://pokemmo.shoutwiki.com/wiki/Wally#Second_battle.5B1.5D",
     "kind": "rival",
     "phase": "postgame"
   },
@@ -7061,9 +7147,57 @@
     "region": "Kanto",
     "gym": null,
     "detail": "Mt. Moon · Túnel que leva aos fósseis",
-    "party": [],
-    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
-    "kind": "required"
+    "party": [
+      {
+        "name": "Sandshrew",
+        "level": 13,
+        "moves": [],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Rattata",
+        "level": 13,
+        "moves": [],
+        "ability": null,
+        "item": null
+      }
+    ],
+    "source": "https://pokemmo.shoutwiki.com/wiki/Mt._Moon#B2F",
+    "kind": "required",
+    "group": "mt-moon-rocket",
+    "variant": "Sandshrew + Rattata",
+    "variantBy": "trainer",
+    "note": "A wiki registra dois capangas de nível 13 no B2F. A equipe do guarda no caminho até os fósseis ainda precisa ser vinculada à posição."
+  },
+  {
+    "id": "mt-moon-rocket-team-2",
+    "name": "Capanga da Team Rocket",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Mt. Moon · Túnel que leva aos fósseis",
+    "party": [
+      {
+        "name": "Zubat",
+        "level": 13,
+        "moves": [],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Rattata",
+        "level": 13,
+        "moves": [],
+        "ability": null,
+        "item": null
+      }
+    ],
+    "source": "https://pokemmo.shoutwiki.com/wiki/Mt._Moon#B2F",
+    "kind": "required",
+    "group": "mt-moon-rocket",
+    "variant": "Zubat + Rattata",
+    "variantBy": "trainer",
+    "note": "A wiki registra dois capangas de nível 13 no B2F. A equipe do guarda no caminho até os fósseis ainda precisa ser vinculada à posição."
   },
   {
     "id": "mt-moon-fossils",
@@ -7071,8 +7205,30 @@
     "region": "Kanto",
     "gym": null,
     "detail": "Mt. Moon · Escolha do fóssil",
-    "party": [],
-    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "party": [
+      {
+        "name": "Voltorb",
+        "level": 12,
+        "moves": [],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Grimer",
+        "level": 12,
+        "moves": [],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Koffing",
+        "level": 12,
+        "moves": [],
+        "ability": null,
+        "item": null
+      }
+    ],
+    "source": "https://pokemmo.shoutwiki.com/wiki/Mt._Moon#B2F",
     "kind": "required"
   },
   {
@@ -7480,9 +7636,43 @@
     "region": "Kanto",
     "gym": null,
     "detail": "Silph Co. · 5F, passagem para o Card Key",
-    "party": [],
-    "source": "https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/",
-    "kind": "required"
+    "party": [
+      {
+        "name": "Hypno",
+        "level": 33,
+        "moves": [],
+        "ability": null,
+        "item": null
+      }
+    ],
+    "source": "https://pokemmo.shoutwiki.com/wiki/Silph_Co.#5F_2",
+    "kind": "required",
+    "group": "silph-card-key-rocket",
+    "variant": "Hypno",
+    "variantBy": "trainer",
+    "note": "A wiki registra estas duas equipes neste andar. A ficha ainda não identifica qual capanga guarda a passagem indicada."
+  },
+  {
+    "id": "silph-card-key-rocket-team-2",
+    "name": "Capanga da Team Rocket",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Silph Co. · 5F, passagem para o Card Key",
+    "party": [
+      {
+        "name": "Arbok",
+        "level": 33,
+        "moves": [],
+        "ability": null,
+        "item": null
+      }
+    ],
+    "source": "https://pokemmo.shoutwiki.com/wiki/Silph_Co.#5F_2",
+    "kind": "required",
+    "group": "silph-card-key-rocket",
+    "variant": "Arbok",
+    "variantBy": "trainer",
+    "note": "A wiki registra estas duas equipes neste andar. A ficha ainda não identifica qual capanga guarda a passagem indicada."
   },
   {
     "id": "silph-door-rocket",
@@ -7490,9 +7680,85 @@
     "region": "Kanto",
     "gym": null,
     "detail": "Silph Co. · 11F, porta da sala do presidente",
-    "party": [],
-    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
-    "kind": "required"
+    "party": [
+      {
+        "name": "Rattata",
+        "level": 25,
+        "moves": [],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Rattata",
+        "level": 25,
+        "moves": [],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Rattata",
+        "level": 25,
+        "moves": [],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Ekans",
+        "level": 25,
+        "moves": [],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Zubat",
+        "level": 25,
+        "moves": [],
+        "ability": null,
+        "item": null
+      }
+    ],
+    "source": "https://pokemmo.shoutwiki.com/wiki/Silph_Co.#11F_2",
+    "kind": "required",
+    "group": "silph-door-rocket",
+    "variant": "Rattata + Ekans + Zubat",
+    "variantBy": "trainer",
+    "note": "A wiki registra estas duas equipes neste andar. A ficha ainda não identifica qual capanga guarda a passagem indicada."
+  },
+  {
+    "id": "silph-door-rocket-team-2",
+    "name": "Capanga da Team Rocket",
+    "region": "Kanto",
+    "gym": null,
+    "detail": "Silph Co. · 11F, porta da sala do presidente",
+    "party": [
+      {
+        "name": "Drowzee",
+        "level": 32,
+        "moves": [],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Cubone",
+        "level": 32,
+        "moves": [],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Marowak",
+        "level": 32,
+        "moves": [],
+        "ability": null,
+        "item": null
+      }
+    ],
+    "source": "https://pokemmo.shoutwiki.com/wiki/Silph_Co.#11F_2",
+    "kind": "required",
+    "group": "silph-door-rocket",
+    "variant": "Drowzee + Cubone + Marowak",
+    "variantBy": "trainer",
+    "note": "A wiki registra estas duas equipes neste andar. A ficha ainda não identifica qual capanga guarda a passagem indicada."
   },
   {
     "id": "sprout-tower-elder",
@@ -8061,12 +8327,27 @@
   },
   {
     "id": "dragons-den-entrance",
-    "name": "Treinador da entrada",
+    "name": "Ace Trainer Kobe",
     "region": "Johto",
     "gym": null,
     "detail": "Dragon’s Den · Acesso ao santuário após Clair",
-    "party": [],
-    "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+    "party": [
+      {
+        "name": "Dragonair",
+        "level": 41,
+        "moves": [],
+        "ability": null,
+        "item": null
+      },
+      {
+        "name": "Ampharos",
+        "level": 41,
+        "moves": [],
+        "ability": null,
+        "item": null
+      }
+    ],
+    "source": "https://pokemmo.shoutwiki.com/wiki/Dragon's_Den#Trainers",
     "kind": "required"
   },
   {
@@ -11115,8 +11396,69 @@
     "region": "Johto",
     "gym": null,
     "detail": "Liga Pokémon · Combate 2 do Alto Mando",
-    "party": [],
-    "source": "https://pokemmo.wiki/guides/pokemmo-johto-walkthrough",
+    "party": [
+      {
+        "name": "Crobat",
+        "level": 49,
+        "moves": [
+          "Acrobatics",
+          "Heat Wave",
+          "Giga Drain",
+          "U-turn"
+        ],
+        "ability": "Inner Focus",
+        "item": "Flying Gem"
+      },
+      {
+        "name": "Venomoth",
+        "level": 47,
+        "moves": [
+          "Bug Buzz",
+          "Quiver Dance",
+          "Sleep Powder",
+          "Roost"
+        ],
+        "ability": "Tinted Lens",
+        "item": "Silver Powder"
+      },
+      {
+        "name": "Ariados",
+        "level": 47,
+        "moves": [
+          "Megahorn",
+          "Poison Jab",
+          "Toxic Spikes",
+          "Shadow Sneak"
+        ],
+        "ability": "Swarm",
+        "item": "Focus Sash"
+      },
+      {
+        "name": "Muk",
+        "level": 47,
+        "moves": [
+          "Gunk Shot",
+          "Drain Punch",
+          "Rest",
+          "Toxic"
+        ],
+        "ability": "Stench",
+        "item": "Chesto Berry"
+      },
+      {
+        "name": "Forretress",
+        "level": 47,
+        "moves": [
+          "Stealth Rock",
+          "Spikes",
+          "Gyro Ball",
+          "Explosion"
+        ],
+        "ability": "Sturdy",
+        "item": "Custap Berry"
+      }
+    ],
+    "source": "https://pokemmo.shoutwiki.com/wiki/Koga_(Johto)#First_Battle",
     "league": "elite-four"
   },
   {
@@ -11125,8 +11467,69 @@
     "region": "Johto",
     "gym": null,
     "detail": "Liga Pokémon · Combate 3 do Alto Mando",
-    "party": [],
-    "source": "https://pokemmo.wiki/guides/pokemmo-johto-walkthrough",
+    "party": [
+      {
+        "name": "Machamp",
+        "level": 49,
+        "moves": [
+          "Dynamic Punch",
+          "Earthquake",
+          "Stone Edge",
+          "Mach Punch"
+        ],
+        "ability": "No Guard",
+        "item": "Assault Gear"
+      },
+      {
+        "name": "Hitmonlee",
+        "level": 47,
+        "moves": [
+          "High Jump Kick",
+          "Stone Edge",
+          "Double-Edge",
+          "Sucker Punch"
+        ],
+        "ability": "Reckless",
+        "item": "Muscle Band"
+      },
+      {
+        "name": "Hitmonchan",
+        "level": 47,
+        "moves": [
+          "Drain Punch",
+          "Ice Punch",
+          "Fake Out",
+          "Mach Punch"
+        ],
+        "ability": "Iron Fist",
+        "item": "Expert Belt"
+      },
+      {
+        "name": "Hitmontop",
+        "level": 47,
+        "moves": [
+          "Close Combat",
+          "Rock Slide",
+          "Sucker Punch",
+          "Toxic"
+        ],
+        "ability": "Intimidate",
+        "item": "Sitrus Berry"
+      },
+      {
+        "name": "Steelix",
+        "level": 47,
+        "moves": [
+          "Earthquake",
+          "Gyro Ball",
+          "Stealth Rock",
+          "Explosion"
+        ],
+        "ability": "Sturdy",
+        "item": "Normal Gem"
+      }
+    ],
+    "source": "https://pokemmo.shoutwiki.com/wiki/Bruno_(Johto)#First_Battle",
     "league": "elite-four"
   },
   {
@@ -11201,8 +11604,81 @@
     "region": "Johto",
     "gym": null,
     "detail": "Liga Pokémon · Primeira luta contra o campeão",
-    "party": [],
-    "source": "https://pokemmo.wiki/guides/pokemmo-johto-walkthrough",
+    "party": [
+      {
+        "name": "Dragonite",
+        "level": 51,
+        "moves": [
+          "Dragon Claw",
+          "Fire Punch",
+          "Extreme Speed",
+          "Draco Meteor"
+        ],
+        "ability": "Inner Focus",
+        "item": "Dragon Gem"
+      },
+      {
+        "name": "Kingdra",
+        "level": 49,
+        "moves": [
+          "Dragon Pulse",
+          "Surf",
+          "Agility",
+          "Ice Beam"
+        ],
+        "ability": "Sniper",
+        "item": "Sitrus Berry"
+      },
+      {
+        "name": "Tyranitar",
+        "level": 49,
+        "moves": [
+          "Crunch",
+          "Stone Edge",
+          "Dragon Tail",
+          "Earthquake"
+        ],
+        "ability": "Sand Stream",
+        "item": "Muscle Band"
+      },
+      {
+        "name": "Gyarados",
+        "level": 49,
+        "moves": [
+          "Waterfall",
+          "Power Whip",
+          "Fire Blast",
+          "Outrage"
+        ],
+        "ability": "Intimidate",
+        "item": "Lum Berry"
+      },
+      {
+        "name": "Ampharos",
+        "level": 49,
+        "moves": [
+          "Discharge",
+          "Dragon Pulse",
+          "Focus Blast",
+          "Cotton Guard"
+        ],
+        "ability": "Static",
+        "item": "Magnet"
+      },
+      {
+        "name": "Aerodactyl",
+        "level": 49,
+        "moves": [
+          "Rock Slide",
+          "Earthquake",
+          "Double-Edge",
+          "Stealth Rock"
+        ],
+        "ability": "Rock Head",
+        "item": "Focus Sash"
+      }
+    ],
+    "source": "https://pokemmo.shoutwiki.com/wiki/Lance_(Johto)#First_Battle",
     "league": "champion"
   },
   {

@@ -19,7 +19,7 @@ As fichas de primeira luta reúnem equipes e percursos documentados para as cinc
 - [Guia de progressão no fórum do PokeMMO](https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/)
 - [Rotas de campanha nas cinco regiões, guia de syhR](https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/)
 - [Guia da campanha de Unova no fórum do PokeMMO](https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/)
-- [PokeMMO Wiki, treinadores, ginásios e equipes da primeira luta](https://pokemmo.shoutwiki.com/wiki/Main_Page)
+- [PokeMMO Wiki, treinadores, ginásios e equipes da primeira luta](https://pokemmo.shoutwiki.com/wiki/PokeMMO_Wiki:Main_page)
 - [Changelog de 16 de dezembro de 2026](https://forums.pokemmo.com/index.php?/topic/202235-changelog-december-16th-2026/)
 - [Changelog de encontros de 2026](https://forums.pokemmo.com/index.php?/topic/199536-changelog-shiny-wars-2026/)
 - [PokeMMO Wiki, itens equipáveis](https://pokemmo.shoutwiki.com/wiki/Hold_Items)

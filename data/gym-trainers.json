@@ -1684,51 +1684,51 @@
     },
     {
       "id": "gym-trainer-blackthorn-1",
-      "name": "Treinador do ginásio 1",
+      "name": "Ace Trainer Paulo",
       "region": "Johto",
       "gym": null,
-      "detail": "Blackthorn Gym · Primeira plataforma móvel, treinador no caminho à direita",
+      "detail": "Blackthorn Gym",
       "party": [],
-      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "source": "https://pokemmo.shoutwiki.com/wiki/Blackthorn_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 8,
-      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+      "note": "4 Pokémon no nível 38. O roteiro documenta quatro lutas até Clair. A relação entre o percurso e os nomes da wiki ainda está a confirmar."
     },
     {
       "id": "gym-trainer-blackthorn-2",
-      "name": "Treinador do ginásio 2",
+      "name": "Ace Trainer Lola",
       "region": "Johto",
       "gym": null,
-      "detail": "Blackthorn Gym · Após os botões da plataforma móvel · Treinador 1",
+      "detail": "Blackthorn Gym",
       "party": [],
-      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "source": "https://pokemmo.shoutwiki.com/wiki/Blackthorn_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 8,
-      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+      "note": "2 Pokémon no nível 40. O roteiro documenta quatro lutas até Clair. A relação entre o percurso e os nomes da wiki ainda está a confirmar."
     },
     {
       "id": "gym-trainer-blackthorn-3",
-      "name": "Treinador do ginásio 3",
+      "name": "Ace Trainer Cody",
       "region": "Johto",
       "gym": null,
-      "detail": "Blackthorn Gym · Após os botões da plataforma móvel · Treinador 2",
+      "detail": "Blackthorn Gym",
       "party": [],
-      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "source": "https://pokemmo.shoutwiki.com/wiki/Blackthorn_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 8,
-      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+      "note": "2 Pokémon no nível 40. O roteiro documenta quatro lutas até Clair. A relação entre o percurso e os nomes da wiki ainda está a confirmar."
     },
     {
       "id": "gym-trainer-blackthorn-4",
-      "name": "Treinador do ginásio 4",
+      "name": "Ace Trainer Fran",
       "region": "Johto",
       "gym": null,
-      "detail": "Blackthorn Gym · Após os botões da plataforma móvel · Treinador 3",
+      "detail": "Blackthorn Gym",
       "party": [],
-      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "source": "https://pokemmo.shoutwiki.com/wiki/Blackthorn_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 8,
-      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+      "note": "2 Pokémon no nível 40. O roteiro documenta quatro lutas até Clair. A relação entre o percurso e os nomes da wiki ainda está a confirmar."
     },
     {
       "id": "gym-trainer-rustboro-1",
@@ -4230,39 +4230,39 @@
     },
     {
       "id": "gym-trainer-driftveil-1",
-      "name": "Treinador do ginásio 1",
+      "name": "Worker Felix",
       "region": "Unova",
       "gym": null,
-      "detail": "Driftveil Gym · Primeiro andar subterrâneo, a leste do elevador",
+      "detail": "Driftveil Gym",
       "party": [],
-      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "source": "https://pokemmo.shoutwiki.com/wiki/Driftveil_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 5,
-      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+      "note": "2 Pokémon no nível 28. O caminho até Clay exige três dos cinco treinadores. A wiki não vincula os treinadores aos passos do trajeto."
     },
     {
       "id": "gym-trainer-driftveil-2",
-      "name": "Treinador do ginásio 2",
+      "name": "Worker Sterling",
       "region": "Unova",
       "gym": null,
-      "detail": "Driftveil Gym · Segundo andar subterrâneo, lado oeste",
+      "detail": "Driftveil Gym",
       "party": [],
-      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "source": "https://pokemmo.shoutwiki.com/wiki/Driftveil_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 5,
-      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+      "note": "2 Pokémon no nível 28. O caminho até Clay exige três dos cinco treinadores. A wiki não vincula os treinadores aos passos do trajeto."
     },
     {
       "id": "gym-trainer-driftveil-3",
-      "name": "Treinador do ginásio 3",
+      "name": "Worker Don",
       "region": "Unova",
       "gym": null,
-      "detail": "Driftveil Gym · Plataforma no caminho ao último elevador",
+      "detail": "Driftveil Gym",
       "party": [],
-      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "source": "https://pokemmo.shoutwiki.com/wiki/Driftveil_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 5,
-      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+      "note": "1 Pokémon no nível 29. O caminho até Clay exige três dos cinco treinadores. A wiki não vincula os treinadores aos passos do trajeto."
     },
     {
       "id": "gym-trainer-mistralton-1",
@@ -4484,6 +4484,42 @@
       "kind": "gym-trainer",
       "gymTrainer": 8,
       "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    },
+    {
+      "id": "gym-trainer-blackthorn-5",
+      "name": "Ace Trainer Mike",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Blackthorn Gym",
+      "party": [],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Blackthorn_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "2 Pokémon no nível 40. O roteiro documenta quatro lutas até Clair. A relação entre o percurso e os nomes da wiki ainda está a confirmar."
+    },
+    {
+      "id": "gym-trainer-driftveil-4",
+      "name": "Clerk Isaac",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Driftveil Gym",
+      "party": [],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Driftveil_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "note": "3 Pokémon no nível 27. O caminho até Clay exige três dos cinco treinadores. A wiki não vincula os treinadores aos passos do trajeto."
+    },
+    {
+      "id": "gym-trainer-driftveil-5",
+      "name": "Clerk Katie",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Driftveil Gym",
+      "party": [],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Driftveil_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "note": "1 Pokémon no nível 29. O caminho até Clay exige três dos cinco treinadores. A wiki não vincula os treinadores aos passos do trajeto."
     }
   ]
 }
