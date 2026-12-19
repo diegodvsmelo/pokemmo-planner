@@ -23,12 +23,37 @@ describe('lutas de campanha',()=>{
     expect(battles.find(battle=>battle.id==='viridian-forest-sammy')?.kind).toBe('required');
     expect(battles.find(battle=>battle.id==='silph-card-key-rocket')?.detail).toContain('Silph Co.');
   });
-  it('mantém uma equipe por inicial nas lutas verificadas de Gary e Barry',()=>{
-    for(const [group,starters] of [['gary-1',['Bulbasaur','Charmander','Squirtle']],['barry-1',['Chimchar','Piplup','Turtwig']]] as const){
+  it('mantém as variantes por inicial nas lutas das cinco regiões',()=>{
+    for(const [group,starters] of [
+      ['gary-1',['Bulbasaur','Charmander','Squirtle']],['barry-1',['Chimchar','Piplup','Turtwig']],
+      ['silver-1',['Chikorita','Cyndaquil','Totodile']],['brendan-may-1',['Mudkip','Torchic','Treecko']],
+      ['bianca-1',['Oshawott','Snivy','Tepig']],['cheren-1',['Oshawott','Snivy','Tepig']],
+    ] as const){
       const variants=catalog.battles.filter(battle=>battle.group===group);
       expect(variants.map(battle=>battle.variant).sort()).toEqual(starters);
       expect(variants.every(battle=>battle.party.length===1&&battle.party[0].level===5)).toBe(true);
     }
+    expect(catalog.battles.filter(battle=>battle.group==='gary-8').every(battle=>battle.league==='champion'&&battle.party.length===6)).toBe(true);
+  });
+  it('mantém o cap do líder separado dos treinadores do ginásio e aplica a variante de Johto',()=>{
+    const mandatory=catalog.battles.filter(battle=>battle.region==='Unova'&&battle.gymTrainer===1);
+    expect(mandatory.map(battle=>[battle.name,battle.passage,battle.gym])).toEqual([
+      ['Waiter Maxwell','required',null],['Waiter Tia','required',null],
+    ]);
+    expect(capFor(catalog,'Unova',0)).toBe(12);
+    expect(capFor(catalog,'Johto',4,'chuck-0')).toBe(34);
+    expect(capFor(catalog,'Johto',4,'chuck-after-lake-of-rage')).toBe(37);
+  });
+  it('confere espécies e níveis das equipes carregáveis, incluindo formas e Nidoran',()=>{
+    const available=new Set(catalog.pokemon.map(pokemon=>pokemon.name));
+    for(const battle of catalog.battles)for(const fighter of battle.party){
+      expect(available.has(fighter.name),`${battle.id} · ${fighter.name}`).toBe(true);
+      expect(fighter.level).toBeGreaterThanOrEqual(1);
+      expect(fighter.level).toBeLessThanOrEqual(100);
+    }
+    const giratina=catalog.battles.find(battle=>battle.id==='giratina');
+    expect(giratina?.party[0]?.name).toBe('Giratina (Origin Form)');
+    expect(catalog.battles.find(battle=>battle.id==='viridian-forest-sammy')?.party[0]).toMatchObject({name:'Weedle',level:9});
   });
 });
 

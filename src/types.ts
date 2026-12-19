@@ -10,8 +10,12 @@ export type Pokemon = {id:number; base:number; family:number; name:string; types
 export type Move = {id:number; name:string; type:string; category:string; power:number; accuracy:number; priority:number; fixed:boolean; description?:string};
 export type HeldItem = {id:number; name:string; category:'Equipamento'|'Berry'|'Gem'; description:string};
 export type Fighter = {name:string; level:number; moves:string[]; ability?:string|null; item?:string|null};
-export type Battle = {id:string; name:string; region:Region; gym:number|null; detail:string; party:Fighter[]; source:string; note?:string; kind?:'rival'|'required'; group?:string; variant?:string; phase?:'optional'|'postgame'};
-export type Catalog = {schema:1; version:string; checkedAt:string; pokemon:Pokemon[]; moves:Move[]; battles:Battle[]; heldItems?:HeldItem[]};
+export type Battle = {
+  id:string; name:string; region:Region; gym:number|null; detail:string; party:Fighter[]; source:string; note?:string;
+  kind?:'rival'|'required'|'boss'|'gym-trainer'; group?:string; variant?:string; variantBy?:'route'; phase?:'optional'|'postgame';
+  gymTrainer?:number; passage?:'required'|'choice'|'avoidable'; league?:'elite-four'|'champion';
+};
+export type Catalog = {schema:1; version:string; checkedAt:string; pokemon:Pokemon[]; moves:Move[]; battles:Battle[]; heldItems?:HeldItem[]; battlesReviewedOn?:string};
 export type Entry = {uid:string; id:number; origin?:Region; level?:number; moves:number[]; position?:number; ability?:string; item?:string};
 export type Rules = {individual:boolean; max:number; wholeFamily:boolean; budget:boolean; total:number; unevolved:boolean; repeat:'allow'|'species'|'family'; outsideDex:boolean; transfer:boolean; market:boolean};
 export type Run = {schema:1; order:Region[]; rules:Rules; teams:Record<Region,Entry[]>; red:string[]; redBudget:number; redBudgetCustom?:boolean};

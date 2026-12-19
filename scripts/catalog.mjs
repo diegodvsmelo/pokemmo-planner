@@ -15,7 +15,8 @@ const read = async name => {
 await fs.mkdir(folder,{recursive:true});
 const battles = JSON.parse(await fs.readFile('data/battles.json','utf8'));
 const storyBattles = JSON.parse(await fs.readFile('data/story-battles.json','utf8'));
-battles.push(...storyBattles);
+const {checkedOn:battlesReviewedOn,battles:gymTrainers} = JSON.parse(await fs.readFile('data/gym-trainers.json','utf8'));
+battles.push(...storyBattles,...gymTrainers);
 const gifts = JSON.parse(await fs.readFile('data/gifts.json','utf8'));
 const moveEffects=JSON.parse(await fs.readFile('data/move-effects.json','utf8'));
 const [source,dexRows,moveRows,itemRows] = await Promise.all(['monster','dex','moves','item'].map(read));
@@ -86,7 +87,7 @@ const heldItems=Object.entries(heldEffects).flatMap(([name,description])=>{
   const category=item.category===2?'Berry':name.endsWith(' Gem')?'Gem':'Equipamento';
   return [{id:item.id,name:item.en_name,category,description}];
 }).sort((a,b)=>a.name.localeCompare(b.name));
-const payload={pokemon,moves,battles,heldItems};
+const payload={pokemon,moves,battles,heldItems,battlesReviewedOn};
 const version=createHash('sha256').update(JSON.stringify(payload)).digest('hex').slice(0,14);
 const checkedAt=new Date().toISOString();
 let upstream=null;

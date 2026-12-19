@@ -6,6 +6,8 @@ Planeje suas equipes para as campanhas de Kanto, Johto, Hoenn, Sinnoh e Unova e 
 
 Projeto comunitário sem vínculo com o PokeMMO.
 
+As fichas de primeira luta reúnem equipes e percursos documentados para as cinco campanhas. Cada ficha indica sua fonte e os dados a confirmar. A data de revisão em **Combates** acompanha a conferência das fontes de campanha. A atualização automática do catálogo de Pokémon, golpes e itens roda pelo GitHub Actions.
+
 ## Referências externas
 
 - [PokeMMO Hub, dados do jogo e ícones de itens](https://github.com/PokeMMO-Tools/pokemmo-hub)
@@ -17,6 +19,8 @@ Projeto comunitário sem vínculo com o PokeMMO.
 - [Guia de progressão no fórum do PokeMMO](https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/)
 - [Rotas de campanha nas cinco regiões, guia de syhR](https://forums.pokemmo.com/index.php?/topic/187806-complete-all-regions-with-a-single-team-simultaneously-guide/)
 - [Guia da campanha de Unova no fórum do PokeMMO](https://forums.pokemmo.com/index.php?/topic/73906-unova-storyline-guide/)
+- [PokeMMO Wiki, treinadores, ginásios e equipes da primeira luta](https://pokemmo.shoutwiki.com/wiki/Main_Page)
+- [Changelog de 16 de dezembro de 2026](https://forums.pokemmo.com/index.php?/topic/202235-changelog-december-16th-2026/)
 - [Changelog de encontros de 2026](https://forums.pokemmo.com/index.php?/topic/199536-changelog-shiny-wars-2026/)
 - [PokeMMO Wiki, itens equipáveis](https://pokemmo.shoutwiki.com/wiki/Hold_Items)
 - [PokeMMO Zone, referência dos efeitos de golpes](https://github.com/PokeMMOZone/PokeMMO-Data)

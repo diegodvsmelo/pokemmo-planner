@@ -1,0 +1,4489 @@
+{
+  "checkedOn": "2026-12-18",
+  "battles": [
+    {
+      "id": "gym-trainer-pewter-1",
+      "name": "Camper Liam",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Pewter Gym",
+      "party": [
+        {
+          "name": "Geodude",
+          "level": 10,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Sandshrew",
+          "level": 11,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Pewter_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 1,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-cerulean-1",
+      "name": "Swimmer Luis",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Cerulean Gym",
+      "party": [
+        {
+          "name": "Horsea",
+          "level": 16,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Shellder",
+          "level": 16,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Cerulean_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-cerulean-2",
+      "name": "Picnicker Diana",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Cerulean Gym",
+      "party": [
+        {
+          "name": "Goldeen",
+          "level": 19,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Cerulean_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-vermilion-1",
+      "name": "Sailor Dwayne",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Vermilion Gym",
+      "party": [
+        {
+          "name": "Pikachu",
+          "level": 24,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Elekid",
+          "level": 24,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Vermilion_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3
+    },
+    {
+      "id": "gym-trainer-vermilion-2",
+      "name": "Engineer Baily",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Vermilion Gym",
+      "party": [
+        {
+          "name": "Voltorb",
+          "level": 24,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Magnemite",
+          "level": 24,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Vermilion_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3
+    },
+    {
+      "id": "gym-trainer-vermilion-3",
+      "name": "Gentleman Tucker",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Vermilion Gym",
+      "party": [
+        {
+          "name": "Pikachu",
+          "level": 25,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Vermilion_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3
+    },
+    {
+      "id": "gym-trainer-celadon-1",
+      "name": "Lass Kay",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Celadon Gym",
+      "party": [
+        {
+          "name": "Bellsprout",
+          "level": 28,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Weepinbell",
+          "level": 28,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Celadon_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4
+    },
+    {
+      "id": "gym-trainer-celadon-2",
+      "name": "Beauty Bridget",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Celadon Gym",
+      "party": [
+        {
+          "name": "Oddish",
+          "level": 27,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Sunflora",
+          "level": 27,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Bellsprout",
+          "level": 27,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Skiploom",
+          "level": 27,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Celadon_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4
+    },
+    {
+      "id": "gym-trainer-celadon-3",
+      "name": "Picnicker Tina",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Celadon Gym",
+      "party": [
+        {
+          "name": "Bulbasaur",
+          "level": 28,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Ivysaur",
+          "level": 28,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Celadon_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4
+    },
+    {
+      "id": "gym-trainer-celadon-4",
+      "name": "Beauty Tamia",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Celadon Gym",
+      "party": [
+        {
+          "name": "Bellsprout",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Bellsprout",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Celadon_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4
+    },
+    {
+      "id": "gym-trainer-celadon-5",
+      "name": "Cooltrainer Mary",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Celadon Gym",
+      "party": [
+        {
+          "name": "Oddish",
+          "level": 27,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Weepinbell",
+          "level": 27,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Hoppip",
+          "level": 27,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Skiploom",
+          "level": 27,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Ivysaur",
+          "level": 27,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Celadon_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4
+    },
+    {
+      "id": "gym-trainer-celadon-6",
+      "name": "Beauty Lori",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Celadon Gym",
+      "party": [
+        {
+          "name": "Exeggcute",
+          "level": 30,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Celadon_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4
+    },
+    {
+      "id": "gym-trainer-celadon-7",
+      "name": "Lass Lisa",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Celadon Gym",
+      "party": [
+        {
+          "name": "Gloom",
+          "level": 28,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Oddish",
+          "level": 28,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Celadon_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4
+    },
+    {
+      "id": "gym-trainer-fuchsia-1",
+      "name": "Juggler Nate",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Fuchsia Gym",
+      "party": [
+        {
+          "name": "Weezing",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Kadabra",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Fuchsia_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5
+    },
+    {
+      "id": "gym-trainer-fuchsia-2",
+      "name": "Juggler Kayden",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Fuchsia Gym",
+      "party": [
+        {
+          "name": "Beedrill",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Muk",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Fuchsia_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5
+    },
+    {
+      "id": "gym-trainer-fuchsia-3",
+      "name": "Juggler Kirk",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Fuchsia Gym",
+      "party": [
+        {
+          "name": "Haunter",
+          "level": 38,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Haunter",
+          "level": 38,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Hypno",
+          "level": 38,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Fuchsia_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5
+    },
+    {
+      "id": "gym-trainer-fuchsia-4",
+      "name": "Tamer Edgar",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Fuchsia Gym",
+      "party": [
+        {
+          "name": "Sandslash",
+          "level": 38,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Arbok",
+          "level": 38,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Arbok",
+          "level": 38,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Fuchsia_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5
+    },
+    {
+      "id": "gym-trainer-fuchsia-5",
+      "name": "Tamer Phil",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Fuchsia Gym",
+      "party": [
+        {
+          "name": "Arbok",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Ivysaur",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Fuchsia_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5
+    },
+    {
+      "id": "gym-trainer-fuchsia-6",
+      "name": "Juggler Shawn",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Fuchsia Gym",
+      "party": [
+        {
+          "name": "Koffing",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Weezing",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Fuchsia_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5
+    },
+    {
+      "id": "gym-trainer-saffron-1",
+      "name": "Psychic Cameron",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Saffron Gym",
+      "party": [
+        {
+          "name": "Slowpoke",
+          "level": 38,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Slowbro",
+          "level": 38,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Slowking",
+          "level": 38,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Saffron_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-saffron-2",
+      "name": "Psychic Johan",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Saffron Gym",
+      "party": [
+        {
+          "name": "Slowpoke",
+          "level": 37,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Mr. Mime",
+          "level": 37,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Kadabra",
+          "level": 37,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Kadabra",
+          "level": 37,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Saffron_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-saffron-3",
+      "name": "Psychic Preston",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Saffron Gym",
+      "party": [
+        {
+          "name": "Slowbro",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Hypno",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Saffron_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-saffron-4",
+      "name": "Channeler Stacy",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Saffron Gym",
+      "party": [
+        {
+          "name": "Haunter",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Saffron_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-saffron-5",
+      "name": "Channeler Tasha",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Saffron Gym",
+      "party": [
+        {
+          "name": "Gastly",
+          "level": 38,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Gastly",
+          "level": 38,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Haunter",
+          "level": 38,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Saffron_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-saffron-6",
+      "name": "Channeler Amanda",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Saffron Gym",
+      "party": [
+        {
+          "name": "Gastly",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Haunter",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Saffron_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-saffron-7",
+      "name": "Psychic Tyron",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Saffron Gym",
+      "party": [
+        {
+          "name": "Mr. Mime",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Kadabra",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Saffron_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-cinnabar-1",
+      "name": "Burglar Quinn",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Cinnabar Gym",
+      "party": [
+        {
+          "name": "Vulpix",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Flareon",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Ninetales",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Cinnabar_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "passage": "avoidable",
+      "note": "Responder corretamente às perguntas libera as portas sem enfrentar os treinadores."
+    },
+    {
+      "id": "gym-trainer-cinnabar-2",
+      "name": "Super Nerd Erik",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Cinnabar Gym",
+      "party": [
+        {
+          "name": "Vulpix",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Charmeleon",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Ninetales",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Cinnabar_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "passage": "avoidable",
+      "note": "Responder corretamente às perguntas libera as portas sem enfrentar os treinadores."
+    },
+    {
+      "id": "gym-trainer-cinnabar-3",
+      "name": "Super Nerd Avery",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Cinnabar Gym",
+      "party": [
+        {
+          "name": "Slugma",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Charmander",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Ponyta",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Ninetales",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Cinnabar_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "passage": "avoidable",
+      "note": "Responder corretamente às perguntas libera as portas sem enfrentar os treinadores."
+    },
+    {
+      "id": "gym-trainer-cinnabar-4",
+      "name": "Burglar Ramon",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Cinnabar Gym",
+      "party": [
+        {
+          "name": "Rapidash",
+          "level": 43,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Cinnabar_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "passage": "avoidable",
+      "note": "Responder corretamente às perguntas libera as portas sem enfrentar os treinadores."
+    },
+    {
+      "id": "gym-trainer-cinnabar-5",
+      "name": "Super Nerd Derek",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Cinnabar Gym",
+      "party": [
+        {
+          "name": "Magmar",
+          "level": 42,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Rapidash",
+          "level": 42,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Cinnabar_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "passage": "avoidable",
+      "note": "Responder corretamente às perguntas libera as portas sem enfrentar os treinadores."
+    },
+    {
+      "id": "gym-trainer-cinnabar-6",
+      "name": "Burglar Dusty",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Cinnabar Gym",
+      "party": [
+        {
+          "name": "Rapidash",
+          "level": 42,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Growlithe",
+          "level": 42,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Cinnabar_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "passage": "avoidable",
+      "note": "Responder corretamente às perguntas libera as portas sem enfrentar os treinadores."
+    },
+    {
+      "id": "gym-trainer-cinnabar-7",
+      "name": "Super Nerd Zac",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Cinnabar Gym",
+      "party": [
+        {
+          "name": "Houndoom",
+          "level": 42,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Growlithe",
+          "level": 42,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Cinnabar_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "passage": "avoidable",
+      "note": "Responder corretamente às perguntas libera as portas sem enfrentar os treinadores."
+    },
+    {
+      "id": "gym-trainer-viridian-1",
+      "name": "Treinador do ginásio 1",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Viridian Gym · Setor das setas, após a seta que leva ao norte",
+      "party": [],
+      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    },
+    {
+      "id": "gym-trainer-viridian-2",
+      "name": "Treinador do ginásio 2",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Viridian Gym · Corredor norte · Primeiro treinador",
+      "party": [],
+      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    },
+    {
+      "id": "gym-trainer-viridian-3",
+      "name": "Treinador do ginásio 3",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Viridian Gym · Corredor norte · Segundo treinador",
+      "party": [],
+      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    },
+    {
+      "id": "gym-trainer-violet-1",
+      "name": "Bird Keeper Abe",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Violet Gym",
+      "party": [
+        {
+          "name": "Spearow",
+          "level": 10,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Violet_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 1,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-violet-2",
+      "name": "Bird Keeper Rod",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Violet Gym",
+      "party": [
+        {
+          "name": "Pidgey",
+          "level": 7,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Pidgey",
+          "level": 8,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Violet_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 1,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-azalea-1",
+      "name": "Bug Catcher Al",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Azalea Gym",
+      "party": [
+        {
+          "name": "Caterpie",
+          "level": 15,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Kakuna",
+          "level": 15,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Yanma",
+          "level": 15,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Azalea_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2
+    },
+    {
+      "id": "gym-trainer-azalea-2",
+      "name": "Bug Catcher Benny",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Azalea Gym",
+      "party": [
+        {
+          "name": "Weedle",
+          "level": 14,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Kakuna",
+          "level": 15,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Beedrill",
+          "level": 16,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Azalea_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2
+    },
+    {
+      "id": "gym-trainer-azalea-3",
+      "name": "Bug Catcher Josh",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Azalea Gym",
+      "party": [
+        {
+          "name": "Paras",
+          "level": 17,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Metapod",
+          "level": 15,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Azalea_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2
+    },
+    {
+      "id": "gym-trainer-azalea-4",
+      "name": "Twins Amy & Mimi",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Azalea Gym",
+      "party": [
+        {
+          "name": "Ledyba",
+          "level": 16,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Spinarak",
+          "level": 16,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Azalea_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2
+    },
+    {
+      "id": "gym-trainer-goldenrod-1",
+      "name": "Beauty Victoria",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Goldenrod Gym",
+      "party": [
+        {
+          "name": "Sentret",
+          "level": 19,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Sentret",
+          "level": 18,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Furret",
+          "level": 18,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Goldenrod_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3,
+      "note": "O percurso até Whitney passa por batalhas. A fonte ainda não identifica todos os treinadores inevitáveis."
+    },
+    {
+      "id": "gym-trainer-goldenrod-2",
+      "name": "Beauty Samantha",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Goldenrod Gym",
+      "party": [
+        {
+          "name": "Meowth",
+          "level": 19,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Meowth",
+          "level": 19,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Goldenrod_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3,
+      "note": "O percurso até Whitney passa por batalhas. A fonte ainda não identifica todos os treinadores inevitáveis."
+    },
+    {
+      "id": "gym-trainer-goldenrod-3",
+      "name": "Lass Carrie",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Goldenrod Gym",
+      "party": [
+        {
+          "name": "Cleffa",
+          "level": 18,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Snubbull",
+          "level": 18,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Goldenrod_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3,
+      "note": "O percurso até Whitney passa por batalhas. A fonte ainda não identifica todos os treinadores inevitáveis."
+    },
+    {
+      "id": "gym-trainer-goldenrod-4",
+      "name": "Lass Cathy",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Goldenrod Gym",
+      "party": [
+        {
+          "name": "Jigglypuff",
+          "level": 17,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Jigglypuff",
+          "level": 17,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Jigglypuff",
+          "level": 17,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Goldenrod_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3,
+      "note": "O percurso até Whitney passa por batalhas. A fonte ainda não identifica todos os treinadores inevitáveis."
+    },
+    {
+      "id": "gym-trainer-ecruteak-1",
+      "name": "Medium Georgina",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Ecruteak Gym",
+      "party": [
+        {
+          "name": "Gastly",
+          "level": 19,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Gastly",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Gastly",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Haunter",
+          "level": 19,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Haunter",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Ecruteak_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4,
+      "passage": "required",
+      "note": "Há um único caminho até Morty, com quatro lutas no percurso escuro."
+    },
+    {
+      "id": "gym-trainer-ecruteak-2",
+      "name": "Medium Grace",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Ecruteak Gym",
+      "party": [
+        {
+          "name": "Haunter",
+          "level": 23,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Haunter",
+          "level": 23,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Ecruteak_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4,
+      "passage": "required",
+      "note": "Há um único caminho até Morty, com quatro lutas no percurso escuro."
+    },
+    {
+      "id": "gym-trainer-ecruteak-3",
+      "name": "Medium Edith",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Ecruteak Gym",
+      "party": [
+        {
+          "name": "Misdreavus",
+          "level": 23,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Haunter",
+          "level": 23,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Ecruteak_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4,
+      "passage": "required",
+      "note": "Há um único caminho até Morty, com quatro lutas no percurso escuro."
+    },
+    {
+      "id": "gym-trainer-ecruteak-4",
+      "name": "Medium Martha",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Ecruteak Gym",
+      "party": [
+        {
+          "name": "Gastly",
+          "level": 21,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Haunter",
+          "level": 21,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Misdreavus",
+          "level": 22,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Gastly",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Ecruteak_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4,
+      "passage": "required",
+      "note": "Há um único caminho até Morty, com quatro lutas no percurso escuro."
+    },
+    {
+      "id": "gym-trainer-cianwood-1",
+      "name": "Black Belt Yoshi",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Cianwood Gym",
+      "party": [
+        {
+          "name": "Hitmonlee",
+          "level": 31,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Cianwood_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "note": "É preciso vencer ao menos um treinador para chegar ao controle da cachoeira. O adversário depende do caminho."
+    },
+    {
+      "id": "gym-trainer-cianwood-2",
+      "name": "Black Belt Nob",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Cianwood Gym",
+      "party": [
+        {
+          "name": "Heracross",
+          "level": 28,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Machop",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Machoke",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Cianwood_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "note": "É preciso vencer ao menos um treinador para chegar ao controle da cachoeira. O adversário depende do caminho."
+    },
+    {
+      "id": "gym-trainer-cianwood-3",
+      "name": "Black Belt Lao",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Cianwood Gym",
+      "party": [
+        {
+          "name": "Hitmonchan",
+          "level": 31,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Cianwood_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "note": "É preciso vencer ao menos um treinador para chegar ao controle da cachoeira. O adversário depende do caminho."
+    },
+    {
+      "id": "gym-trainer-cianwood-4",
+      "name": "Black Belt Lung",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Cianwood Gym",
+      "party": [
+        {
+          "name": "Mankey",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Tyrogue",
+          "level": 28,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Primeape",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Cianwood_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "note": "É preciso vencer ao menos um treinador para chegar ao controle da cachoeira. O adversário depende do caminho."
+    },
+    {
+      "id": "gym-trainer-mahogany-1",
+      "name": "Skier Diana",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Mahogany Gym",
+      "party": [
+        {
+          "name": "Glaceon",
+          "level": 35,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Jynx",
+          "level": 35,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mahogany_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7
+    },
+    {
+      "id": "gym-trainer-mahogany-2",
+      "name": "Boarder Patton",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Mahogany Gym",
+      "party": [
+        {
+          "name": "Piloswine",
+          "level": 35,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Swinub",
+          "level": 35,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mahogany_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7
+    },
+    {
+      "id": "gym-trainer-mahogany-3",
+      "name": "Boarder Deandre",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Mahogany Gym",
+      "party": [
+        {
+          "name": "Seel",
+          "level": 33,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Delibird",
+          "level": 33,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Seel",
+          "level": 33,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Dewgong",
+          "level": 33,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mahogany_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7
+    },
+    {
+      "id": "gym-trainer-mahogany-4",
+      "name": "Skier Jill",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Mahogany Gym",
+      "party": [
+        {
+          "name": "Sneasel",
+          "level": 35,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Dewgong",
+          "level": 35,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mahogany_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7
+    },
+    {
+      "id": "gym-trainer-mahogany-5",
+      "name": "Boarder Gerardo",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Mahogany Gym",
+      "party": [
+        {
+          "name": "Seel",
+          "level": 33,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Shellder",
+          "level": 33,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Cloyster",
+          "level": 34,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Shellder",
+          "level": 32,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mahogany_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7
+    },
+    {
+      "id": "gym-trainer-blackthorn-1",
+      "name": "Treinador do ginásio 1",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Blackthorn Gym · Primeira plataforma móvel, treinador no caminho à direita",
+      "party": [],
+      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    },
+    {
+      "id": "gym-trainer-blackthorn-2",
+      "name": "Treinador do ginásio 2",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Blackthorn Gym · Após os botões da plataforma móvel · Treinador 1",
+      "party": [],
+      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    },
+    {
+      "id": "gym-trainer-blackthorn-3",
+      "name": "Treinador do ginásio 3",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Blackthorn Gym · Após os botões da plataforma móvel · Treinador 2",
+      "party": [],
+      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    },
+    {
+      "id": "gym-trainer-blackthorn-4",
+      "name": "Treinador do ginásio 4",
+      "region": "Johto",
+      "gym": null,
+      "detail": "Blackthorn Gym · Após os botões da plataforma móvel · Treinador 3",
+      "party": [],
+      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    },
+    {
+      "id": "gym-trainer-rustboro-1",
+      "name": "Youngster Josh",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Rustboro Gym",
+      "party": [
+        {
+          "name": "Geodude",
+          "level": 10,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Rustboro_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 1,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-rustboro-2",
+      "name": "Youngster Tommy",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Rustboro Gym",
+      "party": [
+        {
+          "name": "Geodude",
+          "level": 9,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Geodude",
+          "level": 9,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Rustboro_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 1,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-rustboro-3",
+      "name": "Hiker Marc",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Rustboro Gym",
+      "party": [
+        {
+          "name": "Geodude",
+          "level": 10,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Geodude",
+          "level": 10,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Rustboro_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 1,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-dewford-1",
+      "name": "Battle Girl Laura",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Dewford Gym",
+      "party": [
+        {
+          "name": "Meditite",
+          "level": 15,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Dewford_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-dewford-2",
+      "name": "Battle Girl Lilith",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Dewford Gym",
+      "party": [
+        {
+          "name": "Meditite",
+          "level": 15,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Dewford_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-dewford-3",
+      "name": "Sailor Brenden",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Dewford Gym",
+      "party": [
+        {
+          "name": "Machop",
+          "level": 15,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Dewford_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-dewford-4",
+      "name": "Black Belt Takao",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Dewford Gym",
+      "party": [
+        {
+          "name": "Machop",
+          "level": 15,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Dewford_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-dewford-5",
+      "name": "Black Belt Cristian",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Dewford Gym",
+      "party": [
+        {
+          "name": "Makuhita",
+          "level": 15,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Dewford_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-dewford-6",
+      "name": "Battle Girl Jocelyn",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Dewford Gym",
+      "party": [
+        {
+          "name": "Meditite",
+          "level": 15,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Dewford_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-mauville-1",
+      "name": "Battle Girl Vivian",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mauville Gym",
+      "party": [
+        {
+          "name": "Meditite",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Meditite",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mauville_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3
+    },
+    {
+      "id": "gym-trainer-mauville-2",
+      "name": "Guitarist Kirk",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mauville Gym",
+      "party": [
+        {
+          "name": "Voltorb",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Electrike",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mauville_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3
+    },
+    {
+      "id": "gym-trainer-mauville-3",
+      "name": "Youngster Ben",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mauville Gym",
+      "party": [
+        {
+          "name": "Zigzagoon",
+          "level": 19,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Gulpin",
+          "level": 19,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mauville_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3
+    },
+    {
+      "id": "gym-trainer-mauville-4",
+      "name": "Guitarist Shawn",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mauville Gym",
+      "party": [
+        {
+          "name": "Voltorb",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Magnemite",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mauville_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3
+    },
+    {
+      "id": "gym-trainer-mauville-5",
+      "name": "Bug Maniac Angelo",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mauville Gym",
+      "party": [
+        {
+          "name": "Illumise",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Volbeat",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mauville_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3
+    },
+    {
+      "id": "gym-trainer-lavaridge-1",
+      "name": "Kindler Jeff",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Lavaridge Gym",
+      "party": [
+        {
+          "name": "Slugma",
+          "level": 25,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Torchic",
+          "level": 25,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Lavaridge_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4
+    },
+    {
+      "id": "gym-trainer-lavaridge-2",
+      "name": "Kindler Jace",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Lavaridge Gym",
+      "party": [
+        {
+          "name": "Slugma",
+          "level": 26,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Lavaridge_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4
+    },
+    {
+      "id": "gym-trainer-lavaridge-3",
+      "name": "Hiker Eli",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Lavaridge Gym",
+      "party": [
+        {
+          "name": "Numel",
+          "level": 26,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Lavaridge_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4
+    },
+    {
+      "id": "gym-trainer-lavaridge-4",
+      "name": "Kindler Cole",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Lavaridge Gym",
+      "party": [
+        {
+          "name": "Numel",
+          "level": 26,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Lavaridge_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4
+    },
+    {
+      "id": "gym-trainer-lavaridge-5",
+      "name": "Cooltrainer Gerald",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Lavaridge Gym",
+      "party": [
+        {
+          "name": "Kecleon",
+          "level": 27,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Lavaridge_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4
+    },
+    {
+      "id": "gym-trainer-lavaridge-6",
+      "name": "Kindler Axle",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Lavaridge Gym",
+      "party": [
+        {
+          "name": "Numel",
+          "level": 26,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Lavaridge_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4
+    },
+    {
+      "id": "gym-trainer-lavaridge-7",
+      "name": "Kindler Keegan",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Lavaridge Gym",
+      "party": [
+        {
+          "name": "Slugma",
+          "level": 26,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Lavaridge_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4
+    },
+    {
+      "id": "gym-trainer-lavaridge-8",
+      "name": "Battle Girl Danielle",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Lavaridge Gym",
+      "party": [
+        {
+          "name": "Meditite",
+          "level": 26,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Lavaridge_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4
+    },
+    {
+      "id": "gym-trainer-petalburg-1",
+      "name": "Cooltrainer Randall",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Petalburg Gym · Sala de Velocidade",
+      "party": [
+        {
+          "name": "Swellow",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Petalburg_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "passage": "choice",
+      "note": "É preciso vencer três treinadores, um por etapa. A escolha da sala muda o adversário."
+    },
+    {
+      "id": "gym-trainer-petalburg-2",
+      "name": "Cooltrainer Mary",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Petalburg Gym · Sala de Precisão",
+      "party": [
+        {
+          "name": "Delcatty",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Petalburg_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "passage": "choice",
+      "note": "É preciso vencer três treinadores, um por etapa. A escolha da sala muda o adversário."
+    },
+    {
+      "id": "gym-trainer-petalburg-3",
+      "name": "Cooltrainer Parker",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Petalburg Gym · Sala de Confusão",
+      "party": [
+        {
+          "name": "Spinda",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Petalburg_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "passage": "choice",
+      "note": "É preciso vencer três treinadores, um por etapa. A escolha da sala muda o adversário."
+    },
+    {
+      "id": "gym-trainer-petalburg-4",
+      "name": "Cooltrainer Alexia",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Petalburg Gym · Sala de Defesa",
+      "party": [
+        {
+          "name": "Wigglytuff",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Petalburg_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "passage": "choice",
+      "note": "É preciso vencer três treinadores, um por etapa. A escolha da sala muda o adversário."
+    },
+    {
+      "id": "gym-trainer-petalburg-5",
+      "name": "Cooltrainer George",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Petalburg Gym · Sala de Recuperação",
+      "party": [
+        {
+          "name": "Slakoth",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Petalburg_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "passage": "choice",
+      "note": "É preciso vencer três treinadores, um por etapa. A escolha da sala muda o adversário."
+    },
+    {
+      "id": "gym-trainer-petalburg-6",
+      "name": "Cooltrainer Jody",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Petalburg Gym · Sala de Força",
+      "party": [
+        {
+          "name": "Zangoose",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Petalburg_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "passage": "choice",
+      "note": "É preciso vencer três treinadores, um por etapa. A escolha da sala muda o adversário."
+    },
+    {
+      "id": "gym-trainer-petalburg-7",
+      "name": "Cooltrainer Berke",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Petalburg Gym · Sala de Nocaute",
+      "party": [
+        {
+          "name": "Vigoroth",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Petalburg_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "passage": "choice",
+      "note": "É preciso vencer três treinadores, um por etapa. A escolha da sala muda o adversário."
+    },
+    {
+      "id": "gym-trainer-fortree-1",
+      "name": "Bird Keeper Humberto",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Fortree Gym",
+      "party": [
+        {
+          "name": "Skarmory",
+          "level": 32,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Fortree_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-fortree-2",
+      "name": "Bird Keeper Jared",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Fortree Gym",
+      "party": [
+        {
+          "name": "Doduo",
+          "level": 30,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Skarmory",
+          "level": 30,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Tropius",
+          "level": 30,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Fortree_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-fortree-3",
+      "name": "Picnicker Ashley",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Fortree Gym",
+      "party": [
+        {
+          "name": "Swablu",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Swablu",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Swablu",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Fortree_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-fortree-4",
+      "name": "Camper Flint",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Fortree Gym",
+      "party": [
+        {
+          "name": "Swellow",
+          "level": 30,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Xatu",
+          "level": 30,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Fortree_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-fortree-5",
+      "name": "Bird Keeper Eduardo",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Fortree Gym",
+      "party": [
+        {
+          "name": "Doduo",
+          "level": 31,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Pelipper",
+          "level": 31,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Fortree_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-fortree-6",
+      "name": "Bird Keeper Darius",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Fortree Gym",
+      "party": [
+        {
+          "name": "Tropius",
+          "level": 32,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Fortree_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-mossdeep-1",
+      "name": "Psychic Preston",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mossdeep Gym · Sala de entrada",
+      "party": [
+        {
+          "name": "Kirlia",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mossdeep_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "note": "É preciso vencer ao menos um treinador para chegar aos líderes. A ficha individual ainda não indica quais lutas podem ser evitadas."
+    },
+    {
+      "id": "gym-trainer-mossdeep-2",
+      "name": "Psychic Maura",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mossdeep Gym · Sala de entrada",
+      "party": [
+        {
+          "name": "Kadabra",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mossdeep_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "note": "É preciso vencer ao menos um treinador para chegar aos líderes. A ficha individual ainda não indica quais lutas podem ser evitadas."
+    },
+    {
+      "id": "gym-trainer-mossdeep-3",
+      "name": "Psychic Samantha",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mossdeep Gym · Sala centro-oeste",
+      "party": [
+        {
+          "name": "Xatu",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mossdeep_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "note": "É preciso vencer ao menos um treinador para chegar aos líderes. A ficha individual ainda não indica quais lutas podem ser evitadas."
+    },
+    {
+      "id": "gym-trainer-mossdeep-4",
+      "name": "Psychic Blake",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mossdeep Gym · Sala centro-oeste",
+      "party": [
+        {
+          "name": "Girafarig",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mossdeep_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "note": "É preciso vencer ao menos um treinador para chegar aos líderes. A ficha individual ainda não indica quais lutas podem ser evitadas."
+    },
+    {
+      "id": "gym-trainer-mossdeep-5",
+      "name": "Psychic Macey",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mossdeep Gym · Sala sudeste",
+      "party": [
+        {
+          "name": "Natu",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mossdeep_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "note": "É preciso vencer ao menos um treinador para chegar aos líderes. A ficha individual ainda não indica quais lutas podem ser evitadas."
+    },
+    {
+      "id": "gym-trainer-mossdeep-6",
+      "name": "Gentleman Clifford",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mossdeep Gym · Sala sudeste",
+      "party": [
+        {
+          "name": "Girafarig",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mossdeep_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "note": "É preciso vencer ao menos um treinador para chegar aos líderes. A ficha individual ainda não indica quais lutas podem ser evitadas."
+    },
+    {
+      "id": "gym-trainer-mossdeep-7",
+      "name": "Hex Maniac Kathleen",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mossdeep Gym · Sala sudeste",
+      "party": [
+        {
+          "name": "Kadabra",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mossdeep_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "note": "É preciso vencer ao menos um treinador para chegar aos líderes. A ficha individual ainda não indica quais lutas podem ser evitadas."
+    },
+    {
+      "id": "gym-trainer-mossdeep-8",
+      "name": "Psychic Nicholas",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mossdeep Gym · Sala sudeste",
+      "party": [
+        {
+          "name": "Wobbuffet",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mossdeep_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "note": "É preciso vencer ao menos um treinador para chegar aos líderes. A ficha individual ainda não indica quais lutas podem ser evitadas."
+    },
+    {
+      "id": "gym-trainer-mossdeep-9",
+      "name": "Gentleman Nate",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mossdeep Gym · Sala noroeste",
+      "party": [
+        {
+          "name": "Spoink",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mossdeep_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "note": "É preciso vencer ao menos um treinador para chegar aos líderes. A ficha individual ainda não indica quais lutas podem ser evitadas."
+    },
+    {
+      "id": "gym-trainer-mossdeep-10",
+      "name": "Psychic Virgil",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mossdeep Gym · Sala noroeste",
+      "party": [
+        {
+          "name": "Ralts",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mossdeep_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "note": "É preciso vencer ao menos um treinador para chegar aos líderes. A ficha individual ainda não indica quais lutas podem ser evitadas."
+    },
+    {
+      "id": "gym-trainer-mossdeep-11",
+      "name": "Hex Maniac Sylvia",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mossdeep Gym · Sala noroeste",
+      "party": [
+        {
+          "name": "Meditite",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mossdeep_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "note": "É preciso vencer ao menos um treinador para chegar aos líderes. A ficha individual ainda não indica quais lutas podem ser evitadas."
+    },
+    {
+      "id": "gym-trainer-mossdeep-12",
+      "name": "Psychic Hannah",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Mossdeep Gym · Sala noroeste",
+      "party": [
+        {
+          "name": "Kirlia",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mossdeep_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7,
+      "note": "É preciso vencer ao menos um treinador para chegar aos líderes. A ficha individual ainda não indica quais lutas podem ser evitadas."
+    },
+    {
+      "id": "gym-trainer-sootopolis-1",
+      "name": "Beauty Connie",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Sootopolis Gym · B1F, nível inferior",
+      "party": [
+        {
+          "name": "Goldeen",
+          "level": 43,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sootopolis_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "passage": "avoidable",
+      "note": "Completar os pisos de gelo sem cair evita os treinadores do subsolo."
+    },
+    {
+      "id": "gym-trainer-sootopolis-2",
+      "name": "Lass Andrea",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Sootopolis Gym · B1F, nível inferior",
+      "party": [
+        {
+          "name": "Luvdisc",
+          "level": 42,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sootopolis_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "passage": "avoidable",
+      "note": "Completar os pisos de gelo sem cair evita os treinadores do subsolo."
+    },
+    {
+      "id": "gym-trainer-sootopolis-3",
+      "name": "Lady Daphne",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Sootopolis Gym · B1F, nível intermediário",
+      "party": [
+        {
+          "name": "Luvdisc",
+          "level": 42,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Luvdisc",
+          "level": 42,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sootopolis_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "passage": "avoidable",
+      "note": "Completar os pisos de gelo sem cair evita os treinadores do subsolo."
+    },
+    {
+      "id": "gym-trainer-sootopolis-4",
+      "name": "Pokéfan Annika",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Sootopolis Gym · B1F, nível intermediário",
+      "party": [
+        {
+          "name": "Feebas",
+          "level": 42,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Feebas",
+          "level": 42,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sootopolis_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "passage": "avoidable",
+      "note": "Completar os pisos de gelo sem cair evita os treinadores do subsolo."
+    },
+    {
+      "id": "gym-trainer-sootopolis-5",
+      "name": "Beauty Tiffany",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Sootopolis Gym · B1F, nível superior",
+      "party": [
+        {
+          "name": "Carvanha",
+          "level": 42,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Sharpedo",
+          "level": 42,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sootopolis_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "passage": "avoidable",
+      "note": "Completar os pisos de gelo sem cair evita os treinadores do subsolo."
+    },
+    {
+      "id": "gym-trainer-sootopolis-6",
+      "name": "Lass Crissy",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Sootopolis Gym · B1F, nível superior",
+      "party": [
+        {
+          "name": "Goldeen",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Wailmer",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sootopolis_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "passage": "avoidable",
+      "note": "Completar os pisos de gelo sem cair evita os treinadores do subsolo."
+    },
+    {
+      "id": "gym-trainer-sootopolis-7",
+      "name": "Pokéfan Bethany",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Sootopolis Gym · B1F, nível superior",
+      "party": [
+        {
+          "name": "Azurill",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Marill",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Azumarill",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sootopolis_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "passage": "avoidable",
+      "note": "Completar os pisos de gelo sem cair evita os treinadores do subsolo."
+    },
+    {
+      "id": "gym-trainer-sootopolis-8",
+      "name": "Beauty Olivia",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Sootopolis Gym · B1F, nível superior",
+      "party": [
+        {
+          "name": "Clamperl",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Corphish",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Lombre",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sootopolis_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "passage": "avoidable",
+      "note": "Completar os pisos de gelo sem cair evita os treinadores do subsolo."
+    },
+    {
+      "id": "gym-trainer-sootopolis-9",
+      "name": "Lady Brianna",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Sootopolis Gym · B1F, nível superior",
+      "party": [
+        {
+          "name": "Seaking",
+          "level": 43,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sootopolis_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "passage": "avoidable",
+      "note": "Completar os pisos de gelo sem cair evita os treinadores do subsolo."
+    },
+    {
+      "id": "gym-trainer-sootopolis-10",
+      "name": "Beauty Bridget",
+      "region": "Hoenn",
+      "gym": null,
+      "detail": "Sootopolis Gym · B1F, nível superior",
+      "party": [
+        {
+          "name": "Azumarill",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sootopolis_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "passage": "avoidable",
+      "note": "Completar os pisos de gelo sem cair evita os treinadores do subsolo."
+    },
+    {
+      "id": "gym-trainer-oreburgh-1",
+      "name": "Youngster Jonathon",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Oreburgh Gym",
+      "party": [
+        {
+          "name": "Geodude",
+          "level": 11,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Oreburgh_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 1,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-oreburgh-2",
+      "name": "Youngster Darius",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Oreburgh Gym",
+      "party": [
+        {
+          "name": "Geodude",
+          "level": 10,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Onix",
+          "level": 10,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Oreburgh_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 1,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-eterna-1",
+      "name": "Lass Caroline",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Eterna Gym",
+      "party": [
+        {
+          "name": "Cherubi",
+          "level": 18,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Roselia",
+          "level": 18,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Eterna_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2,
+      "passage": "required",
+      "note": "É preciso achar e vencer as três treinadoras para liberar Gardenia."
+    },
+    {
+      "id": "gym-trainer-eterna-2",
+      "name": "Aroma Lady Jenna",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Eterna Gym",
+      "party": [
+        {
+          "name": "Budew",
+          "level": 18,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Budew",
+          "level": 18,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Budew",
+          "level": 18,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Eterna_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2,
+      "passage": "required",
+      "note": "É preciso achar e vencer as três treinadoras para liberar Gardenia."
+    },
+    {
+      "id": "gym-trainer-eterna-3",
+      "name": "Aroma Lady Angela",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Eterna Gym",
+      "party": [
+        {
+          "name": "Roselia",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Eterna_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2,
+      "passage": "required",
+      "note": "É preciso achar e vencer as três treinadoras para liberar Gardenia."
+    },
+    {
+      "id": "gym-trainer-veilstone-1",
+      "name": "Black Belt Colby",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Veilstone Gym",
+      "party": [
+        {
+          "name": "Machoke",
+          "level": 25,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Machoke",
+          "level": 26,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Machoke",
+          "level": 27,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Veilstone_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-veilstone-2",
+      "name": "Black Belt Darren",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Veilstone Gym",
+      "party": [
+        {
+          "name": "Machop",
+          "level": 26,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Meditite",
+          "level": 26,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Machoke",
+          "level": 26,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Veilstone_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-veilstone-3",
+      "name": "Black Belt Rafael",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Veilstone Gym",
+      "party": [
+        {
+          "name": "Croagunk",
+          "level": 27,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Machoke",
+          "level": 27,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Veilstone_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-veilstone-4",
+      "name": "Black Belt Jeffery",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Veilstone Gym",
+      "party": [
+        {
+          "name": "Heracross",
+          "level": 28,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Veilstone_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4,
+      "passage": "avoidable"
+    },
+    {
+      "id": "gym-trainer-pastoria-1",
+      "name": "Tuber Jacky",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Pastoria Gym",
+      "party": [
+        {
+          "name": "Bibarel",
+          "level": 32,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Pastoria_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5
+    },
+    {
+      "id": "gym-trainer-pastoria-2",
+      "name": "Fisherman Walter",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Pastoria Gym",
+      "party": [
+        {
+          "name": "Whiscash",
+          "level": 33,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Pastoria_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5
+    },
+    {
+      "id": "gym-trainer-pastoria-3",
+      "name": "Sailor Damian",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Pastoria Gym",
+      "party": [
+        {
+          "name": "Wingull",
+          "level": 31,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Pelipper",
+          "level": 31,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Pastoria_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5
+    },
+    {
+      "id": "gym-trainer-pastoria-4",
+      "name": "Tuber Caitlyn",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Pastoria Gym",
+      "party": [
+        {
+          "name": "Azurill",
+          "level": 30,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Marill",
+          "level": 30,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Azumarill",
+          "level": 30,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Pastoria_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5
+    },
+    {
+      "id": "gym-trainer-pastoria-5",
+      "name": "Fisherman Erick",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Pastoria Gym",
+      "party": [
+        {
+          "name": "Goldeen",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Seaking",
+          "level": 30,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Gyarados",
+          "level": 31,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Pastoria_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5
+    },
+    {
+      "id": "gym-trainer-pastoria-6",
+      "name": "Sailor Samson",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Pastoria Gym",
+      "party": [
+        {
+          "name": "Wingull",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Shellos",
+          "level": 30,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Golduck",
+          "level": 31,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Pastoria_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5
+    },
+    {
+      "id": "gym-trainer-canalave-1",
+      "name": "Black Belt Ricky",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Canalave Gym",
+      "party": [
+        {
+          "name": "Steelix",
+          "level": 38,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Canalave_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-canalave-2",
+      "name": "Worker Gary",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Canalave Gym",
+      "party": [
+        {
+          "name": "Magnemite",
+          "level": 37,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Canalave_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-canalave-3",
+      "name": "Worker Jackson",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Canalave Gym",
+      "party": [
+        {
+          "name": "Magnemite",
+          "level": 34,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Magnemite",
+          "level": 34,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Canalave_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-canalave-4",
+      "name": "Ace Trainer Cesar",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Canalave Gym",
+      "party": [
+        {
+          "name": "Scizor",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Canalave_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-canalave-5",
+      "name": "Worker Gerardo",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Canalave Gym",
+      "party": [
+        {
+          "name": "Magnemite",
+          "level": 35,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Magnemite",
+          "level": 35,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Canalave_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-canalave-6",
+      "name": "Black Belt David",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Canalave Gym",
+      "party": [
+        {
+          "name": "Steelix",
+          "level": 35,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Steelix",
+          "level": 37,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Canalave_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-canalave-7",
+      "name": "Ace Trainer Breanna",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Canalave Gym",
+      "party": [
+        {
+          "name": "Bronzor",
+          "level": 35,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Bronzor",
+          "level": 36,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Bronzor",
+          "level": 38,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Canalave_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6
+    },
+    {
+      "id": "gym-trainer-snowpoint-1",
+      "name": "Ace Trainer Anton",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Snowpoint Gym",
+      "party": [
+        {
+          "name": "Glalie",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Snowpoint_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7
+    },
+    {
+      "id": "gym-trainer-snowpoint-2",
+      "name": "Ace Trainer Alicia",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Snowpoint Gym",
+      "party": [
+        {
+          "name": "Sneasel",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Sneasel",
+          "level": 43,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Snowpoint_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7
+    },
+    {
+      "id": "gym-trainer-snowpoint-3",
+      "name": "Ace Trainer Sergio",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Snowpoint Gym",
+      "party": [
+        {
+          "name": "Snover",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Sneasel",
+          "level": 42,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Snowpoint_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7
+    },
+    {
+      "id": "gym-trainer-snowpoint-4",
+      "name": "Ace Trainer Brenna",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Snowpoint Gym",
+      "party": [
+        {
+          "name": "Sneasel",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Snorunt",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Snover",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Snowpoint_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7
+    },
+    {
+      "id": "gym-trainer-snowpoint-5",
+      "name": "Ace Trainer Isaiah",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Snowpoint Gym",
+      "party": [
+        {
+          "name": "Piloswine",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Snowpoint_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7
+    },
+    {
+      "id": "gym-trainer-sunyshore-1",
+      "name": "School Kid Tiera",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Sunyshore Gym",
+      "party": [
+        {
+          "name": "Pachirisu",
+          "level": 47,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sunyshore_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8
+    },
+    {
+      "id": "gym-trainer-sunyshore-2",
+      "name": "School Kid Forrest",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Sunyshore Gym",
+      "party": [
+        {
+          "name": "Magneton",
+          "level": 47,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sunyshore_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8
+    },
+    {
+      "id": "gym-trainer-sunyshore-3",
+      "name": "Guitarist Jerry",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Sunyshore Gym",
+      "party": [
+        {
+          "name": "Luxio",
+          "level": 45,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Luxio",
+          "level": 45,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Magnemite",
+          "level": 45,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sunyshore_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8
+    },
+    {
+      "id": "gym-trainer-sunyshore-4",
+      "name": "Poké Kid Meghan",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Sunyshore Gym",
+      "party": [
+        {
+          "name": "Pikachu",
+          "level": 43,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Pikachu",
+          "level": 43,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Pikachu",
+          "level": 43,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Pikachu",
+          "level": 43,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sunyshore_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8
+    },
+    {
+      "id": "gym-trainer-sunyshore-5",
+      "name": "Guitarist Lonnie",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Sunyshore Gym",
+      "party": [
+        {
+          "name": "Raichu",
+          "level": 47,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sunyshore_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8
+    },
+    {
+      "id": "gym-trainer-sunyshore-6",
+      "name": "Ace Trainer Destiny",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Sunyshore Gym",
+      "party": [
+        {
+          "name": "Raichu",
+          "level": 48,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Electabuzz",
+          "level": 47,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sunyshore_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8
+    },
+    {
+      "id": "gym-trainer-sunyshore-7",
+      "name": "Guitarist Preston",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Sunyshore Gym",
+      "party": [
+        {
+          "name": "Luxio",
+          "level": 46,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Luxio",
+          "level": 46,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sunyshore_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8
+    },
+    {
+      "id": "gym-trainer-sunyshore-8",
+      "name": "Ace Trainer Zachery",
+      "region": "Sinnoh",
+      "gym": null,
+      "detail": "Sunyshore Gym",
+      "party": [
+        {
+          "name": "Electabuzz",
+          "level": 47,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Magneton",
+          "level": 48,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Sunyshore_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8
+    },
+    {
+      "id": "striaton-gym-trainer-1",
+      "name": "Waiter Maxwell",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Striaton Gym",
+      "party": [
+        {
+          "name": "Lillipup",
+          "level": 11,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Striaton_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 1,
+      "passage": "required",
+      "note": "Os dois treinadores fazem parte do teste de tipos da primeira visita."
+    },
+    {
+      "id": "striaton-gym-trainer-2",
+      "name": "Waiter Tia",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Striaton Gym",
+      "party": [
+        {
+          "name": "Purrloin",
+          "level": 10,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Purrloin",
+          "level": 10,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Striaton_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 1,
+      "passage": "required",
+      "note": "Os dois treinadores fazem parte do teste de tipos da primeira visita."
+    },
+    {
+      "id": "gym-trainer-nacrene-1",
+      "name": "School Kid Carter",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Nacrene Gym",
+      "party": [
+        {
+          "name": "Patrat",
+          "level": 17,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Nacrene_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2,
+      "passage": "required",
+      "note": "As três lutas do percurso da biblioteca liberam a passagem para Lenora."
+    },
+    {
+      "id": "gym-trainer-nacrene-2",
+      "name": "Scientist Satomi",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Nacrene Gym",
+      "party": [
+        {
+          "name": "Herdier",
+          "level": 17,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Nacrene_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2,
+      "passage": "required",
+      "note": "As três lutas do percurso da biblioteca liberam a passagem para Lenora."
+    },
+    {
+      "id": "gym-trainer-nacrene-3",
+      "name": "School Kid Lydia",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Nacrene Gym",
+      "party": [
+        {
+          "name": "Lillipup",
+          "level": 15,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Lillipup",
+          "level": 15,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Lillipup",
+          "level": 15,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Nacrene_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 2,
+      "passage": "required",
+      "note": "As três lutas do percurso da biblioteca liberam a passagem para Lenora."
+    },
+    {
+      "id": "gym-trainer-castelia-1",
+      "name": "Harlequin Jack",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Castelia Gym",
+      "party": [
+        {
+          "name": "Venipede",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Sewaddle",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Castelia_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3
+    },
+    {
+      "id": "gym-trainer-castelia-2",
+      "name": "Harlequin Kerry",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Castelia Gym",
+      "party": [
+        {
+          "name": "Dwebble",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Sewaddle",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Castelia_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3
+    },
+    {
+      "id": "gym-trainer-castelia-3",
+      "name": "Harlequin — nome a confirmar",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Castelia Gym",
+      "party": [
+        {
+          "name": "Sewaddle",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Dwebble",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Castelia_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3
+    },
+    {
+      "id": "gym-trainer-castelia-4",
+      "name": "Harlequin Rick",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Castelia Gym",
+      "party": [
+        {
+          "name": "Sewaddle",
+          "level": 21,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Castelia_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3
+    },
+    {
+      "id": "gym-trainer-castelia-5",
+      "name": "Harlequin Louis",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Castelia Gym",
+      "party": [
+        {
+          "name": "Venipede",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Sewaddle",
+          "level": 20,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Castelia_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 3
+    },
+    {
+      "id": "gym-trainer-nimbasa-1",
+      "name": "Lady Magnolia",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Nimbasa Gym",
+      "party": [
+        {
+          "name": "Emolga",
+          "level": 24,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Emolga",
+          "level": 24,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Nimbasa_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4,
+      "passage": "required",
+      "note": "Primeira visita. Os treinadores protegem os interruptores dos dois carrinhos."
+    },
+    {
+      "id": "gym-trainer-nimbasa-2",
+      "name": "Rich Boy Cody",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Nimbasa Gym",
+      "party": [
+        {
+          "name": "Blitzle",
+          "level": 25,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Nimbasa_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 4,
+      "passage": "required",
+      "note": "Primeira visita. Os treinadores protegem os interruptores dos dois carrinhos."
+    },
+    {
+      "id": "gym-trainer-driftveil-1",
+      "name": "Treinador do ginásio 1",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Driftveil Gym · Primeiro andar subterrâneo, a leste do elevador",
+      "party": [],
+      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    },
+    {
+      "id": "gym-trainer-driftveil-2",
+      "name": "Treinador do ginásio 2",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Driftveil Gym · Segundo andar subterrâneo, lado oeste",
+      "party": [],
+      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    },
+    {
+      "id": "gym-trainer-driftveil-3",
+      "name": "Treinador do ginásio 3",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Driftveil Gym · Plataforma no caminho ao último elevador",
+      "party": [],
+      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    },
+    {
+      "id": "gym-trainer-mistralton-1",
+      "name": "Treinador do ginásio 1",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Mistralton Gym · Rota dos canhões · Primeiro treinador",
+      "party": [],
+      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "kind": "gym-trainer",
+      "gymTrainer": 6,
+      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    },
+    {
+      "id": "gym-trainer-mistralton-2",
+      "name": "Treinador do ginásio 2",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Mistralton Gym · Rota dos canhões · Terceiro treinador",
+      "party": [],
+      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "kind": "gym-trainer",
+      "gymTrainer": 6,
+      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    },
+    {
+      "id": "gym-trainer-mistralton-3",
+      "name": "Treinador do ginásio 3",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Mistralton Gym · Rota dos canhões · Quarto treinador",
+      "party": [],
+      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "kind": "gym-trainer",
+      "gymTrainer": 6,
+      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    },
+    {
+      "id": "gym-trainer-mistralton-4",
+      "name": "Treinador do ginásio 4",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Mistralton Gym · Rota dos canhões · Quinto treinador",
+      "party": [],
+      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "kind": "gym-trainer",
+      "gymTrainer": 6,
+      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    },
+    {
+      "id": "gym-trainer-icirrus-1",
+      "name": "Black Belt Grant",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Icirrus Gym",
+      "party": [
+        {
+          "name": "Cubchoo",
+          "level": 35,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Cubchoo",
+          "level": 35,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Cryogonal",
+          "level": 35,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Icirrus_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7
+    },
+    {
+      "id": "gym-trainer-icirrus-2",
+      "name": "Battle Girl Miriam",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Icirrus Gym",
+      "party": [
+        {
+          "name": "Cryogonal",
+          "level": 37,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Icirrus_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7
+    },
+    {
+      "id": "gym-trainer-icirrus-3",
+      "name": "Black Belt Kendrew",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Icirrus Gym",
+      "party": [
+        {
+          "name": "Cubchoo",
+          "level": 37,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Icirrus_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7
+    },
+    {
+      "id": "gym-trainer-icirrus-4",
+      "name": "Battle Girl Mikiko",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Icirrus Gym",
+      "party": [
+        {
+          "name": "Cubchoo",
+          "level": 36,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Vanillish",
+          "level": 36,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Icirrus_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7
+    },
+    {
+      "id": "gym-trainer-icirrus-5",
+      "name": "Battle Girl Chandra",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Icirrus Gym",
+      "party": [
+        {
+          "name": "Vanillish",
+          "level": 36,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Vanillish",
+          "level": 36,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Icirrus_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7
+    },
+    {
+      "id": "gym-trainer-icirrus-6",
+      "name": "Black Belt Thomas",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Icirrus Gym",
+      "party": [
+        {
+          "name": "Vanillish",
+          "level": 36,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Cubchoo",
+          "level": 36,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Icirrus_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 7
+    },
+    {
+      "id": "gym-trainer-opelucid-1",
+      "name": "Treinador do ginásio 1",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Opelucid Gym · Plataformas em forma de dragão · Primeiro treinador do percurso",
+      "party": [],
+      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    },
+    {
+      "id": "gym-trainer-opelucid-2",
+      "name": "Treinador do ginásio 2",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Opelucid Gym · Plataformas em forma de dragão · Último treinador antes de Iris",
+      "party": [],
+      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+    }
+  ]
+}

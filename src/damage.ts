@@ -99,6 +99,7 @@ export function damage(attacker:Pokemon, a:Build, defender:Pokemon, d:Build, ori
     'Eruption':Math.max(1,Math.floor(150*attackerHp/maxAttackerHp)),
     'Water Spout':Math.max(1,Math.floor(150*attackerHp/maxAttackerHp)),
   };
+  if(move.name==='Hidden Power'&&move.type!=='NORMAL')powers[move.name]=move.power;
   const power=powers[move.name]??move.power;
   const {chartValue:type,abilityModifier,multiplier}=matchup(move.type,defender.types,d.ability,a.ability);
   const defenderItem=itemName(d.item);

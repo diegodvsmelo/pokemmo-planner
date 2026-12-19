@@ -22,7 +22,7 @@
         "moves": [
           "Rock Tomb",
           "Tackle",
-          "Dragon Breath"
+          "DragonBreath"
         ],
         "ability": "Sturdy",
         "item": null
@@ -100,7 +100,7 @@
           "Shock Wave",
           "Mirror Shot",
           "Thunder Wave",
-          "Self Destruct"
+          "Selfdestruct"
         ],
         "ability": "Static",
         "item": null
@@ -112,7 +112,7 @@
           "Shock Wave",
           "Mirror Shot",
           "Thunder Wave",
-          "Self Destruct"
+          "Selfdestruct"
         ],
         "ability": "Sturdy",
         "item": null
@@ -144,7 +144,7 @@
         "level": 30,
         "moves": [
           "Giga Drain",
-          "Ancient Power",
+          "AncientPower",
           "Sleep Powder",
           "Synthesis"
         ],
@@ -237,7 +237,7 @@
         "moves": [
           "Sludge Bomb",
           "Shadow Ball",
-          "Self Destruct",
+          "Selfdestruct",
           "Assurance"
         ],
         "ability": "Levitate",
@@ -324,9 +324,9 @@
         "level": 44,
         "moves": [
           "Fire Blast",
-          "Ancient Power",
+          "AncientPower",
           "Earth Power",
-          "Will O Wisp"
+          "Will-O-Wisp"
         ],
         "ability": "Flame Body",
         "item": null
@@ -350,7 +350,7 @@
           "Fire Blast",
           "Energy Ball",
           "Psyshock",
-          "Will O Wisp"
+          "Will-O-Wisp"
         ],
         "ability": "Flash Fire",
         "item": null
@@ -361,7 +361,7 @@
         "moves": [
           "Fire Blast",
           "Hidden Power",
-          "Solar Beam"
+          "SolarBeam"
         ],
         "ability": "Flash Fire",
         "item": null
@@ -372,7 +372,7 @@
         "moves": [
           "Fire Blast",
           "Close Combat",
-          "Extreme Speed",
+          "ExtremeSpeed",
           "Wild Charge"
         ],
         "ability": "Intimidate",
@@ -417,13 +417,14 @@
           "Double Kick",
           "Shadow Claw",
           "Shock Wave",
-          "Bubble Beam"
+          "BubbleBeam"
         ],
         "ability": null,
         "item": null
       }
     ],
-    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/giovanni"
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/giovanni",
+    "kind": "boss"
   },
   {
     "id": "giovanni-1",
@@ -457,7 +458,8 @@
         "item": null
       }
     ],
-    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/giovanni"
+    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/giovanni",
+    "kind": "boss"
   },
   {
     "id": "giovanni-2",
@@ -495,7 +497,7 @@
         "moves": [
           "Earthquake",
           "Rock Blast",
-          "Double Edge"
+          "Double-Edge"
         ],
         "ability": null,
         "item": null
@@ -541,7 +543,7 @@
           "Quick Attack",
           "Gust",
           "Roost",
-          "Mud Slap"
+          "Mud-Slap"
         ],
         "ability": "Keen Eye",
         "item": null
@@ -553,7 +555,7 @@
           "Quick Attack",
           "Gust",
           "Steel Wing",
-          "Mud Slap"
+          "Mud-Slap"
         ],
         "ability": "Keen Eye",
         "item": null
@@ -575,7 +577,7 @@
           "Mega Drain",
           "Confusion",
           "Stun Spore",
-          "U Turn"
+          "U-turn"
         ],
         "ability": "Compound Eyes",
         "item": null
@@ -587,7 +589,7 @@
           "Aerial Ace",
           "Rock Smash",
           "Fury Attack",
-          "U Turn"
+          "U-turn"
         ],
         "ability": "Swarm",
         "item": null
@@ -599,7 +601,7 @@
           "Wing Attack",
           "Pursuit",
           "Steel Wing",
-          "U Turn"
+          "U-turn"
         ],
         "ability": "Swarm",
         "item": null
@@ -707,42 +709,6 @@
     "detail": "Primeira luta",
     "party": [
       {
-        "name": "Machoke",
-        "level": 32,
-        "moves": [
-          "Rock Slide",
-          "Dynamic Punch",
-          "Mega Kick",
-          "Focus Punch"
-        ],
-        "ability": "No Guard",
-        "item": null
-      },
-      {
-        "name": "Hitmontop",
-        "level": 32,
-        "moves": [
-          "Brick Break",
-          "Drill Run",
-          "Fake Out",
-          "Sucker Punch"
-        ],
-        "ability": "Intimidate",
-        "item": null
-      },
-      {
-        "name": "Primeape",
-        "level": 32,
-        "moves": [
-          "Brick Break",
-          "Focus Punch",
-          "Aerial Ace",
-          "Brick Break"
-        ],
-        "ability": "Vital Spirit",
-        "item": null
-      },
-      {
         "name": "Poliwrath",
         "level": 34,
         "moves": [
@@ -752,10 +718,108 @@
           "Focus Punch"
         ],
         "ability": "Water Absorb",
-        "item": null
+        "item": "Zoom Lens"
+      },
+      {
+        "name": "Hitmontop",
+        "level": 32,
+        "moves": [
+          "Fake Out",
+          "Drill Run",
+          "Sucker Punch",
+          "Brick Break"
+        ],
+        "ability": "Intimidate",
+        "item": "Sitrus Berry"
+      },
+      {
+        "name": "Machoke",
+        "level": 32,
+        "moves": [
+          "DynamicPunch",
+          "Mega Kick",
+          "Rock Slide",
+          "Focus Punch"
+        ],
+        "ability": "No Guard",
+        "item": "Muscle Band"
+      },
+      {
+        "name": "Primeape",
+        "level": 32,
+        "moves": [
+          "Brick Break",
+          "Aerial Ace",
+          "Retaliate",
+          "Focus Punch"
+        ],
+        "ability": "Vital Spirit",
+        "item": "Black Belt"
       }
     ],
-    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/chuck"
+    "source": "https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/",
+    "variant": "Antes de Lake of Rage",
+    "variantBy": "route"
+  },
+  {
+    "id": "chuck-after-lake-of-rage",
+    "name": "Chuck",
+    "region": "Johto",
+    "gym": 5,
+    "detail": "Primeira luta",
+    "party": [
+      {
+        "name": "Poliwrath",
+        "level": 37,
+        "moves": [
+          "Surf",
+          "Body Slam",
+          "Hypnosis",
+          "Focus Punch"
+        ],
+        "ability": "Water Absorb",
+        "item": "Zoom Lens"
+      },
+      {
+        "name": "Hitmontop",
+        "level": 35,
+        "moves": [
+          "Fake Out",
+          "Drill Run",
+          "Sucker Punch",
+          "Brick Break"
+        ],
+        "ability": "Intimidate",
+        "item": "Sitrus Berry"
+      },
+      {
+        "name": "Machoke",
+        "level": 35,
+        "moves": [
+          "DynamicPunch",
+          "Mega Kick",
+          "Rock Slide",
+          "Focus Punch"
+        ],
+        "ability": "No Guard",
+        "item": "Muscle Band"
+      },
+      {
+        "name": "Primeape",
+        "level": 35,
+        "moves": [
+          "Brick Break",
+          "Aerial Ace",
+          "Retaliate",
+          "Focus Punch"
+        ],
+        "ability": "Vital Spirit",
+        "item": "Black Belt"
+      }
+    ],
+    "source": "https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/",
+    "variant": "Depois de Lake of Rage",
+    "variantBy": "route"
   },
   {
     "id": "jasmine-0",
@@ -765,28 +829,40 @@
     "detail": "Primeira luta",
     "party": [
       {
-        "name": "Skarmory",
-        "level": 34,
-        "moves": [
-          "Roost",
-          "Toxic",
-          "Drill Peck",
-          "Spikes"
-        ],
-        "ability": "Sturdy",
-        "item": null
-      },
-      {
         "name": "Steelix",
         "level": 36,
         "moves": [
-          "Thunder Fang",
           "Drill Run",
           "Crunch",
+          "Thunder Fang",
           "Iron Tail"
         ],
         "ability": "Sturdy",
-        "item": null
+        "item": "Liechi Berry"
+      },
+      {
+        "name": "Skarmory",
+        "level": 34,
+        "moves": [
+          "Spikes",
+          "Drill Peck",
+          "Roost",
+          "Toxic"
+        ],
+        "ability": "Sturdy",
+        "item": "Rocky Helmet"
+      },
+      {
+        "name": "Forretress",
+        "level": 34,
+        "moves": [
+          "Stealth Rock",
+          "Explosion",
+          "Pin Missile",
+          "Gyro Ball"
+        ],
+        "ability": "Sturdy",
+        "item": "Custap Berry"
       },
       {
         "name": "Magneton",
@@ -798,43 +874,55 @@
           "Magnet Rise"
         ],
         "ability": "Sturdy",
-        "item": null
-      },
+        "item": "Petaya Berry"
+      }
+    ],
+    "source": "https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/",
+    "variant": "Antes de Lake of Rage",
+    "variantBy": "route"
+  },
+  {
+    "id": "jasmine-after-lake-of-rage",
+    "name": "Jasmine",
+    "region": "Johto",
+    "gym": 6,
+    "detail": "Primeira luta",
+    "party": [
       {
-        "name": "Forretress",
-        "level": 34,
+        "name": "Steelix",
+        "level": 38,
         "moves": [
-          "Explosion",
-          "Pin Missile",
-          "Gyro Ball",
-          "Stealth Rock"
+          "Drill Run",
+          "Crunch",
+          "Thunder Fang",
+          "Iron Tail"
         ],
         "ability": "Sturdy",
-        "item": null
+        "item": "Liechi Berry"
       },
       {
         "name": "Skarmory",
         "level": 36,
         "moves": [
-          "Roost",
-          "Toxic",
+          "Spikes",
           "Drill Peck",
-          "Spikes"
+          "Roost",
+          "Toxic"
         ],
         "ability": "Sturdy",
-        "item": null
+        "item": "Rocky Helmet"
       },
       {
-        "name": "Steelix",
-        "level": 38,
+        "name": "Forretress",
+        "level": 36,
         "moves": [
-          "Thunder Fang",
-          "Drill Run",
-          "Crunch",
-          "Iron Tail"
+          "Stealth Rock",
+          "Explosion",
+          "Pin Missile",
+          "Gyro Ball"
         ],
         "ability": "Sturdy",
-        "item": null
+        "item": "Custap Berry"
       },
       {
         "name": "Magneton",
@@ -846,34 +934,24 @@
           "Magnet Rise"
         ],
         "ability": "Sturdy",
-        "item": null
-      },
-      {
-        "name": "Forretress",
-        "level": 36,
-        "moves": [
-          "Explosion",
-          "Pin Missile",
-          "Gyro Ball",
-          "Stealth Rock"
-        ],
-        "ability": "Sturdy",
-        "item": null
+        "item": "Petaya Berry"
       },
       {
         "name": "Scizor",
         "level": 35,
         "moves": [
           "Bullet Punch",
-          "U Turn",
+          "U-turn",
           "Brick Break",
           "Psycho Cut"
         ],
         "ability": "Technician",
-        "item": null
+        "item": "Occa Berry"
       }
     ],
-    "source": "https://www.pikammo.fr/Pokemmo/en/npcs/jasmine"
+    "source": "https://forums.pokemmo.com/index.php?/topic/156532-x-ray-vision-for-pokemmos-gym-leaders-elite-four-members-and-much-more-story-mode-only/",
+    "variant": "Depois de Lake of Rage",
+    "variantBy": "route"
   },
   {
     "id": "pryce-0",
@@ -957,7 +1035,7 @@
         "level": 42,
         "moves": [
           "Thunder",
-          "Extreme Speed",
+          "ExtremeSpeed",
           "Dragon Pulse",
           "Flamethrower"
         ],
@@ -991,7 +1069,7 @@
         "name": "Aerodactyl",
         "level": 42,
         "moves": [
-          "Double Edge",
+          "Double-Edge",
           "Rock Slide",
           "Dragon Claw"
         ],
@@ -1148,7 +1226,7 @@
           "Swift",
           "Thunder Wave",
           "Shock Wave",
-          "Self Destruct"
+          "Selfdestruct"
         ],
         "ability": "Static",
         "item": null
@@ -1244,7 +1322,7 @@
         "moves": [
           "Facade",
           "Brick Break",
-          "Thunder Punch",
+          "ThunderPunch",
           "Night Slash"
         ],
         "ability": null,
@@ -1287,7 +1365,7 @@
         "name": "Swellow",
         "level": 32,
         "moves": [
-          "U Turn",
+          "U-turn",
           "Aerial Ace",
           "Endeavor",
           "Steel Wing"
@@ -1612,7 +1690,7 @@
           "Hex",
           "Extrasensory",
           "Magical Leaf",
-          "Will O Wisp"
+          "Will-O-Wisp"
         ],
         "ability": "Levitate",
         "item": null
@@ -1634,7 +1712,7 @@
           "Flame Wheel",
           "Low Sweep",
           "Grass Knot",
-          "U Turn"
+          "U-turn"
         ],
         "ability": "Blaze",
         "item": null
@@ -1666,7 +1744,7 @@
         "level": 30,
         "moves": [
           "Drain Punch",
-          "Thunder Punch",
+          "ThunderPunch",
           "Water Pulse",
           "Crunch"
         ],
@@ -1757,7 +1835,7 @@
         "level": 38,
         "moves": [
           "Flash Cannon",
-          "Thunder Shock",
+          "ThunderShock",
           "Thunderbolt",
           "Tri Attack"
         ],
@@ -1833,7 +1911,7 @@
         "name": "Medicham",
         "level": 41,
         "moves": [
-          "Thunder Punch",
+          "ThunderPunch",
           "Hi Jump Kick",
           "Zen Headbutt"
         ],
@@ -1915,7 +1993,7 @@
         "moves": [
           "Charge Beam",
           "Shadow Ball",
-          "Will O Wisp",
+          "Will-O-Wisp",
           "Air Slash"
         ],
         "ability": "Levitate",
@@ -2093,7 +2171,7 @@
         "moves": [
           "Struggle Bug",
           "Razor Leaf",
-          "Grass Whistle"
+          "GrassWhistle"
         ],
         "ability": "Chlorophyll",
         "item": null
@@ -2135,7 +2213,7 @@
         "moves": [
           "Volt Switch",
           "Aerial Ace",
-          "U Turn",
+          "U-turn",
           "Thunder Wave"
         ],
         "ability": "Static",
@@ -2147,7 +2225,7 @@
         "moves": [
           "Volt Switch",
           "Aerial Ace",
-          "U Turn",
+          "U-turn",
           "Thunder Wave"
         ],
         "ability": "Static",
@@ -2271,7 +2349,7 @@
         "moves": [
           "Facade",
           "Aerial Ace",
-          "U Turn",
+          "U-turn",
           "Secret Power"
         ],
         "ability": "Big Pecks",
@@ -2339,7 +2417,7 @@
         "level": 37,
         "moves": [
           "Frost Breath",
-          "Ancient Power"
+          "AncientPower"
         ],
         "ability": "Levitate",
         "item": null
@@ -2517,7 +2595,8 @@
       }
     ],
     "source": "https://www.pikammo.fr/Pokemmo/en/npcs/red",
-    "note": "Os IVs, EVs, nature, itens não confirmados e efeitos especiais da abertura devem ser conferidos no jogo."
+    "note": "Os IVs, EVs, nature, itens não confirmados e efeitos especiais da abertura devem ser conferidos no jogo.",
+    "kind": "boss"
   },
   {
     "id": "archie",
@@ -2588,7 +2667,8 @@
         "ability": "Intimidate",
         "item": "Expert Belt"
       }
-    ]
+    ],
+    "kind": "boss"
   },
   {
     "id": "maxie-mt",
@@ -2659,7 +2739,8 @@
         "ability": "Synchronize",
         "item": null
       }
-    ]
+    ],
+    "kind": "boss"
   },
   {
     "id": "maxie",
@@ -2730,7 +2811,8 @@
         "ability": "Inner Focus",
         "item": "Black Sludge"
       }
-    ]
+    ],
+    "kind": "boss"
   },
   {
     "id": "archer",
@@ -2771,7 +2853,7 @@
         "moves": [
           "Lava Plume",
           "Low Kick",
-          "Thunder Punch",
+          "ThunderPunch",
           "Hyper Beam"
         ],
         "ability": "Flame Body",
@@ -2801,7 +2883,8 @@
         "ability": "Soundproof",
         "item": "Normal Gem"
       }
-    ]
+    ],
+    "kind": "boss"
   },
   {
     "id": "n",
@@ -2816,7 +2899,7 @@
         "name": "Reshiram",
         "level": 52,
         "moves": [
-          "Fusion Fire",
+          "Fusion Flare",
           "Dragon Pulse",
           "Roost",
           "Psychic"
@@ -2884,7 +2967,8 @@
         "ability": "Snow Warning",
         "item": "Sitrus Berry"
       }
-    ]
+    ],
+    "kind": "rival"
   },
   {
     "id": "ghetsis",
@@ -2967,7 +3051,8 @@
         "ability": "Defiant",
         "item": "Muscle Band"
       }
-    ]
+    ],
+    "kind": "boss"
   },
   {
     "id": "ho-oh",
@@ -2990,7 +3075,8 @@
         "ability": "Sacred Power",
         "item": null
       }
-    ]
+    ],
+    "kind": "boss"
   },
   {
     "id": "ho-oh-radiant",
@@ -3007,13 +3093,14 @@
         "moves": [
           "Sacred Fire",
           "Purification",
-          "Solar Beam",
+          "SolarBeam",
           "Air Slash"
         ],
         "ability": "Rebirth",
         "item": null
       }
-    ]
+    ],
+    "kind": "boss"
   },
   {
     "id": "cyrus",
@@ -3084,7 +3171,8 @@
         "ability": "Intimidate",
         "item": "Sitrus Berry"
       }
-    ]
+    ],
+    "kind": "boss"
   },
   {
     "id": "giratina",
@@ -3107,6 +3195,7 @@
         "ability": "Levitate",
         "item": null
       }
-    ]
+    ],
+    "kind": "boss"
   }
 ]

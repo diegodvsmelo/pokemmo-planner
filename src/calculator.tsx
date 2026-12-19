@@ -9,11 +9,11 @@ import {ItemIcon,ItemPicker} from './item-picker';
 
 export type CalcInput={attacker?:Entry;battle?:Battle;level:number};
 type Side='left'|'right';
-type Slot={id:number};
+type Slot={id:number;type?:string};
 type Combatant={id:number;build:Build;hp:string;moves:Slot[];screen:boolean};
 const statLabel:Record<StatKey,string>={hp:'HP',attack:'Atq',defense:'Def',sp_attack:'Atq E.',sp_defense:'Def E.',speed:'Vel'};
 const number=(x:string,low:number,high:number)=>Math.min(high,Math.max(low,Math.trunc(Number(x))||0));
-const fold=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const fold=(s:string)=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9♀♂]/g,'');
 const sides=['left','right'] as const;
 const other=(side:Side):Side=>side==='left'?'right':'left';
 const slots=(ids:number[]=[])=>Array.from({length:4},(_,i)=>({id:ids[i]??0}));
@@ -56,8 +56,12 @@ export function Calculator({data,index,run,team,initial}:{data:Catalog;index:Ind
   function fighterValue(f:Fighter):Combatant|undefined {
     const p=data.pokemon.find(p=>fold(p.name)===fold(f.name));
     if(!p) return;
-    const ids=f.moves.map(name=>data.moves.find(m=>fold(m.name)===fold(name))?.id??0);
-    const value=combatant(p.id,f.level,ids);
+    const value=combatant(p.id,f.level);
+    f.moves.slice(0,4).forEach((name,i)=>{
+      const typed=name.match(/^Hidden Power \(([A-Za-z]+)\)$/i);
+      const move=data.moves.find(m=>fold(m.name)===fold(typed?'Hidden Power':name));
+      if(move)value.moves[i]={id:move.id,type:typed?.[1].toUpperCase()};
+    });
     value.build={...value.build,ability:f.ability??'',item:itemName(f.item??'')};
     return value;
   }
@@ -127,13 +131,17 @@ export function Calculator({data,index,run,team,initial}:{data:Catalog;index:Ind
     setSide(side,{...value,moves:value.moves.map((slot,j)=>j===i?next:slot)});
     setPick({side,i});
   }
+  function slotMove(slot:Slot){
+    const base=index.moves.get(slot.id);
+    return base&&slot.type?{...base,type:slot.type}:base;
+  }
   function outcomeFor(side:Side,slot:Slot){
-    const move=index.moves.get(slot.id);
+    const move=slotMove(slot);
     if(!move) return {message:'Escolha um golpe para calcular o dano.'};
     const target=combatants[other(side)];
     const attacker=combatants[side];
     const relevant=effectiveMove(move,conditions.weather);
-    const factor=damaging(move)&&!/^(hidden power|nature power)$/i.test(move.name)
+    const factor=damaging(move)&&move.name!=='Nature Power'&&(move.name!=='Hidden Power'||slot.type)
       ?matchup(relevant.type,species(other(side)).types,target.build.ability,attacker.build.ability).multiplier
       :undefined;
     try{
@@ -143,7 +151,7 @@ export function Calculator({data,index,run,team,initial}:{data:Catalog;index:Ind
     }catch(error){return {factor,message:error instanceof Error?error.message:'Não foi possível calcular.'};}
   }
   const selectedSlot=combatants[pick.side].moves[pick.i];
-  const selectedMove=index.moves.get(selectedSlot.id);
+  const selectedMove=slotMove(selectedSlot);
   const outcome=outcomeFor(pick.side,selectedSlot);
   const berry=outcome.result?.activatedBerry;
   const berryItem=berry&&data.heldItems?.find(item=>item.name===berry.name);
@@ -171,7 +179,7 @@ export function Calculator({data,index,run,team,initial}:{data:Catalog;index:Ind
             const label=side==='left'&&i===0?'Golpe':`Golpe ${i+1} — ${labelFor(side)}`;
             return <div className={`calc-move-row ${active?'active':''}`} key={i}>
               <span className="slot-number">{i+1}</span>
-              <MovePicker label={label} value={slot.id} moves={options} change={id=>changeSlot(side,i,{id})}/>
+              <MovePicker label={label} value={slot.id} moves={slot.type?options.map(m=>m.id===slot.id?slotMove(slot)??m:m):options} change={id=>changeSlot(side,i,id===slot.id?slot:{id})}/>
               <span className="multiplier" data-match={outcomeTone(o.factor)} title="Efetividade por tipo e habilidade aplicada">{o.factor===undefined?'—':`${o.factor}x`}</span>
               <button className="move-result" aria-pressed={active} onClick={()=>setPick({side,i})}>{o.result?`${pct(100*o.result.min/o.result.defHp)}–${pct(100*o.result.max/o.result.defHp)}`:slot.id?'Detalhes':'—'}</button>
             </div>;
