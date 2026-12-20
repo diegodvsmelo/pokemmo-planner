@@ -22,6 +22,12 @@ export function PickerDialog({label,selected,trigger,searchLabel,placeholder,cat
   const [limited,setLimited]=useState(false);
   const options=useRef<HTMLDivElement>(null);
   const [order,setOrder]=useState(orders?.[0]?.value??'');
+  function chooseMethod(next:string){
+    setMethod(next);
+    setLimited(false);
+    if(next==='level')setOrder('level');
+    else if(order==='level')setOrder(orders?.[0]?.value??'');
+  }
   useLayoutEffect(()=>{options.current?.scrollTo(0,0);},[query,category,order,method,limited]);
   const title=useId();
   useLayoutEffect(()=>{
@@ -30,7 +36,7 @@ export function PickerDialog({label,selected,trigger,searchLabel,placeholder,cat
   const close=()=>dialog.current?.close();
   return <>
     <button className="secondary move-choice" type="button" ref={button} aria-label={selected?`${label}: ${selected}`:label} aria-haspopup="dialog" onClick={()=>{
-      setQuery('');setCategory('');setMethod('');setLimited(false);setOpen(true);
+      setQuery('');setCategory('');chooseMethod('');setOpen(true);
     }}>
       <span className="move-choice-content">{trigger}</span><span aria-hidden="true">⌄</span>
     </button>
@@ -43,9 +49,9 @@ export function PickerDialog({label,selected,trigger,searchLabel,placeholder,cat
         <div className="dialog-head"><h2 id={title}>{label}</h2><button type="button" className="move-dialog-close" onClick={close}><span aria-hidden="true">×</span> Fechar</button></div>
         <div className={`moves-grid${orders?' picker-controls-with-order':''}`}>
           <label className="field"><span>{searchLabel}</span><input type="search" ref={search} value={query} onChange={e=>setQuery(e.target.value)} placeholder={placeholder}/></label>
-          {learning&&<label className="field"><span>Aprendizado</span><select value={method} onChange={e=>{setMethod(e.target.value);setLimited(false);}}><option value="">Todos</option>{learningMethods.map(m=><option key={m.value} value={m.value}>{m.label}</option>)}</select></label>}
+          {learning&&<label className="field"><span>Aprendizado</span><select value={method} onChange={e=>chooseMethod(e.target.value)}><option value="">Todos</option>{learningMethods.map(m=><option key={m.value} value={m.value}>{m.label}</option>)}</select></label>}
           {categories&&<label className="field"><span>Categoria</span><select value={category} onChange={e=>setCategory(e.target.value)}><option value="">Todas</option>{categories.map(c=><option key={c.value} value={c.value}>{c.label}</option>)}</select></label>}
-          {orders&&<label className="field"><span>Ordenar por</span><select value={order} onChange={e=>setOrder(e.target.value)}>{orders.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}</select></label>}
+          {orders&&<label className="field"><span>Ordenar por</span><select value={order} onChange={e=>setOrder(e.target.value)}>{method==='level'&&<option value="level">Menor nível</option>}{orders.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}</select></label>}
         </div>
         {method==='level'&&!!cap&&<label className="check level-limit"><input type="checkbox" checked={limited} onChange={e=>setLimited(e.target.checked)}/>Só até o nível {cap}</label>}
         <div className="move-options" ref={options}>{children({query,category,order,method,limit:limited&&cap?cap:undefined,close})}</div>

@@ -5,10 +5,10 @@ export const learningMethods=[
   {value:'machine',label:'TM/HM'},
   {value:'breed',label:'Criação (Breed)'},
   {value:'tutor',label:'Tutor'},
-  {value:'prevo',label:'Pré-evolução'},
-  {value:'evolve',label:'Ao evoluir'},
-  {value:'special',label:'Especial'},
 ];
+
+// These sources still describe moves in the unfiltered list.
+const otherSources:Record<string,string>={prevo:'Pré-evolução',evolve:'Ao evoluir',special:'Especial'};
 
 export function learningMethod(type:string){
   const key=type.trim().toUpperCase();
@@ -23,8 +23,10 @@ export function learnLabel(entry:Learn,cap?:number|null){
     return `Nv. ${entry.level}${cap&&entry.level>cap?' · acima do limite':''}`;
   }
   if(key==='breed')return entry.type.toUpperCase().includes('ITEM')?'Criação com item':'Criação';
-  return learningMethods.find(option=>option.value===key)?.label??entry.type;
+  return learningMethods.find(option=>option.value===key)?.label??otherSources[key]??entry.type;
 }
+
+export const byLevel=(a:Learn,b:Learn)=>(a.level??Infinity)-(b.level??Infinity)||a.name.localeCompare(b.name,'pt-BR');
 
 // A move may have several sources, including more than one level.
 export function learnByMove(learn:Learn[]){
@@ -34,6 +36,7 @@ export function learnByMove(learn:Learn[]){
     if(!list.some(m=>m.type===entry.type&&m.level===entry.level))list.push(entry);
     byMove.set(entry.id,list);
   }
+  for(const list of byMove.values())if(list.length>1)list.sort(byLevel);
   return byMove;
 }
 

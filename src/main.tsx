@@ -5,7 +5,7 @@ import {access,availability,capFor,eligibility,evolutionLabel,indexCatalog,initi
 import {typeLabels,types} from './damage';
 import {Calculator,type CalcInput} from './calculator';
 import {CategoryIcon,TypeIcon} from './battle-icons';
-import {learnByMove,learnLabel,learningMethods,matchesSource} from './learning';
+import {byLevel,learnByMove,learnLabel,learningMethods,matchesSource} from './learning';
 import {MoveFacts} from './move-picker';
 import {Sprite} from './sprite';
 import {TeamBuilder} from './team-builder';
@@ -323,6 +323,7 @@ function DexDetail({pokemon:p,index,run,region,badge,cap,onClose,add}:{pokemon:P
   const failures=eligibility(p,run,region,index);
   const encounters=[...new Map(p.encounters.filter(e=>e.region===local).map(e=>[JSON.stringify([e.place,e.method,e.min,e.max,e.season,e.lure,e.horde,e.rarity]),e])).values()];
   const learnset=[...learnByMove(p.learn.filter(m=>matchesSource(m,learn)&&normalize(m.name).replace(/[^a-z0-9]/g,'').includes(normalize(search).replace(/[^a-z0-9]/g,''))))];
+  if(learn==='level')learnset.sort(([,a],[,b])=>byLevel(a[0],b[0]));
   return <dialog ref={dialog} onClick={e=>{
     if(e.target!==e.currentTarget)return;
     const box=e.currentTarget.getBoundingClientRect();

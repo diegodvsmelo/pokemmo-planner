@@ -5,7 +5,8 @@ import {damage,defaultBuild,effectiveness,finalStat,itemName,matchup} from './da
 import {coverage} from './team-builder';
 import {teamSlots} from './planner';
 import {battleSprite} from './sprite';
-import {learnByMove,learnLabel,learningMethod,matchesSource} from './learning';
+import {byLevel,learnByMove,learnLabel,learningMethod,learningMethods,matchesSource} from './learning';
+import {compareTypes,groupCounts} from './move-picker';
 import type {Catalog,Run} from './types';
 
 const catalog=catalogFile as Catalog;
@@ -14,6 +15,17 @@ const p=(id:number)=>dex.pokemon.get(id)!;
 const fresh=()=>structuredClone(initialRun);
 
 describe('aprendizado',()=>{
+  it('oferece quatro filtros e ordena cada golpe pelo primeiro nível conhecido',()=>{
+    expect(learningMethods.map(m=>m.value)).toEqual(['level','machine','breed','tutor']);
+    const level=(id:number,name:string,level:number)=>({id,name,type:'level',level});
+    const groups=learnByMove([level(1,'Z',20),level(2,'A',10),level(1,'Z',2),level(3,'B',10)]);
+    expect([...groups.values()].map(s=>s[0]).sort(byLevel).map(m=>m.name)).toEqual(['Z','A','B']);
+  });
+  it('prioriza os tipos mais frequentes e desempata pelo nome em português',()=>{
+    const types=['FIRE','GRASS','WATER','GRASS'];
+    const counts=groupCounts(types.map(type=>({type})));
+    expect([...counts.keys()].sort((a,b)=>compareTypes(a,b,counts))).toEqual(['GRASS','WATER','FIRE']);
+  });
   it('normaliza métodos do catálogo sem perder os casos especiais',()=>{
     expect(['TM??','TM01','HM','HM03','EGG','EGG & ITEM','TUTOR','EVOLVE','PREVO','SPECIAL'].map(learningMethod))
       .toEqual(['machine','machine','machine','machine','breed','breed','tutor','evolve','prevo','special']);
