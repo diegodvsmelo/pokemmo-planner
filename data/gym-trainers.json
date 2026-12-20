@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-18",
+  "checkedOn": "2026-12-20",
   "battles": [
     {
       "id": "gym-trainer-pewter-1",
@@ -948,39 +948,282 @@
     },
     {
       "id": "gym-trainer-viridian-1",
-      "name": "Treinador do ginásio 1",
+      "name": "Tamer Cole",
       "region": "Kanto",
       "gym": null,
-      "detail": "Viridian Gym · Setor das setas, após a seta que leva ao norte",
-      "party": [],
-      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "detail": "Viridian Gym · Setor das setas",
+      "party": [
+        {
+          "name": "Tauros",
+          "level": 46,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Nidorino",
+          "level": 46,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Viridian_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 8,
-      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+      "note": "O guia passa por três treinadores. Falta identificar quais dos oito aparecem nesse percurso."
     },
     {
       "id": "gym-trainer-viridian-2",
-      "name": "Treinador do ginásio 2",
+      "name": "Black Belt Kiyo",
       "region": "Kanto",
       "gym": null,
-      "detail": "Viridian Gym · Corredor norte · Primeiro treinador",
-      "party": [],
-      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "detail": "Viridian Gym · Setor das setas",
+      "party": [
+        {
+          "name": "Machoke",
+          "level": 47,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Viridian_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 8,
-      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+      "note": "O guia passa por três treinadores. Falta identificar quais dos oito aparecem nesse percurso."
     },
     {
       "id": "gym-trainer-viridian-3",
-      "name": "Treinador do ginásio 3",
+      "name": "Cooltrainer Samuel",
       "region": "Kanto",
       "gym": null,
-      "detail": "Viridian Gym · Corredor norte · Segundo treinador",
-      "party": [],
-      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "detail": "Viridian Gym · Setor das setas",
+      "party": [
+        {
+          "name": "Sandslash",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Sandslash",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Nidorino",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Nidoking",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Rhyhorn",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Viridian_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 8,
-      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+      "note": "O guia passa por três treinadores. Falta identificar quais dos oito aparecem nesse percurso."
+    },
+    {
+      "id": "gym-trainer-viridian-4",
+      "name": "Black Belt Atsushi",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Viridian Gym · Setor das setas",
+      "party": [
+        {
+          "name": "Machoke",
+          "level": 46,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Machoke",
+          "level": 46,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Viridian_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "O guia passa por três treinadores. Falta identificar quais dos oito aparecem nesse percurso."
+    },
+    {
+      "id": "gym-trainer-viridian-5",
+      "name": "Tamer Jason",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Viridian Gym · Setor das setas",
+      "party": [
+        {
+          "name": "Rhydon",
+          "level": 46,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Sandslash",
+          "level": 46,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Viridian_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "O guia passa por três treinadores. Falta identificar quais dos oito aparecem nesse percurso."
+    },
+    {
+      "id": "gym-trainer-viridian-6",
+      "name": "Cooltrainer Yuji",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Viridian Gym · Setor das setas",
+      "party": [
+        {
+          "name": "Sandslash",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Onix",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Dugtrio",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Marowak",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Graveler",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Viridian_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "O guia passa por três treinadores. Falta identificar quais dos oito aparecem nesse percurso."
+    },
+    {
+      "id": "gym-trainer-viridian-7",
+      "name": "Cooltrainer Warren",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Viridian Gym · Setor das setas",
+      "party": [
+        {
+          "name": "Rhyhorn",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Nidorina",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Nidoqueen",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Marowak",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Marowak",
+          "level": 44,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Viridian_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "O guia passa por três treinadores. Falta identificar quais dos oito aparecem nesse percurso."
+    },
+    {
+      "id": "gym-trainer-viridian-8",
+      "name": "Black Belt Takashi",
+      "region": "Kanto",
+      "gym": null,
+      "detail": "Viridian Gym · Setor das setas",
+      "party": [
+        {
+          "name": "Machoke",
+          "level": 45,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Machoke",
+          "level": 45,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Graveler",
+          "level": 45,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Viridian_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "O guia passa por três treinadores. Falta identificar quais dos oito aparecem nesse percurso."
     },
     {
       "id": "gym-trainer-violet-1",
@@ -4233,84 +4476,249 @@
       "name": "Worker Felix",
       "region": "Unova",
       "gym": null,
-      "detail": "Driftveil Gym",
-      "party": [],
+      "detail": "Driftveil Gym · Elevadores da mina",
+      "party": [
+        {
+          "name": "Palpitoad",
+          "level": 28,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Drilbur",
+          "level": 28,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
       "source": "https://pokemmo.shoutwiki.com/wiki/Driftveil_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 5,
-      "note": "2 Pokémon no nível 28. O caminho até Clay exige três dos cinco treinadores. A wiki não vincula os treinadores aos passos do trajeto."
+      "note": "Para chegar a Clay, é preciso vencer três dos cinco treinadores. A wiki não identifica quais três ficam no caminho mais curto."
     },
     {
       "id": "gym-trainer-driftveil-2",
       "name": "Worker Sterling",
       "region": "Unova",
       "gym": null,
-      "detail": "Driftveil Gym",
-      "party": [],
+      "detail": "Driftveil Gym · Elevadores da mina",
+      "party": [
+        {
+          "name": "Sandile",
+          "level": 28,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Drilbur",
+          "level": 28,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
       "source": "https://pokemmo.shoutwiki.com/wiki/Driftveil_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 5,
-      "note": "2 Pokémon no nível 28. O caminho até Clay exige três dos cinco treinadores. A wiki não vincula os treinadores aos passos do trajeto."
+      "note": "Para chegar a Clay, é preciso vencer três dos cinco treinadores. A wiki não identifica quais três ficam no caminho mais curto."
     },
     {
       "id": "gym-trainer-driftveil-3",
       "name": "Worker Don",
       "region": "Unova",
       "gym": null,
-      "detail": "Driftveil Gym",
-      "party": [],
+      "detail": "Driftveil Gym · Elevadores da mina",
+      "party": [
+        {
+          "name": "Krokorok",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
       "source": "https://pokemmo.shoutwiki.com/wiki/Driftveil_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 5,
-      "note": "1 Pokémon no nível 29. O caminho até Clay exige três dos cinco treinadores. A wiki não vincula os treinadores aos passos do trajeto."
+      "note": "Para chegar a Clay, é preciso vencer três dos cinco treinadores. A wiki não identifica quais três ficam no caminho mais curto."
+    },
+    {
+      "id": "gym-trainer-driftveil-4",
+      "name": "Clerk Isaac",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Driftveil Gym · Elevadores da mina",
+      "party": [
+        {
+          "name": "Palpitoad",
+          "level": 27,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Sandile",
+          "level": 27,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Sandile",
+          "level": 27,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Driftveil_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "note": "Para chegar a Clay, é preciso vencer três dos cinco treinadores. A wiki não identifica quais três ficam no caminho mais curto."
+    },
+    {
+      "id": "gym-trainer-driftveil-5",
+      "name": "Clerk Katie",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Driftveil Gym · Elevadores da mina",
+      "party": [
+        {
+          "name": "Drilbur",
+          "level": 29,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Driftveil_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 5,
+      "note": "Para chegar a Clay, é preciso vencer três dos cinco treinadores. A wiki não identifica quais três ficam no caminho mais curto."
     },
     {
       "id": "gym-trainer-mistralton-1",
-      "name": "Treinador do ginásio 1",
+      "name": "Worker Cliff",
       "region": "Unova",
       "gym": null,
-      "detail": "Mistralton Gym · Rota dos canhões · Primeiro treinador",
-      "party": [],
-      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "detail": "Mistralton Gym · Rota dos canhões",
+      "party": [
+        {
+          "name": "Tranquill",
+          "level": 32,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Tranquill",
+          "level": 32,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mistralton_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 6,
-      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+      "note": "O guia passa por quatro treinadores. Falta identificar quais dos cinco aparecem nesse percurso."
     },
     {
       "id": "gym-trainer-mistralton-2",
-      "name": "Treinador do ginásio 2",
+      "name": "Worker Brady",
       "region": "Unova",
       "gym": null,
-      "detail": "Mistralton Gym · Rota dos canhões · Terceiro treinador",
-      "party": [],
-      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "detail": "Mistralton Gym · Rota dos canhões",
+      "party": [
+        {
+          "name": "Ducklett",
+          "level": 32,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Woobat",
+          "level": 32,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mistralton_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 6,
-      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+      "note": "O guia passa por quatro treinadores. Falta identificar quais dos cinco aparecem nesse percurso."
     },
     {
       "id": "gym-trainer-mistralton-3",
-      "name": "Treinador do ginásio 3",
+      "name": "Pilot Ted",
       "region": "Unova",
       "gym": null,
-      "detail": "Mistralton Gym · Rota dos canhões · Quarto treinador",
-      "party": [],
-      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "detail": "Mistralton Gym · Rota dos canhões",
+      "party": [
+        {
+          "name": "Ducklett",
+          "level": 32,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Sigilyph",
+          "level": 32,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mistralton_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 6,
-      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+      "note": "O guia passa por quatro treinadores. Falta identificar quais dos cinco aparecem nesse percurso."
     },
     {
       "id": "gym-trainer-mistralton-4",
-      "name": "Treinador do ginásio 4",
+      "name": "Pilot Chase",
       "region": "Unova",
       "gym": null,
-      "detail": "Mistralton Gym · Rota dos canhões · Quinto treinador",
-      "party": [],
-      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "detail": "Mistralton Gym · Rota dos canhões",
+      "party": [
+        {
+          "name": "Unfezant",
+          "level": 33,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mistralton_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 6,
-      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+      "note": "O guia passa por quatro treinadores. Falta identificar quais dos cinco aparecem nesse percurso."
+    },
+    {
+      "id": "gym-trainer-mistralton-5",
+      "name": "Worker Arnold",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Mistralton Gym · Rota dos canhões",
+      "party": [
+        {
+          "name": "Swoobat",
+          "level": 33,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Mistralton_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 6,
+      "note": "O guia passa por quatro treinadores. Falta identificar quais dos cinco aparecem nesse percurso."
     },
     {
       "id": "gym-trainer-icirrus-1",
@@ -4463,27 +4871,198 @@
     },
     {
       "id": "gym-trainer-opelucid-1",
-      "name": "Treinador do ginásio 1",
+      "name": "Ace Trainer Webster",
       "region": "Unova",
       "gym": null,
-      "detail": "Opelucid Gym · Plataformas em forma de dragão · Primeiro treinador do percurso",
-      "party": [],
-      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "detail": "Opelucid Gym · Plataformas em forma de dragão",
+      "party": [
+        {
+          "name": "Fraxure",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Opelucid_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 8,
-      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+      "note": "A posição do treinador no percurso até Iris ainda precisa de confirmação."
     },
     {
       "id": "gym-trainer-opelucid-2",
-      "name": "Treinador do ginásio 2",
+      "name": "Ace Trainer Olwen",
       "region": "Unova",
       "gym": null,
-      "detail": "Opelucid Gym · Plataformas em forma de dragão · Último treinador antes de Iris",
-      "party": [],
-      "source": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/",
+      "detail": "Opelucid Gym · Plataformas em forma de dragão",
+      "party": [
+        {
+          "name": "Deino",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Opelucid_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 8,
-      "note": "O guia registra esta luta em um caminho até o líder. Ainda falta confirmar se é possível evitá-la."
+      "note": "A posição do treinador no percurso até Iris ainda precisa de confirmação."
+    },
+    {
+      "id": "gym-trainer-opelucid-3",
+      "name": "Ace Trainer Jose",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Opelucid Gym · Plataformas em forma de dragão",
+      "party": [
+        {
+          "name": "Fraxure",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Fraxure",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Opelucid_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "A posição do treinador no percurso até Iris ainda precisa de confirmação."
+    },
+    {
+      "id": "gym-trainer-opelucid-4",
+      "name": "Ace Trainer Clara",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Opelucid Gym · Plataformas em forma de dragão",
+      "party": [
+        {
+          "name": "Fraxure",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Opelucid_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "A posição do treinador no percurso até Iris ainda precisa de confirmação."
+    },
+    {
+      "id": "gym-trainer-opelucid-5",
+      "name": "Veteran Hugo",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Opelucid Gym · Plataformas em forma de dragão",
+      "party": [
+        {
+          "name": "Druddigon",
+          "level": 42,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Opelucid_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "A posição do treinador no percurso até Iris ainda precisa de confirmação."
+    },
+    {
+      "id": "gym-trainer-opelucid-6",
+      "name": "Ace Trainer Tom",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Opelucid Gym · Plataformas em forma de dragão",
+      "party": [
+        {
+          "name": "Deino",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Fraxure",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Druddigon",
+          "level": 39,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Opelucid_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "A posição do treinador no percurso até Iris ainda precisa de confirmação."
+    },
+    {
+      "id": "gym-trainer-opelucid-7",
+      "name": "Ace Trainer Dara",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Opelucid Gym · Plataformas em forma de dragão",
+      "party": [
+        {
+          "name": "Deino",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Druddigon",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Opelucid_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "A posição do treinador no percurso até Iris ainda precisa de confirmação."
+    },
+    {
+      "id": "gym-trainer-opelucid-8",
+      "name": "Veteran Kim",
+      "region": "Unova",
+      "gym": null,
+      "detail": "Opelucid Gym · Plataformas em forma de dragão",
+      "party": [
+        {
+          "name": "Fraxure",
+          "level": 40,
+          "moves": [],
+          "ability": null,
+          "item": null
+        },
+        {
+          "name": "Fraxure",
+          "level": 41,
+          "moves": [],
+          "ability": null,
+          "item": null
+        }
+      ],
+      "source": "https://pokemmo.shoutwiki.com/wiki/Opelucid_Gym#Trainers",
+      "kind": "gym-trainer",
+      "gymTrainer": 8,
+      "note": "A posição do treinador no percurso até Iris ainda precisa de confirmação."
     },
     {
       "id": "gym-trainer-blackthorn-5",
@@ -4495,31 +5074,7 @@
       "source": "https://pokemmo.shoutwiki.com/wiki/Blackthorn_Gym#Trainers",
       "kind": "gym-trainer",
       "gymTrainer": 8,
-      "note": "2 Pokémon no nível 40. O roteiro documenta quatro lutas até Clair. A relação entre o percurso e os nomes da wiki ainda está a confirmar."
-    },
-    {
-      "id": "gym-trainer-driftveil-4",
-      "name": "Clerk Isaac",
-      "region": "Unova",
-      "gym": null,
-      "detail": "Driftveil Gym",
-      "party": [],
-      "source": "https://pokemmo.shoutwiki.com/wiki/Driftveil_Gym#Trainers",
-      "kind": "gym-trainer",
-      "gymTrainer": 5,
-      "note": "3 Pokémon no nível 27. O caminho até Clay exige três dos cinco treinadores. A wiki não vincula os treinadores aos passos do trajeto."
-    },
-    {
-      "id": "gym-trainer-driftveil-5",
-      "name": "Clerk Katie",
-      "region": "Unova",
-      "gym": null,
-      "detail": "Driftveil Gym",
-      "party": [],
-      "source": "https://pokemmo.shoutwiki.com/wiki/Driftveil_Gym#Trainers",
-      "kind": "gym-trainer",
-      "gymTrainer": 5,
-      "note": "1 Pokémon no nível 29. O caminho até Clay exige três dos cinco treinadores. A wiki não vincula os treinadores aos passos do trajeto."
+      "note": "1 Pokémon no nível 40. O roteiro documenta quatro lutas até Clair. A relação entre o percurso e os nomes da wiki ainda está a confirmar."
     }
   ]
 }

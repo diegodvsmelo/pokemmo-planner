@@ -13,7 +13,7 @@ export type Fighter = {name:string; level:number; moves:string[]; ability?:strin
 export type Battle = {
   id:string; name:string; region:Region; gym:number|null; detail:string; party:Fighter[]; source:string; note?:string;
   kind?:'rival'|'required'|'boss'|'gym-trainer'; group?:string; variant?:string; variantBy?:'route'|'trainer'; phase?:'optional'|'postgame';
-  gymTrainer?:number; passage?:'required'|'choice'|'avoidable'; league?:'elite-four'|'champion';
+  gymTrainer?:number; passage?:'required'|'choice'|'avoidable'; league?:'elite-four'|'champion'; guide?:string;
 };
 export type Catalog = {schema:1; version:string; checkedAt:string; pokemon:Pokemon[]; moves:Move[]; battles:Battle[]; heldItems?:HeldItem[]; battlesReviewedOn?:string};
 export type Entry = {uid:string; id:number; origin?:Region; level?:number; moves:number[]; position?:number; ability?:string; item?:string};

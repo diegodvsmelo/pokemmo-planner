@@ -5,6 +5,7 @@ import {access,availability,capFor,eligibility,evolutionLabel,indexCatalog,initi
 import {typeLabels,types} from './damage';
 import {Calculator,type CalcInput} from './calculator';
 import {CategoryIcon,TypeIcon} from './battle-icons';
+import {learnByMove,learnLabel,learningMethods,matchesSource} from './learning';
 import {MoveFacts} from './move-picker';
 import {Sprite} from './sprite';
 import {TeamBuilder} from './team-builder';
@@ -35,6 +36,12 @@ function App(){
   const [catalog,setCatalog]=useState<Awaited<ReturnType<typeof refreshCatalog>>>();
   const [startup,setStartup]=useState('');
   const [notice,setNotice]=useState('');
+  const [added,setAdded]=useState('');
+  useEffect(()=>{
+    if(!added)return;
+    const timer=setTimeout(()=>setAdded(''),3600);
+    return ()=>clearTimeout(timer);
+  },[added]);
   const [book,setBook]=useState<SaveBook>(()=>defaultBook(initialRun));
   const run=currentRun(book);
   const setRun:React.Dispatch<React.SetStateAction<Run>>=update=>setBook(b=>{
@@ -49,6 +56,7 @@ function App(){
   });
   const [ready,setReady]=useState(false);
   const [tab,setTab]=useState<Tab>('Times');
+  useEffect(()=>setAdded(''),[tab]);
   const [region,setRegion]=useState<Region>('Kanto');
   const [badge,setBadge]=useState<number|null>(null);
   const [selectedGym,setSelectedGym]=useState('');
@@ -142,7 +150,7 @@ function App(){
       return {...s,teams:{...s.teams,[region]:[...stabilized,{...entry,position}]}};
     });
     const save=book.extras.find(s=>s.id===book.active);
-    setNotice(save?`${p.name} adicionado ao time “${save.name}”.`:`${p.name} adicionado ao time de ${region}.`);
+    setAdded(save?`${p.name} adicionado ao time “${save.name}”.`:`${p.name} adicionado ao time de ${region}.`);
   }
   function exportRun(){
     const url=URL.createObjectURL(new Blob([JSON.stringify(run,null,2)],{type:'application/json'}));
@@ -152,7 +160,7 @@ function App(){
   return <div className={`app${tab==='Times'?' team-page':''}`}>
     <header className="top">
       <div className="brand"><img src="./icon.svg" alt=""/><div><strong>Atlas de campanha</strong><small>Planejador PokeMMO</small></div></div>
-      <nav aria-label="Seções">{tabs.map(t=><button key={t} aria-current={tab===t?'page':undefined} onClick={()=>setTab(t)}>{t}</button>)}</nav>
+      <nav aria-label="Seções">{tabs.map(t=><button key={t} aria-current={tab===t?'page':undefined} onClick={()=>{setTab(t);window.scrollTo(0,0);}}>{t}</button>)}</nav>
       <button className="secondary theme-toggle" aria-pressed={dark} onClick={()=>setDark(v=>!v)}>{dark?'☀ Tema claro':'☾ Tema escuro'}</button>
     </header>
     <main>
@@ -166,13 +174,14 @@ function App(){
       </section>}
       {run.rules.budget&&tab==='Pokédex'&&<p className="budget-line" aria-live="polite"><strong>{total(run.teams[region],index)} / {run.rules.total} BST</strong> · {run.teams[region].length}/6 no time de {region}</p>}
       {notice&&<div className="notice" role="status">{notice}<button aria-label="Dispensar aviso" onClick={()=>setNotice('')}>×</button></div>}
+      {added&&<div className="notice success" role="status">{added}<button aria-label="Fechar confirmação" onClick={()=>setAdded('')}>×</button></div>}
       {tab==='Pokédex'&&<Dex {...{data,index,run,region,badge,cap}} open={p=>{setDetailPosition(undefined);setDetail(p.id);}} add={add} />}
-      {tab==='Times'&&<TeamBuilder key={`${book.active}:${viewRed?'Red':region}`} {...{index,run,setRun,book}} heldItems={data.heldItems??[]} activeSlot={viewRed?'Red':region}
-        milestone={viewRed?undefined:milestone} onCalc={attacker=>openCalc({attacker})} onSlot={selectSlot} onRules={()=>setTab('Regras')} onCreate={createSave}
+      {tab==='Times'&&<TeamBuilder key={`${book.active}:${viewRed?'Red':region}`} {...{index,run,setRun,book,cap}} heldItems={data.heldItems??[]} activeSlot={viewRed?'Red':region}
+        milestone={viewRed?undefined:milestone} onCalc={attacker=>openCalc({attacker})} onSlot={selectSlot} onRules={()=>{setTab('Regras');window.scrollTo(0,0);}} onCreate={createSave}
         pool={position=><Dex key={region} embedded {...{data,index,run,region,badge,cap}} open={p=>{setDetailPosition(position);setDetail(p.id);}} add={p=>add(p,position)}/>}/>}
       {tab==='Combates'&&<Battles {...{data,region}} onCalc={battle=>openCalc({battle})} />}
       {tab==='Calculadora'&&<Calculator key={JSON.stringify(calc)} {...{data,index,run}} team={viewRed?'Red':region} initial={calc}/>}
-      {tab==='Regras'&&<section className="section"><h2>Regras da campanha</h2><Settings {...{run,setRun}}/>
+      {tab==='Regras'&&<section className="section"><div className="section-head dex-head"><h2>Regras da campanha</h2><button onClick={()=>{setTab('Times');window.scrollTo(0,0);}}>Voltar ao time</button></div><Settings {...{run,setRun}}/>
         <div className="actions"><button onClick={exportRun}>Exportar run</button><button className="secondary" onClick={()=>importInput.current?.click()}>Importar run</button></div>
       </section>}
       <input ref={importInput} hidden type="file" accept=".json,application/json" onChange={async e=>{
@@ -205,6 +214,23 @@ function Dex({data,index,run,region,badge,cap,open,add,embedded=false}:{data:Cat
   const [method,setMethod]=useState('');
   const [stage,setStage]=useState('');
   const [page,setPage]=useState(0);
+  const [attack,setAttack]=useState('');
+  const [source,setSource]=useState('');
+  const [sort,setSort]=useState('');
+  const results=useRef<HTMLDivElement>(null);
+  function resetFilters(){
+    setQuery('');setAttack('');setSource('');setSort('');setPrimary('');setSecondary('');
+    setMonotype(false);setFamily(false);setOnlyAllowed(badge===null?undefined:false);setOnlyBefore(badge===null);
+    setOrigin('');setRoute('');setMethod('');setStage('');setPage(0);
+  }
+  function goToPage(n:number){
+    setPage(n);
+    results.current?.scrollIntoView({block:'start'});
+  }
+  useEffect(()=>setPage(0),[region,badge]);
+  const term=normalize(query.trim());
+  const number=/^#?\d+$/.test(term)?Number(term.replace('#','')):undefined;
+  const attackKey=normalize(attack).replace(/[^a-z0-9]/g,'');
   const all=useMemo(()=>{
     const byFamily=new Map<number,ReturnType<typeof item>>();
     const inLocation=(e:Pokemon['encounters'][number])=>(!origin||e.region===origin)&&
@@ -216,7 +242,8 @@ function Dex({data,index,run,region,badge,cap,open,add,embedded=false}:{data:Cat
     const result=data.pokemon.filter(p=>{
       if((embedded||scope==='regional')&&(p.battleOnly||p.unavailable))return false;
       if(scope==='regional'&&!p.dex.includes(region))return false;
-      if (query&&!normalize(p.name).includes(normalize(query))&&String(p.base)!==query) return false;
+      if(term&&!(number===undefined?normalize(p.name).includes(term):p.base===number))return false;
+      if((source||attackKey)&&!p.learn.some(e=>matchesSource(e,source)&&(!attackKey||normalize(e.name).replace(/[^a-z0-9]/g,'').includes(attackKey))))return false;
       if (primary&&!p.types.includes(primary)||secondary&&(!p.types.includes(secondary)||p.types.length!==2)||monotype&&p.types.length!==1) return false;
       if (stage==='basic'&&(p.parents.length||!p.evolves.length)||stage==='middle'&&(!p.parents.length||!p.evolves.length)||
         stage==='final'&&(!p.parents.length||p.evolves.length)||stage==='single'&&(p.parents.length||p.evolves.length)) return false;
@@ -225,18 +252,22 @@ function Dex({data,index,run,region,badge,cap,open,add,embedded=false}:{data:Cat
       if(method==='horde-only'&&atLocation.some(e=>!e.horde)||method==='lure-only'&&atLocation.some(e=>!e.lure))return false;
       return atLocation.some(encounterMatches);
     }).map(item).filter(row=>(!onlyAllowed||!row.issues.length)&&(badge===null||!onlyBefore||['local','transfer'].includes(row.a.kind)));
-    if(!family) return result;
-    for(const row of result){
-      const previous=byFamily.get(row.p.family);
-      const includesEvolution=(base:number,target:number):boolean=>{
-        const next=index.pokemon.get(base)?.evolves??[];
-        return next.some(e=>e.id===target||includesEvolution(e.id,target));
-      };
-      if(!previous||includesEvolution(previous.p.base,row.p.base)||
-        (!includesEvolution(row.p.base,previous.p.base)&&row.p.bst>previous.p.bst)) byFamily.set(row.p.family,row);
+    if(family){
+      for(const row of result){
+        const previous=byFamily.get(row.p.family);
+        const includesEvolution=(base:number,target:number):boolean=>{
+          const next=index.pokemon.get(base)?.evolves??[];
+          return next.some(e=>e.id===target||includesEvolution(e.id,target));
+        };
+        if(!previous||includesEvolution(previous.p.base,row.p.base)||
+          (!includesEvolution(row.p.base,previous.p.base)&&row.p.bst>previous.p.bst)) byFamily.set(row.p.family,row);
+      }
     }
-    return [...byFamily.values()];
-  },[data,index,run,region,badge,cap,query,primary,secondary,monotype,family,onlyAllowed,onlyBefore,scope,origin,route,method,stage,embedded]);
+    const rows=family?[...byFamily.values()]:result;
+    if(sort==='name')rows.sort((a,b)=>a.p.name.localeCompare(b.p.name,'pt-BR'));
+    if(sort==='high'||sort==='low')rows.sort((a,b)=>(sort==='high'?-1:1)*(a.p.bst-b.p.bst));
+    return rows;
+  },[data,index,run,region,badge,cap,term,number,attackKey,source,sort,primary,secondary,monotype,family,onlyAllowed,onlyBefore,scope,origin,route,method,stage,embedded]);
   const pages=Math.max(1,Math.ceil(all.length/30));
   const activePage=Math.min(page,pages-1);
   const changed=(setter:(s:string)=>void)=>(e:React.ChangeEvent<HTMLInputElement|HTMLSelectElement>)=>{setter(e.target.value);setPage(0);};
@@ -247,10 +278,11 @@ function Dex({data,index,run,region,badge,cap,open,add,embedded=false}:{data:Cat
         <button type="button" className="secondary" aria-pressed={scope==='regional'} onClick={()=>{setScope('regional');setPage(0);}}>Regional</button>
         <button type="button" className="secondary" aria-pressed={scope==='all'} onClick={()=>{setScope('all');setPage(0);}}>Nacional</button>
       </div>}
+      <button className="secondary compact" onClick={resetFilters}>Limpar filtros</button>
       <strong className="count" aria-live="polite">{all.length} {family?'linhagens':'formas'}</strong>
     </div>
     <div className="filters">
-      <Field label="Buscar Pokémon"><input placeholder="Nome ou número" value={query} onChange={changed(setQuery)}/></Field>
+      <Field label="Buscar Pokémon"><input type="search" placeholder="Nome ou número" value={query} onChange={changed(setQuery)}/></Field>
       {embedded&&<Field label="Pokédex"><select value={scope} onChange={changed(setScope)}><option value="regional">{region}</option><option value="all">Todas as regiões</option></select></Field>}
       <Field label="Primeiro tipo"><select value={primary} onChange={changed(setPrimary)}><option value="">Qualquer</option>{types.filter(t=>t!==secondary).map(t=><option key={t} value={t}>{typeLabels[t]}</option>)}</select></Field>
       <Field label="Segundo tipo"><select disabled={monotype} value={secondary} onChange={changed(setSecondary)}><option value="">Qualquer</option>{types.filter(t=>t!==primary).map(t=><option key={t} value={t}>{typeLabels[t]}</option>)}</select></Field>
@@ -258,6 +290,9 @@ function Dex({data,index,run,region,badge,cap,open,add,embedded=false}:{data:Cat
       <Field label="Região de encontro"><select value={origin} onChange={changed(s=>setOrigin(s as Region|''))}><option value="">Todas</option>{regions.map(r=><option key={r}>{r}</option>)}</select></Field>
       <Field label="Rota ou local"><input placeholder="Ex. Route 22" value={route} onChange={changed(setRoute)}/></Field>
       <Field label="Método"><select value={method} onChange={changed(setMethod)}><option value="">Todos</option><option value="lure">Encontro com Lure</option><option value="lure-only">Exclusivo de Lure nos locais filtrados</option><option value="horde">Em horda</option><option value="horde-only">Exclusivo de horda nos locais filtrados</option><option value="hm">Com requisito de HM ou golpe de campo</option><option value="ordinary">Sem Lure e sem horda</option></select></Field>
+      <Field label="Aprende o golpe"><input type="search" placeholder="Ex. Ice Beam" value={attack} onChange={changed(setAttack)}/></Field>
+      <Field label="Aprendizado"><select value={source} onChange={changed(setSource)}><option value="">Todos</option>{learningMethods.map(m=><option key={m.value} value={m.value}>{m.label}</option>)}</select></Field>
+      <Field label="Ordenar Pokémon"><select value={sort} onChange={changed(setSort)}><option value="">Nº da Pokédex</option><option value="name">Nome (A–Z)</option><option value="high">Maior BST</option><option value="low">Menor BST</option></select></Field>
     </div>
     <div className="switches">
       <Check checked={monotype} onChange={v=>{setMonotype(v);setPage(0);if(v)setSecondary('');}}>Monotipo</Check>
@@ -265,30 +300,34 @@ function Dex({data,index,run,region,badge,cap,open,add,embedded=false}:{data:Cat
       <Check checked={onlyAllowed} onChange={v=>{setOnlyAllowed(v);setPage(0);}}>Só elegíveis pelas regras</Check>
       {badge!==null&&<Check checked={onlyBefore} onChange={v=>{setOnlyBefore(v);setPage(0);}}>Só disponíveis neste marco</Check>}
     </div>
-    <div className="table-wrap"><table><thead><tr><th>Pokémon</th><th>Tipos</th><th>BST</th><th>Obtenção</th><th>Time</th></tr></thead>
+    <div ref={results} className="table-wrap"><table><thead><tr><th>Pokémon</th><th>Tipos</th><th>BST</th><th>Obtenção</th><th>Time</th></tr></thead>
     <tbody>{all.slice(activePage*30,(activePage+1)*30).map(({p,a,issues})=><tr key={p.id}>
       <td><div className="pokemon-cell"><Sprite pokemon={p}/><div><small className="dex-no">#{String(p.base).padStart(3,'0')}</small><button className="link" onClick={()=>open(p)}>{p.name}</button></div></div></td>
       <td><div className="tags">{p.types.map(t=><TypeIcon key={t} type={t}/>)}</div></td><td className="num">{p.bst}</td>
-      <td><span className={`status ${a.kind}`}>{labels[a.kind]}</span><small className="route-note">{a.detail}</small></td>
+      <td><span className={`status ${a.kind}`}>{labels[a.kind]}</span><small className="route-note">{a.detail}</small>
+        {attackKey&&<small className="attack-hit">{p.learn.filter(e=>matchesSource(e,source)&&normalize(e.name).replace(/[^a-z0-9]/g,'').includes(attackKey)).map(e=>`${e.name} · ${learnLabel(e,cap)}`).join(' / ')}</small>}</td>
       <td><button className="secondary compact" disabled={!!issues.length||run.teams[region].length===6} title={issues.join('. ')} onClick={()=>add(p)} aria-label={`Adicionar ${p.name}`}>Adicionar</button>{issues.length>0&&<small className="route-note">{issues[0]}</small>}</td>
     </tr>)}</tbody></table>
     {!all.length&&<p className="empty">Nenhuma forma encontrada para estes filtros. Amplie a busca ou inclua encontros a conferir.</p>}</div>
-    <div className="pagination"><button className="secondary" disabled={!activePage} onClick={()=>setPage(activePage-1)}>Anterior</button><span>{activePage+1} de {pages}</span><button className="secondary" disabled={activePage+1>=pages} onClick={()=>setPage(activePage+1)}>Próxima</button></div>
+    <div className="pagination"><button className="secondary" disabled={!activePage} onClick={()=>goToPage(activePage-1)}>Anterior</button><span>{activePage+1} de {pages}</span><button className="secondary" disabled={activePage+1>=pages} onClick={()=>goToPage(activePage+1)}>Próxima</button></div>
   </section>;
 }
 
 function DexDetail({pokemon:p,index,run,region,badge,cap,onClose,add}:{pokemon:Pokemon;index:Index;run:Run;region:Region;badge:number|null;cap:number|null;onClose:()=>void;add:(p:Pokemon)=>void}){
   const dialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{dialog.current?.showModal();},[]);
-  const [learn,setLearn]=useState('all');
+  const [learn,setLearn]=useState('');
+  const [search,setSearch]=useState('');
   const [local,setLocal]=useState<Region>(region);
   const a=availability(p,region,badge,cap,run,index);
   const failures=eligibility(p,run,region,index);
   const encounters=[...new Map(p.encounters.filter(e=>e.region===local).map(e=>[JSON.stringify([e.place,e.method,e.min,e.max,e.season,e.lure,e.horde,e.rarity]),e])).values()];
-  const methods=[...new Set(p.learn.map(m=>m.type))];
-  const methodLabel:Record<string,string>={level:'Nível',tm:'MT/MO',tutor:'Tutor',egg:'Criação',special:'Especial'};
-  const learnset=p.learn.filter(m=>learn==='all'||m.type===learn);
-  return <dialog ref={dialog} onCancel={e=>{e.preventDefault();onClose();}}><div className="dialog-head"><div className="pokemon-cell"><Sprite pokemon={p} large/><div><p className="eyebrow">#{p.base} · {p.bst} BST</p><h2>{p.name}</h2></div></div><button className="secondary" aria-label="Fechar ficha" onClick={onClose}>Fechar</button></div>
+  const learnset=[...learnByMove(p.learn.filter(m=>matchesSource(m,learn)&&normalize(m.name).replace(/[^a-z0-9]/g,'').includes(normalize(search).replace(/[^a-z0-9]/g,''))))];
+  return <dialog ref={dialog} onClick={e=>{
+    if(e.target!==e.currentTarget)return;
+    const box=e.currentTarget.getBoundingClientRect();
+    if(e.clientX<box.left||e.clientX>=box.right||e.clientY<box.top||e.clientY>=box.bottom)onClose();
+  }} onCancel={e=>{e.preventDefault();onClose();}}><div className="dialog-head"><div className="pokemon-cell"><Sprite pokemon={p} large/><div><p className="eyebrow">#{p.base} · {p.bst} BST</p><h2>{p.name}</h2></div></div><button className="secondary" aria-label="Fechar ficha" onClick={onClose}>Fechar</button></div>
     <div className="tags">{p.types.map(t=><TypeIcon key={t} type={t}/>)}</div>
     <p className="route-note">{a.detail}</p>
     <div className="stats">{Object.entries(p.stats).map(([k,v])=><div key={k}><small>{({hp:'HP',attack:'Ataque',defense:'Defesa',sp_attack:'Atq. esp.',sp_defense:'Def. esp.',speed:'Velocidade'} as Record<string,string>)[k]}</small><strong>{v}</strong></div>)}</div>
@@ -297,11 +336,17 @@ function DexDetail({pokemon:p,index,run,region,badge,cap,onClose,add}:{pokemon:P
     {p.evolves.length?<ul>{p.evolves.map(e=><li key={e.id}>{e.name} · {evolutionLabel(e)}</li>)}</ul>:<p>Sem evolução disponível para esta forma.</p>}
     <h3>Encontros</h3><Field label="Região"><select value={local} onChange={e=>setLocal(e.target.value as Region)}>{regions.map(r=><option key={r}>{r}</option>)}</select></Field>
     <div className="inner-list">{encounters.length?encounters.map((e,i)=><div key={i}><strong>{e.place}</strong><small>{[e.method,e.min===null?null:`nv. ${e.min}${e.max&&e.max!==e.min?`–${e.max}`:''}`,e.season==='Any'?null:e.season,e.lure?'Lure':null,e.horde?'Horda':null,access(e)?.requirement,[...new Set(e.rarity.filter(r=>r&&r!=='--'))].join(' / ')].filter(Boolean).join(' · ')}</small></div>):<p>Sem encontro direto documentado nesta região. Confira as pré-evoluções ou outras regiões.</p>}</div>
-    <h3>Learnset</h3><Field label="Método"><select value={learn} onChange={e=>setLearn(e.target.value)}><option value="all">Todos</option>{methods.map(m=><option key={m} value={m}>{methodLabel[m]??m}</option>)}</select></Field>
-    <div className="inner-list">{learnset.map((m,i)=>{
-      const move=index.moves.get(m.id);
-      return <div key={i}><div className="learnset-move"><strong>{m.name}</strong>{move&&<><span className="move-icons"><TypeIcon type={move.type}/><CategoryIcon category={move.category}/></span><MoveFacts move={move}/></>}</div>
-        <small>{methodLabel[m.type]??m.type}{m.type==='level'&&m.level!==undefined?` · nv. ${m.level}${cap&&m.level<=cap?' · dentro do teto':cap?' · acima do teto':''}`:' · acesso ao recurso a conferir'}</small>
+    <h3>Learnset</h3>
+    <div className="moves-grid">
+      <Field label="Buscar golpe"><input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Nome do golpe"/></Field>
+      <Field label="Aprendizado"><select value={learn} onChange={e=>setLearn(e.target.value)}><option value="">Todos</option>{learningMethods.map(m=><option key={m.value} value={m.value}>{m.label}</option>)}</select></Field>
+    </div>
+    <div className="inner-list learn-list" key={learn+search}>
+    {!learnset.length&&<p className="empty">Nenhum golpe encontrado para estes filtros.</p>}
+    {learnset.map(([id,entries])=>{
+      const move=index.moves.get(id);
+      return <div key={id}><div className="learnset-move"><strong>{move?.name??entries[0].name}</strong>{move&&<><span className="move-icons"><TypeIcon type={move.type}/><CategoryIcon category={move.category}/></span><MoveFacts move={move}/></>}</div>
+        <span className="learn-badges">{entries.map(e=><small key={e.type+'-'+e.level}>{learnLabel(e,cap)}</small>)}</span>
         {move?.description&&<p className="effect-description">{move.description}</p>}
       </div>;
     })}</div>
@@ -356,23 +401,29 @@ function Battles({data,region,onCalc}:{data:Catalog;region:Region;onCalc:(battle
     groups.set(key,list);
   }
   const term=normalize(query.trim());
-  const visible=[...groups].filter(([,battles])=>!term||battles.some(b=>normalize(`${b.name} ${b.detail} ${b.variant??''}`).includes(term)));
+  const visible=[...groups].flatMap(([key,battles])=>{
+    const match=term?battles.find(b=>normalize([b.name,b.detail,b.variant,...b.party.map(f=>f.name)].join(' ')).includes(term)):battles[0];
+    return match?[{key,battles,match}]:[];
+  });
   const reviewed=data.battlesReviewedOn?.split('-').reverse().join('/');
   return <section className="section"><div className="section-head battle-section-head"><div><p className="eyebrow">Campanha</p><h2>Combates em {region}</h2>
-    {reviewed&&<p className="subtext">Fontes das lutas revisadas em {reviewed}.</p>}</div><div className="battle-filters">
-    <Field label="Buscar luta"><input type="search" value={query} placeholder="Treinador ou local" onChange={e=>setQuery(e.target.value)}/></Field>
+    {reviewed&&<p className="subtext">Última revisão de fichas em {reviewed}.</p>}</div><div className="battle-filters">
+    <Field label="Buscar luta"><input type="search" value={query} placeholder="Treinador, local ou Pokémon" onChange={e=>setQuery(e.target.value)}/></Field>
     <Field label="Mostrar"><select value={kind} onChange={e=>setKind(e.target.value)}><option value="all">Todos</option><option value="gym">Líderes de ginásio</option><option value="gym-trainer">Treinadores de ginásio</option><option value="league">Liga Pokémon</option><option value="boss">Chefes e Red</option><option value="rival">Rivais</option><option value="required">NPCs obrigatórios</option></select></Field>
     {kind==='gym-trainer'&&<Field label="Ginásio"><select aria-label="Ginásio" value={gymNumber} onChange={e=>setGymNumber(e.target.value)}><option value="">Todos</option>{[...leaders].map(([number,name])=><option key={number} value={number??undefined}>{name}</option>)}</select></Field>}
   </div></div>
-    <div className="battles-grid">{visible.map(([key,battles])=><BattleCard key={key} {...{battles,data,onCalc}}/>)}</div>
+    <div className="battle-summary"><small role="status">{visible.length} {visible.length===1?'confronto':'confrontos'} · {visible.filter(v=>v.match.party.length).length} com equipe para simular</small>
+      {(kind!=='all'||query)&&<button className="secondary compact" onClick={()=>{setKind('all');setGymNumber('');setQuery('');}}>Limpar filtros</button>}
+    </div>
+    <div className="battles-grid">{visible.map(({key,battles,match})=><BattleCard key={key+':'+match.id} initial={match.id} {...{battles,data,onCalc}}/>)}</div>
     {!visible.length&&<p className="empty">{kind==='gym-trainer'&&!term&&region==='Johto'&&gymNumber==='6'?'O ginásio de Jasmine tem apenas a luta contra a líder.':
       kind==='gym-trainer'&&!term&&region==='Sinnoh'&&gymNumber==='3'?'O quebra-cabeça de Fantina permite chegar à líder sem lutar contra os treinadores.':
       'Nenhuma luta encontrada.'}</p>}
   </section>;
 }
 
-function BattleCard({battles,data,onCalc}:{battles:Battle[];data:Catalog;onCalc:(battle:Battle)=>void}){
-  const [selected,setSelected]=useState('');
+function BattleCard({battles,data,onCalc,initial}:{battles:Battle[];data:Catalog;onCalc:(battle:Battle)=>void;initial:string}){
+  const [selected,setSelected]=useState(initial);
   const battle=battles.find(b=>b.id===selected)??battles[0];
   const striaton=battle.region==='Unova'&&battle.gym===1;
   const name=striaton?'Striaton':battle.name;
@@ -399,6 +450,7 @@ function BattleCard({battles,data,onCalc}:{battles:Battle[];data:Catalog;onCalc:
     <div className="battle-card-actions">
       {battle.party.length>0&&<button type="button" onClick={()=>onCalc(battle)}>Simular luta</button>}
       {battle.source&&<a href={battle.source} target="_blank" rel="noreferrer">Fonte da luta</a>}
+      {battle.guide&&<a href={battle.guide} target="_blank" rel="noreferrer">Guia do percurso</a>}
     </div>
   </article>;
 }

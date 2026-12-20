@@ -27,6 +27,7 @@ function BuildEditor({side,pokemon,value,update,choose,catalog,heading}:{side:Si
   const {build,hp,screen}=value;
   const setBuild=(b:Partial<Build>)=>update({...value,build:{...build,...b}});
   const title=labelFor(side);
+  const evTotal=statKeys.reduce((sum,key)=>sum+build.evs[key],0);
   return <article className="panel build calc-build">
     <div className="calc-mon">
       <Sprite pokemon={pokemon} large/>
@@ -45,6 +46,9 @@ function BuildEditor({side,pokemon,value,update,choose,catalog,heading}:{side:Si
       <tbody>{(['ivs','evs'] as const).map(key=><tr key={key}><th>{key.toUpperCase()}</th>{statKeys.map(k=><td key={k}><input type="number" aria-label={`${title} ${key.toUpperCase()} ${statLabel[k]}`} min="0" max={key==='ivs'?31:252} value={build[key][k]} onChange={e=>setBuild({[key]:{...build[key],[k]:number(e.target.value,0,key==='ivs'?31:252)}})}/></td>)}</tr>)}
       <tr><th>Final</th>{statKeys.map(k=><td key={k}>{finalStat(pokemon,build,k)}</td>)}</tr>
       </tbody></table>
+    <div className="ev-total"><span className={evTotal>510?'warning':''} aria-live="polite">{evTotal} / 510 EVs · {evTotal>510?`excesso de ${evTotal-510}`:`${510-evTotal} disponíveis`}</span>
+      <button type="button" className="secondary compact" disabled={!evTotal} onClick={()=>setBuild({evs:defaultBuild().evs})}>Zerar EVs</button>
+    </div>
     <div className="switches calc-side-effects">
       <label className="check"><input type="checkbox" checked={build.burned} onChange={e=>setBuild({burned:e.target.checked})}/>Queimado</label>
       <label className="check"><input type="checkbox" checked={screen} onChange={e=>update({...value,screen:e.target.checked})}/>Tela defensiva</label>
@@ -79,6 +83,7 @@ export function Calculator({data,index,run,team,initial}:{data:Catalog;index:Ind
   const [selectedTeam,setSelectedTeam]=useState(initial?.attacker?.uid??'');
   const species=(side:Side)=>index.pokemon.get(combatants[side].id)??data.pokemon[0];
   const encounter=data.battles.find(b=>b.id===enemy);
+  const ace=encounter?.party.length?Math.max(...encounter.party.map(f=>f.level)):undefined;
   const activeTeam=slotFor(encounter);
   const members=membersFor(activeTeam);
   const teamLabel=activeTeam==='Red'?'Pokémon do time contra o Red':`Pokémon do time de ${activeTeam}`;
@@ -164,6 +169,9 @@ export function Calculator({data,index,run,team,initial}:{data:Catalog;index:Ind
       <label className="field"><span>Luta predefinida</span><select value={enemy} onChange={e=>chooseBattle(e.target.value)}><option value="">Defensor manual</option>{data.battles.filter(b=>b.party.length>0).map(b=><option key={b.id} value={b.id}>{b.region} · {b.name}{b.gym?'':` · ${b.detail}`}{b.variant?` · ${b.variant}`:''}</option>)}</select></label>
       {!!encounter?.party.length&&<label className="field"><span>Adversário da luta</span><select value={enemyIndex} onChange={e=>chooseFighter(encounter.party[+e.target.value],e.target.value)}><option value="" disabled>Escolher</option>{encounter.party.map((f,i)=><option key={i} value={i}>{f.name} · nv. {f.level}</option>)}</select></label>}
     </div>
+    {ace&&<div className="battle-summary"><small>Maior nível da luta · {ace}</small>
+      {combatants.left.build.level!==ace&&<button className="secondary compact" onClick={()=>setSide('left',{...combatants.left,hp:'',build:{...combatants.left.build,level:ace}})}>Ajustar meu nível para {ace}</button>}
+    </div>}
     {encounter?.note&&<p className="warning">{encounter.note}</p>}
     <div className="calc-board">
       {sides.map(side=>{
@@ -179,7 +187,7 @@ export function Calculator({data,index,run,team,initial}:{data:Catalog;index:Ind
             const label=side==='left'&&i===0?'Golpe':`Golpe ${i+1} — ${labelFor(side)}`;
             return <div className={`calc-move-row ${active?'active':''}`} key={i}>
               <span className="slot-number">{i+1}</span>
-              <MovePicker label={label} value={slot.id} moves={slot.type?options.map(m=>m.id===slot.id?slotMove(slot)??m:m):options} change={id=>changeSlot(side,i,id===slot.id?slot:{id})}/>
+              <MovePicker label={label} learn={p.learn} cap={combatants[side].build.level} value={slot.id} moves={slot.type?options.map(m=>m.id===slot.id?slotMove(slot)??m:m):options} change={id=>changeSlot(side,i,id===slot.id?slot:{id})}/>
               <span className="multiplier" data-match={outcomeTone(o.factor)} title="Efetividade por tipo e habilidade aplicada">{o.factor===undefined?'—':`${o.factor}x`}</span>
               <button className="move-result" aria-pressed={active} onClick={()=>setPick({side,i})}>{o.result?`${pct(100*o.result.min/o.result.defHp)}–${pct(100*o.result.max/o.result.defHp)}`:slot.id?'Detalhes':'—'}</button>
             </div>;

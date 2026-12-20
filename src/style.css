@@ -282,3 +282,60 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem;justify-co
 @media(max-width:440px){.held-option{grid-template-columns:1.8rem minmax(0,1fr) auto}.picker-description{font-size:.79rem}}
 @media(max-width:900px){.team-member-actions .moves-grid{grid-template-columns:1fr}.team-member-top{gap:.35rem}}
 @media(max-width:360px){.team-member-top>.pokemon-sprite,.team-member-top>.sprite-fallback{width:54px;height:54px}.team-moves{grid-template-columns:minmax(0,1fr)}}
+
+.attack-dialog{width:min(96vw,780px)}
+.attack-dialog .picker-controls-with-order{grid-template-columns:1.5fr 1.15fr 1fr 1.1fr}
+.level-limit{margin-top:.55rem}
+.picker-info,.battle-summary,.undo-row{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}
+.picker-info{padding:0 .28rem .25rem}
+.learn-badges{display:flex;gap:.3rem;flex-wrap:wrap;grid-column:2/-1}
+.learn-badges small{padding:.14rem .42rem;border-radius:5px;background:var(--accent);color:var(--ink);font-size:.75rem;font-weight:600}
+.learn-list{max-height:min(45vh,430px);overscroll-behavior:contain}
+.learn-list>div{padding:.7rem}
+.attack-dialog .move-option{row-gap:.28rem;padding:.6rem}
+.attack-dialog .move-option[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 3px 0 var(--teal)}
+.battle-summary,.undo-row,.budget-summary{margin:0 0 .9rem;padding:.56rem .74rem;border:1px solid var(--line);border-radius:8px;font-size:.88rem}
+.undo-row,.budget-summary{background:var(--accent)}
+.battle-summary small{font-size:.83rem}
+.ev-total{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:.83rem;gap:.45rem;flex-wrap:wrap;margin-top:.45rem}
+.notice button{color:var(--ink)}
+.notice.success{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);z-index:3;width:max-content;max-width:92vw;gap:.5rem;margin:0;box-shadow:0 .25rem 1.2rem #0002}
+.battle-filters>.field:first-child{width:min(100%,16rem)}
+.attack-hit{display:block;color:var(--teal);margin-top:.32rem;font-weight:600;max-width:30rem}
+.catalog .table-wrap{scroll-margin-top:1rem}
+.catalog .filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,174px),1fr))}
+@media(min-width:1150px){.catalog .filters{grid-template-columns:repeat(5,minmax(0,1fr))}.team-page .catalog .filters{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:720px){
+  .attack-dialog .picker-controls-with-order{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .attack-dialog .picker-controls-with-order>.field:first-child{grid-column:auto}
+  .attack-dialog{padding:.8rem;height:95dvh}
+  .attack-dialog .dialog-head h2{font-size:1.2rem}
+  .attack-dialog .picker-description{grid-column:1/-1}
+  .catalog .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .catalog .filters input,.catalog .filters select,.attack-dialog .field input,.attack-dialog .field select{font-size:.88rem;padding:.5rem .35rem}
+  .battle-filters{width:100%}
+  .battle-filters>.field:first-child{width:100%}
+  .team-pool>.section-head{flex-wrap:wrap}
+}
+@media(max-width:535px){
+  .attack-dialog .move-option{grid-template-columns:max-content minmax(0,1fr);gap:.3rem}
+  .attack-dialog .move-option .move-icons{grid-row:auto}
+  .attack-dialog .move-option .move-facts,.attack-dialog .learn-badges{grid-column:1/-1;flex-wrap:wrap}
+  .attack-dialog .move-options{padding-inline:.1rem}
+}
+@media(max-height:480px){.move-dialog[open]{overflow:auto}.move-dialog .move-options{min-height:11rem}}
+@media(max-width:780px){
+  .catalog .table-wrap,.catalog table,.catalog tbody{display:block;min-width:0;border:0}
+  .catalog thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .catalog tbody{display:grid;gap:.55rem}
+  .catalog tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.38rem .5rem;align-items:center;border:1px solid var(--line);border-radius:9px;padding:.7rem}
+  .catalog td{border:0;padding:0;overflow-wrap:anywhere}
+  .catalog td:nth-child(2){grid-column:1;grid-row:2}
+  .catalog td:nth-child(3){grid-column:2;grid-row:1;text-align:right}
+  .catalog td:nth-child(3)::after{content:' BST';font-size:.7rem;color:var(--muted)}
+  .catalog td:nth-child(4){grid-column:1/-1}
+  .catalog td:nth-child(5){grid-column:1/-1;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  .catalog td:nth-child(5) button{min-height:2.3rem}
+  .catalog .pagination{justify-content:center;gap:.5rem}
+  .catalog .pagination button{padding:.48rem .55rem}
+}

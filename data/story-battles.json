@@ -7650,7 +7650,8 @@
     "group": "silph-card-key-rocket",
     "variant": "Hypno",
     "variantBy": "trainer",
-    "note": "A wiki registra estas duas equipes neste andar. A ficha ainda não identifica qual capanga guarda a passagem indicada."
+    "note": "No 5F, siga a oeste do elevador e depois ao sul até o teleporte do corredor do Card Key. O guia indica a passagem, mas não identifica qual das duas equipes a guarda.",
+    "guide": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/"
   },
   {
     "id": "silph-card-key-rocket-team-2",
@@ -7672,7 +7673,8 @@
     "group": "silph-card-key-rocket",
     "variant": "Arbok",
     "variantBy": "trainer",
-    "note": "A wiki registra estas duas equipes neste andar. A ficha ainda não identifica qual capanga guarda a passagem indicada."
+    "note": "No 5F, siga a oeste do elevador e depois ao sul até o teleporte do corredor do Card Key. O guia indica a passagem, mas não identifica qual das duas equipes a guarda.",
+    "guide": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/"
   },
   {
     "id": "silph-door-rocket",
@@ -7720,9 +7722,10 @@
     "source": "https://pokemmo.shoutwiki.com/wiki/Silph_Co.#11F_2",
     "kind": "required",
     "group": "silph-door-rocket",
-    "variant": "Rattata + Ekans + Zubat",
+    "variant": "3× Rattata + Ekans + Zubat",
     "variantBy": "trainer",
-    "note": "A wiki registra estas duas equipes neste andar. A ficha ainda não identifica qual capanga guarda a passagem indicada."
+    "note": "No 11F, siga ao sul do teleporte usado após vencer o rival. O outro capanga fica no setor do elevador. O guia indica a passagem, mas não identifica qual das duas equipes a guarda.",
+    "guide": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/"
   },
   {
     "id": "silph-door-rocket-team-2",
@@ -7758,7 +7761,8 @@
     "group": "silph-door-rocket",
     "variant": "Drowzee + Cubone + Marowak",
     "variantBy": "trainer",
-    "note": "A wiki registra estas duas equipes neste andar. A ficha ainda não identifica qual capanga guarda a passagem indicada."
+    "note": "No 11F, siga ao sul do teleporte usado após vencer o rival. O outro capanga fica no setor do elevador. O guia indica a passagem, mas não identifica qual das duas equipes a guarda.",
+    "guide": "https://forums.pokemmo.com/index.php?/topic/76529-storyline-guide-kanto-johto-hoenn-sinnoh-unova-complete-walkthrough-all-items-hidden-items/"
   },
   {
     "id": "sprout-tower-elder",
@@ -10861,7 +10865,8 @@
     "source": "https://forums.pokemmo.com/index.php?/topic/202235-changelog-december-16th-2026/",
     "kind": "boss",
     "phase": "optional",
-    "note": "Luta do fim do percurso com Riley. O changelog de dezembro confirma a correção do parceiro nessa batalha."
+    "note": "A correção de dezembro confirma a participação de Riley. As espécies e os níveis de cada capanga da Team Galactic ainda não foram documentados nas fontes consultadas.",
+    "guide": "https://pokemmo.shoutwiki.com/wiki/Iron_Island"
   },
   {
     "id": "relic-castle-plasma-1",

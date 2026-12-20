@@ -8,7 +8,7 @@ import {Sprite} from './sprite';
 import type {Entry,HeldItem,Pokemon,Region,Run,SaveBook,SaveSlot} from './types';
 
 type BuilderProps={
-  activeSlot:SaveSlot;run:Run;setRun:Dispatch<SetStateAction<Run>>;index:Index;book:SaveBook;heldItems:HeldItem[];
+  cap:number|null;activeSlot:SaveSlot;run:Run;setRun:Dispatch<SetStateAction<Run>>;index:Index;book:SaveBook;heldItems:HeldItem[];
   onSlot:(slot:SaveSlot,id?:string)=>void;onCreate:(name:string)=>void;
   onRules:()=>void;onCalc:(e:Entry)=>void;milestone?:ReactNode;pool:(position:number|undefined)=>ReactNode;
 };
@@ -53,7 +53,7 @@ function RemoveMember({name,onClick}:{name:string;onClick:()=>void}){
   </button>;
 }
 
-function TeamMember({entry,pokemon,index,position,issues,source,heldItems,change,remove,onCalc}:{entry:Entry;pokemon:Pokemon;index:Index;position:number;issues:string[];source?:Region;heldItems:HeldItem[];change?:(patch:Partial<Entry>)=>void;remove:()=>void;onCalc:()=>void}){
+function TeamMember({cap,entry,pokemon,index,position,issues,source,heldItems,change,remove,onCalc}:{cap:number|null;entry:Entry;pokemon:Pokemon;index:Index;position:number;issues:string[];source?:Region;heldItems:HeldItem[];change?:(patch:Partial<Entry>)=>void;remove:()=>void;onCalc:()=>void}){
   const moves=change?[...new Set([...pokemon.learn.map(m=>m.id),...entry.moves])].flatMap(id=>{
     const move=index.moves.get(id);
     return move?[move]:[];
@@ -78,7 +78,7 @@ function TeamMember({entry,pokemon,index,position,issues,source,heldItems,change
         if(!change)return <div className="team-move-summary" key={i}>
           <span>{move?.name??placeholder}</span>{move&&<span className="move-icons"><TypeIcon type={move.type}/><CategoryIcon category={move.category}/></span>}
         </div>;
-        return <MovePicker key={i} label={`${placeholder} de ${pokemon.name}`} placeholder={placeholder} value={id} moves={moves} change={selected=>{
+        return <MovePicker key={i} learn={pokemon.learn} cap={cap} label={`${placeholder} de ${pokemon.name}`} placeholder={placeholder} value={id} moves={moves} change={selected=>{
           const next=Array.from({length:4},(_,j)=>entry.moves[j]??0);
           next[i]=selected;
           while(next.length&&!next.at(-1))next.pop();
@@ -90,7 +90,15 @@ function TeamMember({entry,pokemon,index,position,issues,source,heldItems,change
       {change&&<details>
         <summary>Editar Pokémon</summary>
         <div className="moves-grid">
-          <label className="field"><span>Forma</span><select value={entry.id} onChange={e=>change({id:+e.target.value,moves:[],ability:undefined})}>{index.families.get(pokemon.family)?.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
+          <label className="field"><span>Forma</span><select value={entry.id} onChange={e=>{
+            const next=index.pokemon.get(+e.target.value);
+            if(!next)return;
+            const compatible=new Set(next.learn.map(m=>m.id));
+            const kept=entry.moves.map(id=>compatible.has(id)?id:0);
+            const lost=entry.moves.filter(id=>id&&!compatible.has(id)).map(id=>index.moves.get(id)?.name??id);
+            if(lost.length&&!window.confirm(`Trocar para ${next.name} vai remover os golpes sem aprendizado registrado nesta forma (${lost.join(', ')}). Continuar?`))return;
+            change({id:next.id,moves:kept,ability:teamAbility(next,entry.ability)});
+          }}>{index.families.get(pokemon.family)?.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
           <label className="field"><span>Habilidade</span><select value={ability} onChange={e=>change({ability:e.target.value})}>
             {!ability&&<option value="">A conferir</option>}
             {pokemon.abilities.filter(a=>a!=='--').map(a=><option key={a} value={a}>{a}{a===pokemon.hiddenAbility?' · oculta':a===teamAbility(pokemon)?' · padrão':''}</option>)}
@@ -102,7 +110,7 @@ function TeamMember({entry,pokemon,index,position,issues,source,heldItems,change
   </article>;
 }
 
-export function TeamBuilder({activeSlot,run,setRun,index,book,heldItems,onSlot,onCreate,onRules,onCalc,milestone,pool}:BuilderProps){
+export function TeamBuilder({cap,activeSlot,run,setRun,index,book,heldItems,onSlot,onCreate,onRules,onCalc,milestone,pool}:BuilderProps){
   const [position,setPosition]=useState<number>();
   const [creating,setCreating]=useState(false);
   const [name,setName]=useState('');
@@ -115,7 +123,19 @@ export function TeamBuilder({activeSlot,run,setRun,index,book,heldItems,onSlot,o
   const bst=total(entries,index);
   const budget=red?run.redBudget:run.rules.total;
   const issues=red?redIssues(run,index):[];
+  const [removed,setRemoved]=useState<{previous:Run;name:string;remaining:string[]}>();
+  const canUndo=removed&&removed.remaining.length===entries.length&&entries.every(e=>removed.remaining.includes(e.uid));
+  function undo(){
+    if(!removed||!canUndo)return;
+    const previous=removed.previous;
+    setRun(s=>({...s,red:previous.red,teams:red?s.teams:{...s.teams,[activeSlot]:previous.teams[activeSlot].map(old=>
+      ({...(s.teams[activeSlot].find(e=>e.uid===old.uid)??old),position:old.position}))}}));
+    setRemoved(undefined);
+  }
   function remove(uid:string){
+    const entry=entries.find(e=>e.uid===uid);
+    if(!entry)return;
+    setRemoved({previous:run,name:index.pokemon.get(entry.id)?.name??'Pokémon',remaining:entries.filter(e=>e.uid!==uid).map(e=>e.uid)});
     setRun(s=>({...s,red:s.red.filter(id=>id!==uid),teams:red?s.teams:{...s.teams,[activeSlot]:
       teamSlots(s.teams[activeSlot]).flatMap((e,i)=>e&&e.uid!==uid?[{...e,position:i}]:[])}}));
   }
@@ -146,6 +166,9 @@ export function TeamBuilder({activeSlot,run,setRun,index,book,heldItems,onSlot,o
       </aside>
       <section className="section team-center">
         <div className="section-head team-center-head"><div><h2>{activeSave?.name??label(activeSlot)}</h2>{activeSave&&<small>{activeSlot}</small>}<strong className="count">{entries.length}/6 · {bst}{run.rules.budget?` / ${budget}`:''} BST</strong></div>{milestone}</div>
+        {canUndo&&<div className="undo-row" role="status"><span>{removed.name} removido do time.</span><button className="secondary compact" onClick={undo}>Desfazer</button></div>}
+        {run.rules.budget&&<div className={bst>budget?'warning':'budget-summary'}><strong>{bst>budget?`${bst-budget} BST acima do orçamento`:`${budget-bst} BST disponíveis`}</strong>
+          {entries.length<6&&bst<=budget&&<span> · média de {Math.floor((budget-bst)/(6-entries.length))} por vaga livre</span>}</div>}
         {red&&run.rules.budget&&<label className="field"><span>Orçamento próprio do Red</span><input type="number" min="1" max="6000" value={run.redBudget} onChange={e=>setRun(s=>({...s,redBudgetCustom:true,redBudget:Math.min(6000,Math.max(1,Math.trunc(+e.target.value)||1))}))}/></label>}
         {red&&issues.length>0&&<p className="warning">{issues.join(' ')}</p>}
         <div className="team-slot-grid" aria-label="Seis vagas do time">{slots.map((entry,i)=>{
@@ -154,7 +177,7 @@ export function TeamBuilder({activeSlot,run,setRun,index,book,heldItems,onSlot,o
             <span className="team-position">{i+1}</span><span className="slot-plus" aria-hidden="true">+</span><span>Vaga vazia</span>
           </button>;
           if(!p)return <div className="team-member" key={entry.uid}><p>Forma {entry.id} indisponível</p><button className="secondary compact" onClick={()=>remove(entry.uid)}>Remover</button></div>;
-          return <TeamMember key={entry.uid} entry={entry} pokemon={p} index={index} position={i} heldItems={heldItems}
+          return <TeamMember key={entry.uid} cap={cap} entry={entry} pokemon={p} index={index} position={i} heldItems={heldItems}
             issues={red?[]:eligibility(p,run,activeSlot,index,entry.uid)} source={red?picks[i].region:undefined}
             remove={()=>remove(entry.uid)} onCalc={()=>onCalc(entry)} change={red?undefined:patch=>setRun(s=>({...s,teams:{...s.teams,[activeSlot]:s.teams[activeSlot].map(e=>e.uid===entry.uid?{...e,...patch}:e)}}))}/>;
         })}</div>

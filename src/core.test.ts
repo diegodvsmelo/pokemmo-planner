@@ -5,6 +5,7 @@ import {damage,defaultBuild,effectiveness,finalStat,itemName,matchup} from './da
 import {coverage} from './team-builder';
 import {teamSlots} from './planner';
 import {battleSprite} from './sprite';
+import {learnByMove,learnLabel,learningMethod,matchesSource} from './learning';
 import type {Catalog,Run} from './types';
 
 const catalog=catalogFile as Catalog;
@@ -12,7 +13,32 @@ const dex=indexCatalog(catalog);
 const p=(id:number)=>dex.pokemon.get(id)!;
 const fresh=()=>structuredClone(initialRun);
 
+describe('aprendizado',()=>{
+  it('normaliza métodos do catálogo sem perder os casos especiais',()=>{
+    expect(['TM??','TM01','HM','HM03','EGG','EGG & ITEM','TUTOR','EVOLVE','PREVO','SPECIAL'].map(learningMethod))
+      .toEqual(['machine','machine','machine','machine','breed','breed','tutor','evolve','prevo','special']);
+    const volt=p(25).learn.find(e=>e.id===344)!;
+    expect(matchesSource(volt,'breed')).toBe(true);
+    expect(learnLabel(volt)).toBe('Criação com item');
+  });
+  it('mantém os métodos de um mesmo golpe sem aplicar o limite de nível à TM',()=>{
+    const entries=learnByMove(p(1).learn).get(133)!;
+    expect(entries.filter(e=>matchesSource(e,'level',39))).toHaveLength(0);
+    expect(entries.filter(e=>matchesSource(e,'level',40))).toHaveLength(1);
+    expect(entries.filter(e=>matchesSource(e,'machine'))).toHaveLength(1);
+    expect(entries.some(e=>matchesSource(e,'breed'))).toBe(false);
+  });
+});
+
 describe('lutas de campanha',()=>{
+  it('carrega as equipes da wiki sem promover todo treinador a obrigatório',()=>{
+    for(const [city,count] of [['viridian',8],['driftveil',5],['mistralton',5],['opelucid',8]] as const){
+      const trainers=catalog.battles.filter(b=>b.id.startsWith(`gym-trainer-${city}-`));
+      expect(trainers).toHaveLength(count);
+      expect(trainers.every(b=>b.party.length&&b.gym===null&&b.source.includes('pokemmo.shoutwiki.com'))).toBe(true);
+    }
+    expect(catalog.battles.find(b=>b.name==='Veteran Kim')?.party.map(p=>[p.name,p.level])).toEqual([['Fraxure',40],['Fraxure',41]]);
+  });
   it('carrega rivais e NPCs obrigatórios nas cinco regiões sem duplicar identificadores',()=>{
     const battles=catalog.battles;
     expect(new Set(battles.map(battle=>battle.id)).size).toBe(battles.length);
