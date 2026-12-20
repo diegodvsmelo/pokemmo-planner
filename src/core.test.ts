@@ -5,7 +5,7 @@ import {damage,defaultBuild,effectiveness,finalStat,itemName,matchup} from './da
 import {coverage} from './team-builder';
 import {teamSlots} from './planner';
 import {battleSprite} from './sprite';
-import {byLevel,learnByMove,learnLabel,learningMethod,learningMethods,matchesSource} from './learning';
+import {byLevel,filterSources,learnByMove,learnLabel,learningMethod,learningMethods,matchesSource} from './learning';
 import {compareTypes,groupCounts} from './move-picker';
 import type {Catalog,Run} from './types';
 
@@ -15,6 +15,13 @@ const p=(id:number)=>dex.pokemon.get(id)!;
 const fresh=()=>structuredClone(initialRun);
 
 describe('aprendizado',()=>{
+  it('combina métodos sem eliminar uma TM quando o nível excede o limite',()=>{
+    const entries=learnByMove(p(1).learn).get(133)!;
+    expect(filterSources(entries,[])).toEqual(entries);
+    expect(filterSources(entries,['level','tutor'],12)).toEqual([]);
+    expect(filterSources(entries,['level','machine'],12).map(e=>e.type)).toEqual(['TM??']);
+    expect(filterSources(entries,['level','machine'],40)).toEqual(entries);
+  });
   it('oferece quatro filtros e ordena cada golpe pelo primeiro nível conhecido',()=>{
     expect(learningMethods.map(m=>m.value)).toEqual(['level','machine','breed','tutor']);
     const level=(id:number,name:string,level:number)=>({id,name,type:'level',level});

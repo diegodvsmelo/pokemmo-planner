@@ -214,9 +214,7 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem;justify-co
 .team-position{display:grid;place-items:center;flex:none;min-width:1.85rem;height:1.85rem;border-radius:.55rem;background:var(--teal);color:white;font-size:.98rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 [data-theme=dark] .team-position{background:#cce6a5;color:#1c321d}
 .team-rules-action{min-height:2.65rem;white-space:nowrap;font-weight:800}
-.picker-controls-with-order{grid-template-columns:1.4fr 1fr 1fr}
 .move-type-group{margin:.5rem .15rem .2rem;padding:.22rem .45rem;border-left:3px solid var(--teal);color:var(--teal);font-size:.83rem}
-@media(max-width:530px){.picker-controls-with-order{grid-template-columns:1fr 1fr}.picker-controls-with-order>.field:first-child{grid-column:1/-1}}
 .team-empty-slot .team-position{position:absolute;top:.4rem;left:.42rem}
 .slot-plus{font-size:1.45rem;line-height:.9}
 .team-member-top{display:flex;align-items:center;gap:.5rem;min-width:0}
@@ -283,9 +281,25 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem;justify-co
 @media(max-width:900px){.team-member-actions .moves-grid{grid-template-columns:1fr}.team-member-top{gap:.35rem}}
 @media(max-width:360px){.team-member-top>.pokemon-sprite,.team-member-top>.sprite-fallback{width:54px;height:54px}.team-moves{grid-template-columns:minmax(0,1fr)}}
 
-.attack-dialog{width:min(96vw,780px)}
-.attack-dialog .picker-controls-with-order{grid-template-columns:1.5fr 1.15fr 1fr 1.1fr}
-.level-limit{margin-top:.55rem}
+.attack-dialog{width:min(96vw,780px);height:min(95dvh,62rem)}
+.picker-controls-with-order{grid-template-columns:minmax(0,2fr) minmax(9rem,1fr) auto;align-items:end}
+.filter-toggle{display:flex;gap:.4rem;align-items:center;justify-content:center;min-height:2.6rem;font-size:.86rem}
+.filter-toggle span{background:var(--teal);color:var(--paper);border-radius:1rem;padding:.05rem .4rem}
+.filter-toggle[aria-expanded=true]{border-color:var(--teal)}
+.move-filters:not([hidden]){display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.25rem;margin-top:.65rem;flex:none}
+.move-filter-group{padding:0;margin:0;min-width:0;border:0}
+.move-filter-group legend{font-size:.74rem;color:var(--muted);font-weight:700;padding:0;margin-bottom:.25rem}
+.move-filter-group>div{display:flex;flex-wrap:wrap;gap:.3rem}
+.move-filter-group label{display:flex;align-items:center;gap:.32rem;cursor:pointer;border:1px solid var(--line);padding:.38rem .48rem;font-size:.8rem;border-radius:7px;font-weight:600}
+.move-filter-group label:hover,.move-filter-group label:has(:checked){border-color:var(--teal);background:var(--accent)}
+.move-filter-group input{margin:0;width:.88rem;height:.88rem;accent-color:var(--teal)}
+.move-filters .level-limit,.move-filters .reset-moves{font-size:.79rem}
+.move-filters .reset-moves{grid-column:2;justify-self:end}
+.attack-dialog .move-options{margin-top:.45rem}
+@media(max-width:775px){
+  .move-filters:not([hidden]){grid-template-columns:1fr;row-gap:.42rem}
+  .move-filters .reset-moves{grid-column:1;justify-self:start}
+}
 .picker-info,.battle-summary,.undo-row{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}
 .picker-info{padding:0 .28rem .25rem}
 .learn-badges{display:flex;gap:.3rem;flex-wrap:wrap;grid-column:2/-1}
@@ -306,9 +320,8 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem;justify-co
 .catalog .filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,174px),1fr))}
 @media(min-width:1150px){.catalog .filters{grid-template-columns:repeat(5,minmax(0,1fr))}.team-page .catalog .filters{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:720px){
-  .attack-dialog .picker-controls-with-order{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .attack-dialog .picker-controls-with-order>.field:first-child{grid-column:auto}
-  .attack-dialog{padding:.8rem;height:95dvh}
+  .filter-toggle{min-height:2.35rem;padding:.42rem .65rem}
+  .attack-dialog{padding:.8rem}
   .attack-dialog .dialog-head h2{font-size:1.2rem}
   .attack-dialog .picker-description{grid-column:1/-1}
   .catalog .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -318,12 +331,17 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem;justify-co
   .team-pool>.section-head{flex-wrap:wrap}
 }
 @media(max-width:535px){
+  .picker-controls-with-order{grid-template-columns:minmax(0,1fr) auto}
+  .picker-controls-with-order>.field:first-child{grid-column:1/-1}
+  .move-filter-group>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .move-filter-group:first-child>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .move-filter-group label{font-size:.77rem;min-height:2rem;justify-content:center;padding:.32rem .12rem;gap:.24rem}
   .attack-dialog .move-option{grid-template-columns:max-content minmax(0,1fr);gap:.3rem}
   .attack-dialog .move-option .move-icons{grid-row:auto}
   .attack-dialog .move-option .move-facts,.attack-dialog .learn-badges{grid-column:1/-1;flex-wrap:wrap}
   .attack-dialog .move-options{padding-inline:.1rem}
 }
-@media(max-height:480px){.move-dialog[open]{overflow:auto}.move-dialog .move-options{min-height:11rem}}
+@media(max-height:650px){.move-dialog[open]{overflow:auto}.move-dialog .move-options{min-height:11rem}}
 @media(max-width:780px){
   .catalog .table-wrap,.catalog table,.catalog tbody{display:block;min-width:0;border:0}
   .catalog thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

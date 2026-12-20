@@ -6,7 +6,7 @@ Planeje suas equipes para as campanhas de Kanto, Johto, Hoenn, Sinnoh e Unova e 
 
 Projeto comunitário sem vínculo com o PokeMMO.
 
-Na Pokédex e na lista de candidatos, combine um golpe com a forma de aprendizado para encontrar quem pode usá-lo. O seletor de golpes permite filtrar por nível, TM/HM, criação ou tutor. Ao escolher nível, os golpes aparecem do menor para o maior nível de aprendizado. A ordenação por tipo prioriza os tipos com mais golpes entre os resultados filtrados. O limite de nível usa o marco do time ou o nível escolhido na calculadora.
+Na Pokédex e na lista de candidatos, combine um golpe com a forma de aprendizado para encontrar quem pode usá-lo. No editor de times e na calculadora, selecione uma ou mais categorias de golpe e formas de aprendizado. A lista pode ser ordenada por nome, poder ou tipagem. Os tipos com mais golpes aparecem primeiro. O limite de nível se aplica apenas ao aprendizado por nível e usa o marco do time ou o nível escolhido na calculadora.
 
 As fichas de primeira luta reúnem equipes e percursos documentados para as cinco campanhas. Cada ficha indica sua fonte e os dados a confirmar. A data de revisão em **Combates** acompanha a conferência das fontes de campanha. A atualização automática do catálogo de Pokémon, golpes e itens roda pelo GitHub Actions.
 

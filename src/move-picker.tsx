@@ -3,14 +3,14 @@ import {typeLabels} from './damage';
 import {CategoryIcon,TypeIcon} from './battle-icons';
 import {PickerDialog,searchText} from './picker-dialog';
 import type {Learn,Move} from './types';
-import {byLevel,learnByMove,learnLabel,matchesSource} from './learning';
+import {byLevel,learnByMove,learnLabel,filterSources} from './learning';
 
 const categories=[
   {value:'PHYSICAL',label:'Físico'},
   {value:'SPECIAL',label:'Especial'},
   {value:'STATUS',label:'Status'},
 ];
-const orders=[{value:'name',label:'Nome (A–Z)'},{value:'type',label:'Tipo do golpe'},{value:'power',label:'Maior potência'}];
+const orders=[{value:'name',label:'Nome (A–Z)'},{value:'power',label:'Poder'},{value:'type',label:'Tipagem'}];
 const byName=(a:string,b:string)=>a.localeCompare(b,'pt-BR');
 
 export function groupCounts(moves:Pick<Move,'type'>[]){
@@ -33,23 +33,23 @@ export function MoveFacts({move}:{move:Move}){
 }
 
 export function MovePicker({label,placeholder='Selecionar golpe',moves,learn,cap,value,change}:{label:string;placeholder?:string;moves:Move[];learn:Learn[];cap?:number|null;value:number;change:(value:number)=>void}){
-  const methods=useMemo(()=>learnByMove(learn),[learn]);
+  const byMove=useMemo(()=>learnByMove(learn),[learn]);
   const current=moves.find(m=>m.id===value);
   return <PickerDialog learning cap={cap} label={label} selected={current?.name} searchLabel="Buscar golpe" placeholder="Nome, tipo ou efeito" categories={categories} orders={orders}
     trigger={<><span className="move-name">{current?.name??placeholder}</span>{current&&<span className="move-icons"><TypeIcon type={current.type}/><CategoryIcon category={current.category}/></span>}</>}>
-    {({query,category,order,method,limit,close})=>{
+    {({query,kinds,order,methods,limit,close})=>{
       const term=searchText(query);
       const grouped=order==='type';
       const results=moves.flatMap(m=>{
-        if(category&&m.category!==category)return [];
+        if(kinds.length&&!kinds.includes(m.category))return [];
         if(!searchText(`${m.name} ${typeLabels[m.type]??m.type} ${m.description??''}`).includes(term))return [];
-        const sources=(methods.get(m.id)??[]).filter(e=>matchesSource(e,method,limit));
-        return method&&!sources.length?[]:[{...m,sources}];
+        const sources=filterSources(byMove.get(m.id)??[],methods,limit);
+        return methods.length&&!sources.length?[]:[{...m,sources}];
       });
       const counts=grouped?groupCounts(results):new Map<string,number>();
       results.sort((a,b)=>{
         if(grouped&&a.type!==b.type)return compareTypes(a.type,b.type,counts);
-        if(order==='level'||grouped&&method==='level')return byLevel(a.sources[0],b.sources[0]);
+        if(grouped&&methods.length===1&&methods[0]==='level')return byLevel(a.sources[0],b.sources[0]);
         return (order==='power'?b.power-a.power:0)||byName(a.name,b.name);
       });
       return <>

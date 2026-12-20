@@ -178,7 +178,7 @@ export function Calculator({data,index,run,team,initial}:{data:Catalog;index:Ind
         const p=species(side);
         const learnIds=new Set(p.learn.map(m=>m.id));
         const chosenIds=new Set(combatants[side].moves.map(m=>m.id));
-        const options=data.moves.filter(m=>chosenIds.has(m.id)||damaging(m)&&(allMoves||learnIds.has(m.id)));
+        const options=data.moves.filter(m=>chosenIds.has(m.id)||allMoves||learnIds.has(m.id));
         return <div className={`calc-move-box ${side}`} key={side}>
           <div className="calc-move-head"><Sprite pokemon={p}/><h3>Golpes de {p.name}</h3></div>
           {combatants[side].moves.map((slot,i)=>{

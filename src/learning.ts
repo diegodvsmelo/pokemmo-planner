@@ -44,3 +44,11 @@ export function matchesSource(entry:Learn,method:string,limit?:number){
   if(method&&learningMethod(entry.type)!==method)return false;
   return !limit||(learningMethod(entry.type)==='level'&&entry.level!==undefined&&entry.level<=limit);
 }
+
+export function filterSources(entries:Learn[],methods:string[],limit?:number){
+  if(!methods.length)return entries;
+  return entries.filter(entry=>{
+    const key=learningMethod(entry.type);
+    return methods.includes(key)&&(key!=='level'||!limit||entry.level!==undefined&&entry.level<=limit);
+  });
+}
